@@ -409,6 +409,7 @@ export const no = {
     whoH: "Hvem står bak",
     name: "Sebastian Godtfredsen",
     role: "Daglig leder og gründer",
+    portraitAlt: "Sebastian Godtfredsen, daglig leder og gründer i Operiq",
     whoP: "Sebastian har ansvaret for befaring og prosjektering. Bakgrunnen er teknisk eiendomsdrift, nettverk og kameraovervåkning.",
     credCompany: "Hanwha Vision STEP-partner · Axis Channel Partner",
     credPersonal: "Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.",

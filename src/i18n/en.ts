@@ -411,6 +411,7 @@ export const en = {
     whoH: "Who is behind Operiq",
     name: "Sebastian Godtfredsen",
     role: "Founder & CEO",
+    portraitAlt: "Sebastian Godtfredsen, Founder & CEO of Operiq",
     whoP: "Sebastian is responsible for surveys and system design. His background is technical property operations, networks and camera surveillance.",
     credCompany: "Hanwha Vision STEP partner · Axis Channel Partner",
     credPersonal: "Milestone XProtect Certified Design Engineer (XCDE), a personal certification.",

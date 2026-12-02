@@ -65,6 +65,26 @@ for (const [name, file, width] of nights) {
   console.log(name);
 }
 
+const portraits = [
+  { name: "sebastian", file: "sebastian-godtfredsen.png", ratio: 3 / 4, widths: [320, 480, 640, 864] },
+];
+
+for (const job of portraits) {
+  const dir = path.join(out, job.name);
+  await mkdir(dir, { recursive: true });
+  const source = path.join(root, job.file);
+  for (const width of job.widths) {
+    const height = Math.round(width / job.ratio);
+    const pipeline = sharp(source).rotate().resize(width, height, { fit: "cover", position: "attention" });
+    const base = path.join(dir, `${job.name}-${width}.jpg`);
+    await pipeline.clone().avif({ quality: 52 }).toFile(base.replace(/\.jpg$/, ".avif"));
+    await pipeline.clone().webp({ quality: 72 }).toFile(base.replace(/\.jpg$/, ".webp"));
+    await pipeline.clone().jpeg({ quality: 76, mozjpeg: true }).toFile(base);
+    const stat = await sharp(base).metadata();
+    console.log(`${job.name}-${width} ${stat.width}x${stat.height}`);
+  }
+}
+
 const og = sharp(path.join(root, "a-facade-night.jpg"))
   .rotate()
   .resize(1200, 630, { fit: "cover", position: "centre" });

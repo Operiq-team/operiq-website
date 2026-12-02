@@ -240,6 +240,11 @@ if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), person
   fail("About page must keep XCDE as a personal certification");
 }
 if (!about.includes("Basert i Oslo, leverer i hele landet")) fail("About page is missing the Oslo line");
+if (!about.includes("Sebastian Godtfredsen, daglig leder og gründer i Operiq")) {
+  fail("About page is missing the portrait alt text");
+}
+if (!about.includes("/media/sebastian/sebastian-640.jpg")) fail("About page is missing the portrait");
+if (about.includes(">SG<")) fail("About page still shows the monogram");
 if (!/Basert i Oslo, leverer i hele landet/.test(home) || !/Norway/.test(home)) {
   fail("Home must state nationwide delivery and Norway in structured data");
 }
@@ -396,6 +401,10 @@ if (!/href="\/en\/contact\/"[^>]*>\s*Book a site survey/.test(englishHome)) {
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
 if (!englishAbout.includes("Founder &amp; CEO")) fail("English about page is missing the role");
+if (!englishAbout.includes("Sebastian Godtfredsen, Founder") || !englishAbout.includes("CEO of Operiq")) {
+  fail("English about page is missing the portrait alt text");
+}
+if (!englishAbout.includes("/media/sebastian/sebastian-640.jpg")) fail("English about page is missing the portrait");
 if (!englishAbout.includes("Hanwha Vision STEP partner · Axis Channel Partner")) {
   fail("English about page is missing the company credentials");
 }
