@@ -23,10 +23,10 @@ export function hreflangSet(id: PageId) {
   return { nb, en: enUrl, xDefault: nb };
 }
 
-const svgFrom = ["GATE", "PARKERING", "VAREMOTTAK", "AVFALL", "TEKN.", "FIBER INN", "Næringsbygg", "ILLUSTRASJON"] as const;
+const svgFrom = ["GATE", "PARKERING", "VAREMOTTAK", "AVFALL", "TEKN.", "FIBER INN", "Næringsbygg"] as const;
 
-const mapAriaNb = "Illustrasjon av en næringseiendom med dekningsområder";
-const mapAriaEn = "Illustration of a commercial property with coverage zones";
+const mapAriaNb = "Prinsippskisse av en næringseiendom med dekningsområder";
+const mapAriaEn = "Schematic of a commercial property with coverage zones";
 
 export function localizeMap(svg: string, locale: Locale): string {
   if (locale !== "en") return svg;

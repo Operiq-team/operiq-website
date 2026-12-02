@@ -1,6 +1,6 @@
 ---
 import map from "../assets/coverage.svg?raw";
-import { localizeMap, ui, type Locale } from "../i18n";
+import { localizeMap, pathFor, ui, type Locale } from "../i18n";
 
 interface Props {
   locale?: Locale;
@@ -8,6 +8,7 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).coverage;
+const contact = pathFor(locale, "contact");
 const inline = localizeMap(map, locale);
 const zoom = localizeMap(map, locale)
   .replaceAll('id="', 'id="z')
@@ -51,6 +52,9 @@ const zoom = localizeMap(map, locale)
     <div class="cov-steps">
       {t.steps.map((step) => <div><b>{step[0]}</b><span>{step[1]}</span></div>)}
     </div>
+    <p class="future-cta">
+      <a class="btn" href={contact} data-track="primary_cta_click">{ui(locale).ctaShort} <span class="arr">→</span></a>
+    </p>
   </div>
   <dialog id="cov-dialog" class="cov-dialog" aria-labelledby="cov-dialog-title">
     <div class="cov-dialog-bar">

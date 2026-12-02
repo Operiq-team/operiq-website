@@ -1,5 +1,5 @@
 ---
-import { ui, type Locale } from "../i18n";
+import { pathFor, ui, type Locale } from "../i18n";
 import Picture from "./Picture.astro";
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).process;
+const contact = pathFor(locale, "contact");
 ---
 
 <section class="section section-alt" id="how">
@@ -32,7 +33,6 @@ const t = ui(locale).process;
                 sizes="(max-width: 700px) 100vw, 280px"
                 priority={true}
               />
-              <figcaption>{ui(locale).illustration}</figcaption>
             </figure>
             <span class="num">{String(index + 1).padStart(2, "0")}</span>
             <h3>{step[2]}</h3>
@@ -42,5 +42,8 @@ const t = ui(locale).process;
         ))
       }
     </ol>
+    <p class="future-cta">
+      <a class="btn" href={contact} data-track="primary_cta_click">{ui(locale).ctaShort} <span class="arr">→</span></a>
+    </p>
   </div>
 </section>

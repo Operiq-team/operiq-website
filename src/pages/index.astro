@@ -27,6 +27,7 @@ const contact = pathFor(locale, "contact");
         <span class="pill"><i class="dot"></i>{t.pill}</span>
         <h1>{t.h1a}<br /><em>{t.h1b}</em></h1>
         <p class="lead">{t.lead}</p>
+        <p class="segment">{t.segment}</p>
         <div class="actions">
           <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#how" data-track="primary_cta_click" data-track-type="prosess">{t.ctaProcess}</a>
@@ -56,20 +57,14 @@ const contact = pathFor(locale, "contact");
           </div>
           <div class="c-row">
             <div class="panel">
-              <h5>{t.events} <span>{ui(locale).illustration}</span></h5>
-              <div class="ev"><time>23:47</time><div><b>{t.ev1}</b> · {t.ev1n}</div></div>
-              <div class="ev"><time>23:41</time><div><b>{t.ev2}</b> · {t.ev2n}</div></div>
-              <div class="ev"><time>23:12</time><div><b>{t.ev3}</b> · {t.ev3n}</div></div>
-              <div class="ev"><time>22:30</time><div><b>{t.ev4}</b> · {t.ev4n}</div></div>
-            </div>
-            <div class="panel">
-              <h5>{t.deter} <span class="pilot">{t.concept}</span></h5>
-              <p class="concept-copy">{t.conceptCopy}</p>
-              <p class="concept-flag">{t.conceptFlag}</p>
+              <h5>{t.events}</h5>
+              <div class="ev"><time>23:47</time><div><b>{t.ev1}</b></div></div>
+              <div class="ev"><time>23:41</time><div><b>{t.ev2}</b></div></div>
+              <div class="ev"><time>23:12</time><div><b>{t.ev3}</b></div></div>
+              <div class="ev"><time>22:30</time><div><b>{t.ev4}</b></div></div>
             </div>
           </div>
         </div>
-        <p class="illu">{t.consoleCaption}</p>
       </div>
     </div>
   </section>
@@ -124,13 +119,11 @@ const contact = pathFor(locale, "contact");
         </article>
       </div>
       <p>{t.keep}</p>
-      <ul class="service-cards">
-        {t.cards.map((card) => <li><h3>{card[0]}</h3><p>{card[1]}</p></li>)}
-      </ul>
+      <p>{t.reviewNote}</p>
       <p class="future-cta">
         <a class="btn" href={`${contact}?type=eksisterende`} data-track="primary_cta_click" data-track-type="eksisterende">{t.review}</a>
       </p>
-      <p>{t.reviewNote} <a class="link-arrow" href={pathFor(locale, "existing")}>{t.reviewLink}</a></p>
+      <p><a class="link-arrow" href={pathFor(locale, "existing")}>{t.reviewLink}</a></p>
     </div>
   </section>
 
@@ -144,9 +137,8 @@ const contact = pathFor(locale, "contact");
         <p>{t.fnP}</p>
       </div>
       <ul class="pilot-grid">
-        <li class="glass"><h3>{t.fn1h} <span class="status now">{ui(locale).available}</span></h3><p>{t.fn1p}</p></li>
-        <li class="glass"><h3>{t.fn2h} <span class="status now">{ui(locale).available}</span></h3><p>{t.fn2p}</p></li>
-        <li class="glass"><h3>{t.fn3h} <span class="status later">{ui(locale).inDevelopment}</span></h3><p>{t.fn3p}</p></li>
+        <li class="glass"><h3>{t.fn1h}</h3><p>{t.fn1p}</p></li>
+        <li class="glass"><h3>{t.fn2h}</h3><p>{t.fn2p}</p></li>
       </ul>
     </div>
   </section>
@@ -167,14 +159,31 @@ const contact = pathFor(locale, "contact");
 
   <section class="section section-alt" id="om">
     <div class="container">
-      <div class="sec-head">
-        <div>
+      <div class="about-grid">
+        <div class="about-intro">
           <p class="kicker">{t.aboutKicker}</p>
           <h2>{t.aboutH}</h2>
         </div>
-        <div>{t.about.map((paragraph) => <p>{paragraph}</p>)}</div>
+        <div class="about-person">
+          <div class="person">
+            <div class="portrait" aria-hidden="true"><span>SG</span></div>
+            <div>
+              <p class="person-name" translate="no">{t.aboutName}</p>
+              <p class="role">{t.aboutRole}</p>
+            </div>
+          </div>
+          <p>{t.aboutP}</p>
+          <ul class="creds">
+            <li>{t.aboutCredCompany}</li>
+            <li>{t.aboutCredPersonal}</li>
+          </ul>
+          <p>{t.aboutClose}</p>
+        </div>
+        <p class="future-cta about-actions">
+          <a class="link-arrow" href={pathFor(locale, "about")}>{t.aboutLink}</a>
+          <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting}</a>
+        </p>
       </div>
-      <p><a class="link-arrow" href={pathFor(locale, "about")}>{t.aboutLink}</a></p>
     </div>
   </section>
 
@@ -190,7 +199,6 @@ const contact = pathFor(locale, "contact");
           </div>
           <div class="legend"><span><i class="pilot"></i>{t.legend[0]}</span><span><i class="std"></i>{t.legend[1]}</span><span><i class="rl"></i>{t.legend[2]}</span></div>
         </div>
-        <p class="illu">{t.mapNote}</p>
       </div>
       <div>
         <p class="kicker">{t.portKicker}</p>
@@ -228,7 +236,6 @@ const contact = pathFor(locale, "contact");
         <div>
           <p>{t.nextP} {ui(locale).coverageLine}.</p>
           <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
-          <p><a class="link-arrow" href={`${contact}?type=nytt`} data-track="primary_cta_click" data-track-type="nytt">{t.proposal}</a></p>
           <a class="cta-mail" href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
           <a class="cta-mail" href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
         </div>
