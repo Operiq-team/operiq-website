@@ -124,36 +124,21 @@ for (const snippet of requiredInSite) {
   if (!home.includes(snippet)) fail(`Home is missing ${snippet}`);
 }
 if (!home.includes("Intelligent overvåkning")) fail("Home is missing the headline");
-if (!home.includes("Ditt anlegg. Dine opptak. Full kontroll.")) fail("Home is missing the ownership heading");
-if (!home.includes("Det som skjer på eiendommen, havner i driftsbudsjettet.")) fail("Home is missing the short problem line");
-if ((home.match(/<section\b/g) || []).length !== 4) fail("Home must have exactly four sections");
-for (const gone of [
-  "Kan kameraanlegget koste mer enn det bør?",
-  "Fra passiv overvåkning til aktiv avskrekking.",
-  "Én leverandør. Fra befaring til ferdig anlegg.",
-  "Riktig dekning starter med hele eiendommen.",
-  "Én standard. På tvers av eiendomsporteføljen.",
-  "Personvern, sikkerhet og etterlevelse.",
-  "Teknisk kompetanse og praktisk eiendomsdrift.",
-  "id=\"utfordringer\"",
-  "id=\"dekning\"",
-  "id=\"eksisterende\"",
-  "id=\"how\"",
-  "id=\"om\"",
-  "id=\"portefolje\"",
-  "id=\"ansvar\"",
-]) {
-  if (home.includes(gone)) fail(`Home still contains a removed section: ${gone}`);
+if (!home.includes("Bedre oversikt og full kontroll over eget utstyr, uten unødvendig leverandørbinding.")) {
+  fail("Home is missing the short lead");
 }
-if (!home.includes('id="referanse"')) fail("Home reference anchor is missing");
-if (!home.includes('id="losning"')) fail("Home solution anchor is missing");
+if ((home.match(/<section\b/g) || []).length !== 4) fail("Home must have exactly four sections");
+if (!home.includes("Les mer om løsningen")) fail("Home is missing the link to the solution page");
+if (!home.includes('href="/losning/"')) fail("Home does not link to /losning/");
+if (!home.includes('href="/referanser/"')) fail("Home does not link to /referanser/");
 if (!home.includes("+47 919 94 544")) fail("Home is missing the phone number");
 if (!home.includes("tel:+4791994544")) fail("Home is missing the tel link");
 if (!home.includes('data-track="primary_cta_click"')) fail("Home is missing tracked calls to action");
 if (!home.includes('data-track="phone_click"') || !home.includes('data-track="email_click"')) {
   fail("Home is missing phone or email tracking");
 }
-if (!home.includes("3 års garanti på kameraer")) fail("Home must limit the camera warranty");
+if (home.includes("Operiq Secure")) fail("Home title still says Operiq Secure");
+if (home.includes("Personvern, sikkerhet og etterlevelse")) fail("Home still has the compliance heading");
 if (/sertifisert/i.test(home)) fail("Home must not say certified");
 if (/underleverand/i.test(home)) fail("Home must not mention subcontractors");
 if (home.includes("Agent vurderer")) fail("Home still shows an agent deciding events");
@@ -176,35 +161,28 @@ if (home.includes("ingen referanse") || home.includes("vi oppgir ikke")) {
   fail("Home still says there are no references");
 }
 
-const secure = await readFile(path.join(dist, "kameraovervaking/index.html"), "utf8");
-if (secure.includes("AI-videoanalyse") || secure.includes("ingen prisliste")) {
-  fail("Kamera page still has defensive copy that should be gone");
+const solution = await readFile(path.join(dist, "losning/index.html"), "utf8");
+if (!solution.includes("Dette leverer vi")) fail("Solution page is missing the delivery heading");
+if (!solution.includes("3 års garanti på kameraer, i henhold til leveransevilkårene.")) {
+  fail("Solution page must limit the 3-year warranty to cameras");
 }
-if (secure.includes("ingen referanse") || secure.includes("vi oppgir ikke")) {
-  fail("Kamera page still says there are no references");
+if (!solution.includes('id="eksisterende"')) fail("Solution page is missing the existing-system anchor");
+if (!solution.includes('id="hvem"')) fail("Solution page is missing the audience anchor");
+if (!solution.includes("Næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.")) {
+  fail("Solution page is missing the audience line");
 }
-if (!secure.includes("IP-kameraer")) fail("Kamera page is missing IP cameras");
-if (!secure.includes("Bestill befaring")) fail("Kamera page is missing the survey button");
-if (!secure.includes("PoE")) fail("Kamera page is missing PoE");
-if (!secure.includes("Porter åpnes ikke mot internett som utgangspunkt.")) {
-  fail("Kamera page is missing the closed-network principle");
+if (!solution.includes("én standard og én kontakt")) fail("Solution page is missing the multi-building line");
+if (solution.includes("Operiq Secure") || solution.includes("Personvern, sikkerhet og etterlevelse")) {
+  fail("Solution page still has Operiq Secure or the compliance heading");
 }
-if (!secure.includes("3 års garanti på kameraer, i henhold til leveransevilkårene.")) {
-  fail("Kamera page must limit the 3-year warranty to cameras");
+if (solution.includes("Nkom") || /autorisert installatør/i.test(solution)) {
+  fail("Solution page has legal-requirement text");
 }
-if (/garanti på (anlegget|installasjonen|kabling|øvrig utstyr)|livstidsgaranti|full garanti/i.test(secure)) {
-  fail("Kamera page extends the warranty beyond the cameras");
-}
-if (!secure.includes("Fra passiv overvåkning til aktiv avskrekking.")) fail("Kamera page is missing deterrence");
-if (!secure.includes("Riktig dekning starter med hele eiendommen.")) fail("Kamera page is missing coverage");
-if (!secure.includes("Prinsippskisse, ikke et faktisk anlegg.")) fail("Kamera page must label the coverage map as a schematic");
-if (!secure.includes("Én leverandør. Fra befaring til ferdig anlegg.")) fail("Kamera page is missing the process");
-if (!secure.includes('id="how"')) fail("Kamera page is missing the process anchor");
-if (!secure.includes(">Du får<") && !secure.includes(">Du får ")) fail("Kamera page process steps are missing Du får");
+const references = await readFile(path.join(dist, "referanser/index.html"), "utf8");
 
 for (const [name, html] of [
   ["Home", home],
-  ["Kamera page", secure],
+  ["References", references],
 ]) {
   for (const fact of referenceFacts) {
     if (!html.includes(fact)) fail(`${name} is missing reference fact: ${fact}`);
@@ -222,11 +200,9 @@ for (const [name, html] of [
   }
 }
 
-const butikk = await readFile(path.join(dist, "butikk/index.html"), "utf8");
 const about = await readFile(path.join(dist, "om-oss/index.html"), "utf8");
 const signEarly = await readFile(path.join(dist, "kamera-info/index.html"), "utf8");
 for (const [name, html] of [
-  ["Butikk", butikk],
   ["About", about],
   ["Sign", signEarly],
 ]) {
@@ -274,32 +250,32 @@ if (!contact.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
 if (!contact.includes("+47 919 94 544") || !contact.includes("tel:+4791994544")) {
   fail("Contact page is missing the phone number");
 }
-const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf8");
-if (building.includes("Riktig dekning starter med hele eiendommen.")) {
-  fail("Coverage map heading belongs on the technology page");
+const redirects = await readFile(path.join(dist, "_redirects"), "utf8");
+for (const rule of [
+  "/naeringsbygg/ /losning/ 301",
+  "/kameraovervaking/ /losning/ 301",
+  "/eksisterende-kameraanlegg/ /losning/#eksisterende 301",
+  "/lager-og-logistikk/ /losning/#hvem 301",
+  "/butikk/ /losning/#hvem 301",
+  "/eiendomsportefoljer/ /losning/#hvem 301",
+  "/en/commercial-buildings/ /en/solution/ 301",
+  "/en/camera-surveillance/ /en/solution/ 301",
+  "/en/existing-systems/ /en/solution/#eksisterende 301",
+  "/en/warehouse-logistics/ /en/solution/#hvem 301",
+  "/en/retail-chains/ /en/solution/#hvem 301",
+  "/en/portfolios/ /en/solution/#hvem 301",
+]) {
+  if (!redirects.includes(rule)) fail(`dist/_redirects is missing ${rule}`);
 }
-if (!building.includes("Det som skjer på eiendommen, havner i driftsbudsjettet.")) {
-  fail("Næringsbygg is missing the problems section");
-}
-if (!building.includes("Kamera hindrer ikke alle hendelser.")) fail("Næringsbygg is missing the problems close");
-const existingPage = await readFile(path.join(dist, "eksisterende-kameraanlegg/index.html"), "utf8");
-if (!existingPage.includes("Leid anlegg eller binding") || !existingPage.includes("Anlegg dere allerede eier")) {
-  fail("Existing-systems page is missing the lease comparison");
-}
-const portfolioPage = await readFile(path.join(dist, "eiendomsportefoljer/index.html"), "utf8");
-if (!portfolioPage.includes("Det samme prinsippet gjelder lager, logistikk og kjeder.")) {
-  fail("Portfolio page is missing the scope line");
-}
-if (!building.includes("type=eksisterende") || !building.includes("type=nytt")) {
-  fail("Næringsbygg must link to both existing and new inquiries");
+if (!solution.includes("type=eksisterende")) {
+  fail("Solution page must link to an existing-system enquiry");
 }
 
 const privacy = await readFile(path.join(dist, "personvern/index.html"), "utf8");
 if (!privacy.includes("behandlingsansvarlig")) fail("Privacy page is missing controller language");
-if (!privacy.includes("En teknisk installasjon gjør ikke overvåkningen lovlig i seg selv.")) {
-  fail("Privacy page is missing the installation sentence");
+if (privacy.includes("Personvern, sikkerhet og etterlevelse")) {
+  fail("Privacy page still uses the compliance heading");
 }
-if (!privacy.includes("Individuell GDPR-tilpasning")) fail("Privacy page is missing the GDPR checklist");
 if (!privacy.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
   fail("Privacy page is missing the Turnstile addendum");
 }
@@ -332,10 +308,10 @@ if (/X-Robots-Tag:\s*noindex/i.test(catchAll)) {
 }
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
-for (const route of ["https://operiq.no/", "https://operiq.no/kameraovervaking/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
+for (const route of ["https://operiq.no/", "https://operiq.no/losning/", "https://operiq.no/referanser/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/solution/", "https://operiq.no/en/references/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
   if (!sitemap.includes(route)) fail(`Sitemap is missing ${route}`);
 }
-if (sitemap.includes("https://operiq.no/kameraovervaking<") || sitemap.includes("https://operiq.no/en<")) {
+if (sitemap.includes("https://operiq.no/kameraovervaking") || sitemap.includes("https://operiq.no/naeringsbygg") || sitemap.includes("/en/commercial-buildings")) {
   fail("Sitemap still lists a slashless page URL");
 }
 if (sitemap.includes("eiendomsdrift")) fail("Sitemap still lists eiendomsdrift");
@@ -358,35 +334,20 @@ if (!englishHome.includes("Book a site survey")) fail("English home is missing t
 if ((englishHome.match(/<section\b/g) || []).length !== 4) fail("English home must have exactly four sections");
 if (!englishHome.includes("Intelligent Surveillance.")) fail("English home is missing the hero line");
 if (!englishHome.includes("You Own the System.")) fail("English home is missing the ownership line");
-if (!englishHome.includes("Modern surveillance systems for commercial properties and real estate portfolios.")) {
-  fail("English home is missing the approved supporting copy");
+if (!englishHome.includes("Clearer oversight and full control of your own equipment, without unnecessary vendor lock-in.")) {
+  fail("English home is missing the short lead");
 }
 if (!englishHome.includes("Vendor-independent, any brand.")) fail("English home is missing the segment line");
-if (!englishHome.includes("What happens on the property ends up in the operating budget.")) {
-  fail("English home is missing the short problem line");
-}
 if (!englishHome.includes('hreflang="en" href="https://operiq.no/en/"')) fail("English home hreflang is wrong");
 if (!englishHome.includes("Org. no. 927 212 056")) fail("English home is missing Org. no.");
-if (!englishHome.includes('id="referanse"')) fail("English home reference anchor is missing");
-const englishSecure = await readFile(path.join(dist, "en", "camera-surveillance", "index.html"), "utf8");
-if (!englishSecure.includes("Site Assessment") || !englishSecure.includes("Testing, Handover")) {
-  fail("English technology page is missing the process step names");
+if (!englishHome.includes('href="/en/solution/"')) fail("English home does not link to the solution page");
+if (!englishHome.includes('href="/en/references/"')) fail("English home does not link to the references page");
+const englishSolution = await readFile(path.join(dist, "en", "solution", "index.html"), "utf8");
+if (!englishSolution.includes('id="eksisterende"') || !englishSolution.includes('id="hvem"')) {
+  fail("English solution page is missing the anchors");
 }
-if (!englishSecure.includes("Schematic of a commercial property with coverage zones")) {
-  fail("English technology page is missing the coverage-map label");
-}
-if (!englishSecure.includes("From passive surveillance to active deterrence.")) {
-  fail("English technology page is missing deterrence");
-}
-const englishCommercial = await readFile(path.join(dist, "en", "commercial-buildings", "index.html"), "utf8");
-if (!englishCommercial.includes("insurance excesses")) fail("English commercial page is missing the problems costs");
-if (!englishCommercial.includes("Tenant complaints")) fail("English commercial page is missing tenant complaints");
-const englishPortfolio = await readFile(path.join(dist, "en", "portfolios", "index.html"), "utf8");
-if (!englishPortfolio.includes("One Standard. Across Your Property Portfolio.")) {
-  fail("English portfolio page is missing the headline");
-}
-if (!englishPortfolio.includes("The same principle covers warehouses, logistics and chains.")) {
-  fail("English portfolio page is missing the scope line");
+if (!englishSolution.includes("Commercial property, housing co-operatives, shopping centres and buildings with high security requirements.")) {
+  fail("English solution page is missing the audience line");
 }
 if (!/href="\/en\/contact\/"[^>]*>\s*Book a site survey/.test(englishHome)) {
   fail("The English site-survey button should open contact");
@@ -410,10 +371,9 @@ if (!englishAbout.includes("Hanwha Vision STEP partner · Axis Channel Partner")
 }
 if (!englishAbout.includes("a personal certification.")) fail("English about page must keep XCDE personal");
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
-if (!englishPrivacy.includes("A technical installation does not, by itself, make the surveillance lawful.")) {
-  fail("English privacy page is missing the installation sentence");
+if (englishPrivacy.includes("Privacy, Security and Compliance")) {
+  fail("English privacy page still uses the compliance heading");
 }
-if (!englishPrivacy.includes("Individual GDPR adaptation")) fail("English privacy page is missing the checklist");
 if (!englishPrivacy.includes("https://www.datatilsynet.no/en/")) {
   fail("English privacy page should link to the English Datatilsynet page");
 }
@@ -451,7 +411,7 @@ if (!englishContact.includes("post@operiq.no") || !englishContact.includes("+47 
 if ((englishContact.match(/Nothing (?:is|has been) sent/g) || []).length > 1) {
   fail("English contact page repeats the nothing-is-sent note");
 }
-for (const route of ["commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "camera-surveillance", "about", "contact", "privacy", "camera-notice"]) {
+for (const route of ["solution", "references", "about", "contact", "privacy", "camera-notice"]) {
   try {
     await readFile(path.join(dist, "en", route, "index.html"), "utf8");
   } catch {

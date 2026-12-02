@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Reference from "../components/Reference.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 import { site } from "../site";
 
@@ -10,110 +9,62 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).home;
+const ref = ui(locale).reference;
 const tel = site.phone.replace(/\s/g, "");
 const contact = pathFor(locale, "contact");
-const how = `${pathFor(locale, "secure")}#how`;
+const solution = pathFor(locale, "solution");
+const references = pathFor(locale, "references");
 ---
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "home")} locale={locale}>
-  <section class="hero command">
-    <div class="hero-bg"></div>
-    <div class="hero-gridlines"></div>
-    <div class="hero-scan"></div>
-    <div class="container hero-command">
-      <div>
-        <span class="pill"><i class="dot"></i>{t.pill}</span>
-        <h1>{t.h1a}<br /><em>{t.h1b}</em></h1>
-        <p class="lead">{t.lead}</p>
-        <p class="segment">{t.segment}</p>
-        <p class="problem-line">{t.problem}</p>
-        <div class="actions">
-          <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href={how} data-track="primary_cta_click" data-track-type="prosess">{t.ctaProcess}</a>
-        </div>
-        <div class="facts">
-          <div><b>{t.fact1b}</b>{t.fact1}</div>
-          <div><b>{t.fact2b}</b>{t.fact2}</div>
-          <div><b>{t.fact3b}</b>{t.fact3}</div>
-        </div>
-      </div>
-      <div class="console-wrap">
-        <div class="console glass" aria-hidden="true">
-          <div class="c-top">
-            <div class="t"><i class="dot"></i>{t.console}</div>
-            <div class="clock">23:47:12</div>
-          </div>
-          <div class="cam-tiles">
-            <div class="cam" style="background-image:url(/img/facade-night.webp)">
-              <div class="rec"><i></i>REC</div>
-              <div class="box"><span>PERSON</span></div>
-              <div class="sweep"></div>
-              <div class="lbl">{t.cam1}</div>
-            </div>
-            <div class="cam cam-warehouse"><div class="rec"><i></i>REC</div><div class="lbl">{t.cam2}</div></div>
-            <div class="cam cam-yard"><div class="rec"><i></i>REC</div><div class="lbl">{t.cam3}</div></div>
-            <div class="cam cam-shop"><div class="rec"><i></i>REC</div><div class="lbl">{t.cam4}</div></div>
-          </div>
-          <div class="c-row">
-            <div class="panel">
-              <h5>{t.events}</h5>
-              <div class="ev"><time>23:47</time><div><b>{t.ev1}</b></div></div>
-              <div class="ev"><time>23:41</time><div><b>{t.ev2}</b></div></div>
-              <div class="ev"><time>23:12</time><div><b>{t.ev3}</b></div></div>
-              <div class="ev"><time>22:30</time><div><b>{t.ev4}</b></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section class="block hero-short">
+    <div class="container narrow">
+      <h1>{t.h1a}<br /><em>{t.h1b}</em></h1>
+      <p class="lead">{t.lead}</p>
+      <p>{t.segment}</p>
+      <p class="actions">
+        <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
+      </p>
     </div>
   </section>
 
-  <section class="section" id="losning">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">{t.ownKicker}</p>
-          <h2>{t.ownH}</h2>
-        </div>
-        <p>{t.ownP}</p>
-      </div>
-      <div class="value-grid">
-        <article class="v v-wide glass"><span class="ic">{t.infra}</span><h3>{t.infraH}</h3><p>{t.infraP}</p></article>
-        <article class="v glass"><span class="ic">{t.ownEq}</span><h3>{t.ownEqH}</h3><p>{t.ownEqP}</p></article>
-        <article class="v glass"><span class="ic">{t.war}</span><h3>{t.warH}</h3><p>{t.warP}</p></article>
-        <article class="v glass"><span class="ic">{t.access}</span><h3>{t.accessH}</h3><p>{t.accessP}</p></article>
-        <article class="v glass"><span class="ic">{t.quote}</span><h3>{t.quoteH}</h3><p>{t.quoteP}</p></article>
-        <article class="v v-sand glass"><span class="ic">{t.vendor}</span><h3>{t.vendorH}</h3><p>{t.vendorP}</p></article>
-      </div>
+  <section class="block">
+    <div class="container narrow">
+      <h2>{ui(locale).nav.solution}</h2>
+      <p>{t.solutionP}</p>
+      <ul class="plain">
+        {t.points.map((item) => <li>{item}</li>)}
+      </ul>
+      <p><a class="link-arrow" href={solution}>{t.more}</a></p>
     </div>
   </section>
 
-  <section class="section section-alt" id="referanse">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">{t.refKicker}</p>
-          <h2>{t.refH}</h2>
-        </div>
-      </div>
-      <Reference locale={locale} compact />
+  <section class="block">
+    <div class="container narrow">
+      <h2>{t.refH}</h2>
+      <article id="ref-hegdehaugsveien">
+        <h3 translate="no">{ref.name}</h3>
+        <p>{ref.line}</p>
+      </article>
+      <article id="ref-kirkeristen">
+        <h3 translate="no">{ref.kirk}</h3>
+        <p>{ref.kirkBody}</p>
+      </article>
+      <p><a class="link-arrow" href={references}>{t.refMore}</a></p>
     </div>
   </section>
 
-  <section class="section section-tight" id="cta">
-    <div class="container">
-      <aside class="cta-band">
-        <div>
-          <p class="kicker">{t.nextKicker}</p>
-          <h2>{t.nextH}</h2>
-        </div>
-        <div>
-          <p>{t.nextP} {ui(locale).coverageLine}.</p>
-          <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
-          <a class="cta-mail" href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
-          <a class="cta-mail" href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
-        </div>
-      </aside>
+  <section class="block" id="cta">
+    <div class="container narrow">
+      <h2>{t.nextH}</h2>
+      <p>{t.nextP}</p>
+      <p class="actions">
+        <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
+      </p>
+      <p class="contact-line">
+        <a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
+        <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
+      </p>
     </div>
   </section>
 </Base>

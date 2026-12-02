@@ -39,21 +39,15 @@ export function legalLineFor(locale: "nb" | "en" = "nb"): string {
 export const legalLine = legalLineFor("nb");
 
 export const nav = [
-  { href: "/naeringsbygg", label: "Næringsbygg" },
-  { href: "/lager-og-logistikk", label: "Lager" },
-  { href: "/eiendomsportefoljer", label: "Portefølje" },
-  { href: "/#referanse", label: "Referanser" },
-  { href: "/kontakt", label: "Kontakt" },
+  { href: "/losning", label: "Løsning" },
+  { href: "/referanser", label: "Referanser" },
+  { href: "/om-oss", label: "Om oss" },
 ] as const;
 
 export const pages = [
   { path: "/" },
-  { path: "/kameraovervaking" },
-  { path: "/naeringsbygg" },
-  { path: "/lager-og-logistikk" },
-  { path: "/eiendomsportefoljer" },
-  { path: "/eksisterende-kameraanlegg" },
-  { path: "/butikk" },
+  { path: "/losning" },
+  { path: "/referanser" },
   { path: "/om-oss" },
   { path: "/kontakt" },
   { path: "/personvern" },

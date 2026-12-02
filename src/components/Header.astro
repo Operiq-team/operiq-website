@@ -16,11 +16,9 @@ const pageId = pageIdFromPath(current);
 const nbHref = pathFor("nb", pageId);
 const enHref = pathFor("en", pageId);
 const items = [
-  { href: pathFor(locale, "commercial"), label: t.nav.commercial },
-  { href: pathFor(locale, "warehouse"), label: t.nav.warehouse },
-  { href: pathFor(locale, "portfolio"), label: t.nav.portfolio },
-  { href: `${home === "/" ? "/" : home}#referanse`, label: t.nav.references },
-  { href: pathFor(locale, "contact"), label: t.nav.contact },
+  { href: pathFor(locale, "solution"), label: t.nav.solution },
+  { href: pathFor(locale, "references"), label: t.nav.references },
+  { href: pathFor(locale, "about"), label: t.nav.about },
 ];
 const cta = pathFor(locale, "contact");
 
@@ -43,15 +41,13 @@ function isCurrent(href: string) {
         ))
       }
     </nav>
-    <nav class="lang lang-desktop" aria-label={t.langLabel}>
-      <a href={nbHref} hreflang="nb-NO" lang="nb-NO" aria-current={locale === "nb" ? "true" : undefined}>NO</a>
-      <span aria-hidden="true">/</span>
-      <a href={enHref} hreflang="en" lang="en" aria-current={locale === "en" ? "true" : undefined}>EN</a>
-    </nav>
     {
       site.phone && (
-        <a class="header-phone" href={`tel:${tel}`} data-track="phone_click" translate="no">
-          {site.phone}
+        <a class="header-phone" href={`tel:${tel}`} data-track="phone_click" aria-label={site.phone} translate="no">
+          <svg class="phone-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 4h3l1 4-2 1a12 12 0 0 0 5 5l1-2 4 1v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z" />
+          </svg>
+          <span class="phone-full">{site.phone}</span>
         </a>
       )
     }
@@ -76,26 +72,12 @@ function isCurrent(href: string) {
               </a>
             ))
           }
-          {
-            site.phone && (
-              <a href={`tel:${tel}`} data-track="phone_click" translate="no">
-                {site.phone}
-              </a>
-            )
-          }
         </nav>
-        <nav class="lang lang-mobile" aria-label={t.langLabel}>
-          <a href={nbHref} data-switch="nb" hreflang="nb-NO" lang="nb-NO" aria-current={locale === "nb" ? "true" : undefined}>NO</a>
+        <nav class="lang" aria-label={t.langLabel}>
+          <a href={nbHref} hreflang="nb-NO" lang="nb-NO" aria-current={locale === "nb" ? "true" : undefined}>NO</a>
           <span aria-hidden="true">/</span>
-          <a href={enHref} data-switch="en" hreflang="en" lang="en" aria-current={locale === "en" ? "true" : undefined}>EN</a>
+          <a href={enHref} hreflang="en" lang="en" aria-current={locale === "en" ? "true" : undefined}>EN</a>
         </nav>
-        {
-          showCta && (
-            <a class="btn" href={cta} data-track="primary_cta_click">
-              {t.ctaShort}
-            </a>
-          )
-        }
       </div>
     </details>
   </div>
@@ -105,9 +87,7 @@ function isCurrent(href: string) {
   const path = location.pathname.replace(/\/$/, "") || "/";
   const id = pageIdFromPath(path);
   const hash = location.hash;
-  if (!hash) {
-    /* Equivalent page is already in the href. */
-  } else {
+  if (hash) {
     for (const link of document.querySelectorAll(".lang a")) {
       const locale = link.getAttribute("hreflang") === "en" ? "en" : "nb";
       link.setAttribute("href", pathFor(locale, id) + hash);
