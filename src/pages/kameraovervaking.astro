@@ -1,16 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
+import Coverage from "../components/Coverage.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Icon from "../components/Icon.astro";
+import Process from "../components/Process.astro";
 import Reference from "../components/Reference.astro";
-import Steps from "../components/Steps.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).secure;
+const home = ui(locale).home;
 const icons = ["camera", "cable", "network", "disk", "phone", "file"] as const;
-const steps = t.steps.map((step) => ({ title: step[0], text: step[1] }));
 ---
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "secure")} locale={locale}>
@@ -56,18 +57,29 @@ const steps = t.steps.map((step) => ({ title: step[0], text: step[1] }));
       </details>
     </div>
   </section>
+  <section class="section section-alt" id="funksjoner">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">{home.fnKicker}</p>
+          <h2>{home.fnH}</h2>
+        </div>
+        <p>{home.fnP}</p>
+      </div>
+      <ul class="pilot-grid">
+        <li class="glass"><h3>{home.fn1h}</h3><p>{home.fn1p}</p></li>
+        <li class="glass"><h3>{home.fn2h}</h3><p>{home.fn2p}</p></li>
+      </ul>
+    </div>
+  </section>
+  <Coverage locale={locale} />
   <section class="section section-alt" id="referanse">
     <div class="container"><Reference locale={locale} /></div>
   </section>
   <figure class="band">
     <img src="/img/fiber-night.jpg" alt={t.fiberAlt} width="1600" height="900" loading="lazy" decoding="async" />
   </figure>
-  <section class="section">
-    <div class="container">
-      <h2>{t.stepsH}</h2>
-      <Steps steps={steps} />
-    </div>
-  </section>
+  <Process locale={locale} />
   <section class="section section-alt">
     <div class="container">
       <h2>{t.handH}</h2>

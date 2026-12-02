@@ -7,6 +7,7 @@ import { legalLineFor, site } from "../site";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).privacy;
+const home = ui(locale).home;
 const tel = site.phone.replace(/\s/g, "");
 const orgLabel = locale === "en" ? "Org. no." : "org.nr";
 const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "https://www.datatilsynet.no/";
@@ -39,6 +40,11 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
         <p>{t.time}</p>
         <h2>{t.camH}</h2>
         <p>{t.cam}</p>
+        <p>{home.gdprP}</p>
+        <ul>
+          {home.gdpr.map((item) => <li><strong>{item[0]}.</strong> {item[1]}</li>)}
+        </ul>
+        <p>{home.gdprNote}</p>
         <p><a href={pathFor(locale, "notice")}>{t.filmed}</a>.</p>
         <h2>{t.rightsH}</h2>
         <p>{t.rights}</p>

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import PageHero from "../components/PageHero.astro";
+import Problems from "../components/Problems.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 
 interface Props { locale?: Locale }
@@ -51,6 +52,7 @@ const contact = pathFor(locale, "contact");
       <p>{t.legal} <a class="link-arrow" href={pathFor(locale, "privacy")}>{t.privacy}</a></p>
     </div>
   </section>
+  <Problems locale={locale} />
   <section class="section section-tight">
     <div class="container">
       <CtaBand title={t.ctaTitle} text={t.ctaText} href={`${contact}?type=eksisterende`} label={t.cta} />

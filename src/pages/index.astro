@@ -1,8 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Coverage from "../components/Coverage.astro";
-import Problems from "../components/Problems.astro";
-import Process from "../components/Process.astro";
 import Reference from "../components/Reference.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 import { site } from "../site";
@@ -15,6 +12,7 @@ const { locale = "nb" } = Astro.props;
 const t = ui(locale).home;
 const tel = site.phone.replace(/\s/g, "");
 const contact = pathFor(locale, "contact");
+const how = `${pathFor(locale, "secure")}#how`;
 ---
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "home")} locale={locale}>
@@ -28,9 +26,10 @@ const contact = pathFor(locale, "contact");
         <h1>{t.h1a}<br /><em>{t.h1b}</em></h1>
         <p class="lead">{t.lead}</p>
         <p class="segment">{t.segment}</p>
+        <p class="problem-line">{t.problem}</p>
         <div class="actions">
           <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting} <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="#how" data-track="primary_cta_click" data-track-type="prosess">{t.ctaProcess}</a>
+          <a class="btn btn-ghost" href={how} data-track="primary_cta_click" data-track-type="prosess">{t.ctaProcess}</a>
         </div>
         <div class="facts">
           <div><b>{t.fact1b}</b>{t.fact1}</div>
@@ -69,14 +68,6 @@ const contact = pathFor(locale, "contact");
     </div>
   </section>
 
-  <div class="strip">
-    <div class="container strip-row">
-      {t.strip.map((item, index) => <div><span>{String(index + 1).padStart(2, "0")}</span>{item}</div>)}
-    </div>
-  </div>
-
-  <Problems locale={locale} />
-
   <section class="section" id="losning">
     <div class="container">
       <div class="sec-head">
@@ -97,55 +88,7 @@ const contact = pathFor(locale, "contact");
     </div>
   </section>
 
-  <Coverage locale={locale} />
-
-  <section class="section section-alt" id="eksisterende">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">{t.exKicker}</p>
-          <h2>{t.exH}</h2>
-        </div>
-        <p>{t.exP}</p>
-      </div>
-      <div class="tco">
-        <article>
-          <h3>{t.leaseH}</h3>
-          <ul>{t.lease.map((item) => <li>{item}</li>)}</ul>
-        </article>
-        <article>
-          <h3>{t.ownedH}</h3>
-          <ul>{t.owned.map((item) => <li>{item}</li>)}</ul>
-        </article>
-      </div>
-      <p>{t.keep}</p>
-      <p>{t.reviewNote}</p>
-      <p class="future-cta">
-        <a class="btn" href={`${contact}?type=eksisterende`} data-track="primary_cta_click" data-track-type="eksisterende">{t.review}</a>
-      </p>
-      <p><a class="link-arrow" href={pathFor(locale, "existing")}>{t.reviewLink}</a></p>
-    </div>
-  </section>
-
-  <section class="section section-compact" id="neste">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">{t.fnKicker}</p>
-          <h2>{t.fnH}</h2>
-        </div>
-        <p>{t.fnP}</p>
-      </div>
-      <ul class="pilot-grid">
-        <li class="glass"><h3>{t.fn1h}</h3><p>{t.fn1p}</p></li>
-        <li class="glass"><h3>{t.fn2h}</h3><p>{t.fn2p}</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <Process locale={locale} />
-
-  <section class="section" id="referanse">
+  <section class="section section-alt" id="referanse">
     <div class="container">
       <div class="sec-head">
         <div>
@@ -153,76 +96,7 @@ const contact = pathFor(locale, "contact");
           <h2>{t.refH}</h2>
         </div>
       </div>
-      <Reference locale={locale} />
-    </div>
-  </section>
-
-  <section class="section section-alt" id="om">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-intro">
-          <p class="kicker">{t.aboutKicker}</p>
-          <h2>{t.aboutH}</h2>
-        </div>
-        <div class="about-person">
-          <div class="person">
-            <div class="portrait" aria-hidden="true"><span>SG</span></div>
-            <div>
-              <p class="person-name" translate="no">{t.aboutName}</p>
-              <p class="role">{t.aboutRole}</p>
-            </div>
-          </div>
-          <p>{t.aboutP}</p>
-          <ul class="creds">
-            <li>{t.aboutCredCompany}</li>
-            <li>{t.aboutCredPersonal}</li>
-          </ul>
-          <p>{t.aboutClose}</p>
-        </div>
-        <p class="future-cta about-actions">
-          <a class="link-arrow" href={pathFor(locale, "about")}>{t.aboutLink}</a>
-          <a class="btn" href={contact} data-track="primary_cta_click">{t.ctaExisting}</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="portefolje">
-    <div class="container chain">
-      <div>
-        <div class="map glass" aria-hidden="true">
-          <div class="stores">
-            <i class="pilot"></i><i class="std"></i><i class="std"></i><i class="std"></i><i class="std"></i><i class="std"></i>
-            <i class="std"></i><i class="std"></i><i class="rl"></i><i class="rl"></i><i class="rl"></i><i class="rl"></i>
-            <i class="rl"></i><i class="rl"></i><i class="rl"></i><i class="rl"></i><i class="rl"></i><i class="rl"></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <div class="legend"><span><i class="pilot"></i>{t.legend[0]}</span><span><i class="std"></i>{t.legend[1]}</span><span><i class="rl"></i>{t.legend[2]}</span></div>
-        </div>
-      </div>
-      <div>
-        <p class="kicker">{t.portKicker}</p>
-        <h2>{t.portH}</h2>
-        <p class="lead">{t.portP}</p>
-        <p>{t.portNote} <a class="link-arrow" href={pathFor(locale, "retail")}>{t.portRetail}</a> <a class="link-arrow" href={pathFor(locale, "portfolio")}>{t.portMore}</a></p>
-        <p class="future-cta"><a class="btn" href={`${contact}?type=portefolje`} data-track="primary_cta_click" data-track-type="portefolje">{t.portCta}</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="ansvar">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">{t.gdprKicker}</p>
-          <h2>{t.gdprH}</h2>
-        </div>
-        <p>{t.gdprP}</p>
-      </div>
-      <ul class="service-cards">
-        {t.gdpr.map((item) => <li><h3>{item[0]}</h3><p>{item[1]}</p></li>)}
-      </ul>
-      <p>{t.gdprNote} <a class="link-arrow" href={pathFor(locale, "privacy")}>{t.privacyLink}</a> <a class="link-arrow" href={pathFor(locale, "notice")}>{t.noticeLink}</a></p>
+      <Reference locale={locale} compact />
     </div>
   </section>
 

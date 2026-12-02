@@ -677,6 +677,16 @@ h3 {
 .how-steps p { margin: 0; font-size: 0.98rem; }
 
 .ref-list { display: grid; gap: 1rem; }
+.ref-stack.compact .ref-visual { min-height: 8rem; }
+.ref-stack.compact .ref-body { padding: 1.15rem 1.2rem 1.2rem; }
+.ref-stack.compact .experience { margin-top: 0.75rem; }
+.problem-line {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
 .ref { display: grid; overflow: hidden; border-radius: 26px; }
 .ref-visual {
   min-height: 14rem;

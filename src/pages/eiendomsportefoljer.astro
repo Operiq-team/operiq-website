@@ -23,6 +23,7 @@ const t = ui(locale).portfolio;
       <ol class="how-steps">
         {t.steps.map((step, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><h3>{step[0]}</h3><p>{step[1]}</p></li>)}
       </ol>
+      <p>{t.scope}</p>
       <p>{t.aside} <a class="link-arrow" href={pathFor(locale, "retail")}>{t.links[0]}</a> <a class="link-arrow" href={pathFor(locale, "commercial")}>{t.links[1]}</a> <a class="link-arrow" href={pathFor(locale, "warehouse")}>{t.links[2]}</a></p>
     </div>
   </section>
