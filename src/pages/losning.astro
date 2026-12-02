@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { pathFor, ui, type Locale } from "../i18n";
+
+interface Props { locale?: Locale }
+const { locale = "nb" } = Astro.props;
+const t = ui(locale).solution;
+const contact = pathFor(locale, "contact");
+---
+
+<Base title={t.title} description={t.description} path={pathFor(locale, "solution")} locale={locale}>
+  <section class="block hero-short">
+    <div class="container narrow">
+      <h1>{t.h}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="actions">
+        <a class="btn" href={contact} data-track="primary_cta_click">{ui(locale).ctaShort} <span class="arr">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="leveranse">
+    <div class="container narrow">
+      <h2>{t.deliverH}</h2>
+      <p>{t.deliverP}</p>
+      <ul class="plain">
+        {t.deliver.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{t.detect}</p>
+    </div>
+  </section>
+
+  <section class="block" id="prosess">
+    <div class="container narrow">
+      <h2>{t.workH}</h2>
+      <p>{t.workP}</p>
+      <ol class="plain steps">
+        {t.steps.map((item) => <li>{item}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="eksisterende">
+    <div class="container narrow">
+      <h2>{t.existingH}</h2>
+      <p>{t.existingP}</p>
+      <p>
+        <a class="btn" href={`${contact}?type=eksisterende`} data-track="primary_cta_click" data-track-type="eksisterende">{t.existingCta} <span class="arr">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="hvem">
+    <div class="container narrow">
+      <h2>{t.whoH}</h2>
+      <p>{t.whoP}</p>
+      <p>{t.whoMore}</p>
+    </div>
+  </section>
+</Base>

@@ -8,11 +8,11 @@ Merket er Plate 1.1. Topp og mørk bunntekst bruker `logo-white.svg` (symbol + n
 
 ## Referanse
 
-Én Operiq-referanse står på forsiden og `/kameraovervaking`: Hegdehaugsveien 36. Kameraanlegg i næringsbygg, Oslo. Ferdigstilt 2026. Bildet er illustrasjonsfoto, ikke fra stedet.
+To referanser står på forsiden og `/kameraovervaking`. Hegdehaugsveien 36: bare navnet, som ferdig kameraanlegg i næringsbygg i Oslo. Ikke årstall, kamerantall, eier, sitat eller foto fra stedet.
 
-Kirkeristen står for seg som prosjekterfaring. Kompleks næringseiendom i Oslo sentrum. 26 kameraer, ny fiberinfrastruktur og eget nettverk. Under installasjon, ferdig desember 2026.
+Kirkeristen, Oslo sentrum: næringseiendom med 26 kameraer, fiber og eget nett. Under installasjon, ferdig desember 2026. Ingen adresse, eiernavn, sitat eller foto fra stedet.
 
-Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre tall. Andre kundenavn skal ikke med.
+Ikke legg til andre kundenavn.
 
 ## Fotokreditering
 
@@ -30,7 +30,7 @@ Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De
 | fiber-panel | Brett Sayles | https://www.pexels.com/photo/blue-patch-cables-plugged-on-patch-panel-4425157/ |
 | skjerm-arbeidsbord | Tito Noverian Putra | https://www.pexels.com/photo/modern-computer-screens-and-keyboard-in-dark-room-1820328/ |
 
-Prosessbildene på forsiden er de tre siste pluss næringsbyggfasaden. De er merket «Illustrasjon». De viser ikke et Operiq-anlegg, og ingen personer kan identifiseres. Et nærbilde av en stikkontakt og et skjermbilde av et prosjekttavle-verktøy ble ikke brukt, fordi de ville se ut som noe annet enn kameraanlegg.
+Prosessbildene på forsiden er de tre siste pluss næringsbyggfasaden. De viser ikke et Operiq-anlegg, og ingen personer kan identifiseres. Alt-teksten sier det. Det er ikke et synlig «Illustrasjon»-merke på hvert steg. Et nærbilde av en stikkontakt og et skjermbilde av et prosjekttavle-verktøy ble ikke brukt, fordi de ville se ut som noe annet enn kameraanlegg.
 
 Åpne punkter eier må bekrefte, står som `TODO(eier)` i kildekoden. Søk etter den teksten før siden tas i bruk.
 

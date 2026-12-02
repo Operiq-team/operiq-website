@@ -15,9 +15,12 @@ export const TOPICS = {
 
 export const PROPERTY_TYPES = {
   naering: "Næringsbygg",
+  borettslag: "Borettslag",
+  kjopesenter: "Kjøpesenter",
   lager: "Lager og logistikk",
   portefolje: "Eiendomsportefølje",
   butikk: "Butikk",
+  sikkerhet: "Bygg med høye sikkerhetskrav",
   annet: "Annet",
 };
 

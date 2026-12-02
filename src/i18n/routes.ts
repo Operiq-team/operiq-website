@@ -3,12 +3,8 @@ export type Locale = (typeof locales)[number];
 
 export const pageIds = [
   "home",
-  "commercial",
-  "warehouse",
-  "portfolio",
-  "existing",
-  "retail",
-  "secure",
+  "solution",
+  "references",
   "about",
   "contact",
   "privacy",
@@ -25,12 +21,8 @@ export type PageId = (typeof pageIds)[number];
  */
 export const paths: Record<PageId, Record<Locale, string>> = {
   home: { nb: "/", en: "/en/" },
-  commercial: { nb: "/naeringsbygg/", en: "/en/commercial-buildings/" },
-  warehouse: { nb: "/lager-og-logistikk/", en: "/en/warehouse-logistics/" },
-  portfolio: { nb: "/eiendomsportefoljer/", en: "/en/portfolios/" },
-  existing: { nb: "/eksisterende-kameraanlegg/", en: "/en/existing-systems/" },
-  retail: { nb: "/butikk/", en: "/en/retail-chains/" },
-  secure: { nb: "/kameraovervaking/", en: "/en/camera-surveillance/" },
+  solution: { nb: "/losning/", en: "/en/solution/" },
+  references: { nb: "/referanser/", en: "/en/references/" },
   about: { nb: "/om-oss/", en: "/en/about/" },
   contact: { nb: "/kontakt/", en: "/en/contact/" },
   privacy: { nb: "/personvern/", en: "/en/privacy/" },

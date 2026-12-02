@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import PageHero from "../components/PageHero.astro";
+import Picture from "../components/Picture.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 import { legalLineFor, site } from "../site";
 
@@ -13,11 +14,30 @@ const tel = site.phone.replace(/\s/g, "");
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "about")} locale={locale}>
   <PageHero kicker={t.kicker} title={t.h} lead={t.lead} />
-  <section class="section">
-    <div class="container split">
-      <div class="section-head"><h2>{t.h2}</h2></div>
-      <div class="prose prose-embed">
-        {t.body.map((paragraph) => <p>{paragraph}</p>)}
+  <section class="section section-follow">
+    <div class="container">
+      <p class="kicker">{t.whoH}</p>
+      <div class="person person-lg">
+        <div class="portrait lg">
+          <Picture
+            name="sebastian"
+            alt={t.portraitAlt}
+            width={864}
+            height={1152}
+            sizes="(max-width: 700px) 72px, 120px"
+            widths={[320, 480, 640, 864]}
+            fallbackWidth={640}
+          />
+        </div>
+        <div>
+          <h2 translate="no">{t.name}</h2>
+          <p class="role">{t.role}</p>
+          <p>{t.whoP}</p>
+          <ul class="creds">
+            <li>{t.credCompany}</li>
+            <li>{t.credPersonal}</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -40,7 +60,7 @@ const tel = site.phone.replace(/\s/g, "");
   <section class="section section-tight">
     <div class="container">
       <p class="form-note legal-note" translate="no">{legalLineFor(locale)}</p>
-      <CtaBand title={t.ctaTitle} text={t.ctaText} href={`${pathFor(locale, "contact")}?type=nytt`} label={ui(locale).home.proposal} />
+      <CtaBand title={t.ctaTitle} text={t.ctaText} href={pathFor(locale, "contact")} label={ui(locale).ctaShort} />
     </div>
   </section>
 </Base>

@@ -7,6 +7,7 @@ interface Props {
   sizes: string;
   priority?: boolean;
   widths?: number[];
+  fallbackWidth?: number;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   sizes,
   priority = false,
   widths = [640, 1024, 1600],
+  fallbackWidth = 1024,
 } = Astro.props;
 
 const srcset = (ext: string) => widths.map((w) => `/media/${name}/${name}-${w}.${ext} ${w}w`).join(", ");
@@ -26,7 +28,7 @@ const srcset = (ext: string) => widths.map((w) => `/media/${name}/${name}-${w}.$
   <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
   <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
   <img
-    src={`/media/${name}/${name}-1024.jpg`}
+    src={`/media/${name}/${name}-${fallbackWidth}.jpg`}
     srcset={srcset("jpg")}
     sizes={sizes}
     alt={alt}
