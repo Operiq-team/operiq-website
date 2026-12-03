@@ -91,14 +91,15 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About – Operiq" : "Om oss – Operiq",
     aboutDescription: en
-      ? "Operiq AS designs and delivers camera systems you own. Sebastian Godtfredsen, Founder & CEO. Karl Johans gate 11, 0154 Oslo."
-      : "Operiq AS prosjekterer og leverer kameraanlegg du eier. Sebastian Godtfredsen, daglig leder og gründer. Karl Johans gate 11, 0154 Oslo.",
+      ? "Operiq AS designs and delivers camera systems you own. Sebastian Godtfredsen, CEO / CFO. Karl Johans gate 11, 0154 Oslo."
+      : "Operiq AS prosjekterer og leverer kameraanlegg du eier. Sebastian Godtfredsen, daglig leder / CFO. Karl Johans gate 11, 0154 Oslo.",
     aboutH: en ? "About" : "Om oss",
     aboutLead: en
       ? "Operiq designs and delivers camera systems for larger properties. The customer owns the system. Recordings are stored in the building. We are independent of any one supplier and supply any brand."
       : "Operiq prosjekterer og leverer kameraanlegg for større eiendommer. Kunden eier anlegget. Opptakene lagres i bygget. Vi er leverandøruavhengige og leverer alle merker.",
     aboutName: "Sebastian Godtfredsen",
-    aboutRole: en ? "Founder & CEO" : "Daglig leder og gründer",
+    aboutRole: en ? "CEO / CFO" : "Daglig leder / CFO",
+    aboutAlt: en ? "Sebastian Godtfredsen, CEO / CFO" : "Sebastian Godtfredsen, daglig leder / CFO",
     aboutWho: en
       ? "Sebastian is responsible for surveys and system design. His background is technical property operations, networks and camera surveillance."
       : "Sebastian har ansvaret for befaring og prosjektering. Bakgrunnen er teknisk eiendomsdrift, nettverk og kameraovervåkning.",

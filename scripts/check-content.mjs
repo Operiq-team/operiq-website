@@ -392,14 +392,18 @@ for (const [name, html] of [
   if (!html.includes('class="lang-switch"')) fail(`${name} is missing the language switch`);
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
-if (!about.includes("Daglig leder og gründer")) fail("About page is missing the role");
+if (!about.includes("Daglig leder / CFO")) fail("About page is missing the role");
+if (!about.includes('alt="Sebastian Godtfredsen, daglig leder / CFO"')) fail("About portrait alt text is missing the title");
+if (/gründer|Founder/i.test(about)) fail("About page still says gründer or Founder");
 if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the company credential");
 if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.")) {
   fail("About page is missing the personal credential");
 }
 if ((about.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("About portrait must be used once");
 if (/axis/i.test(about) || /axis/i.test(englishAbout)) fail("About page names Axis");
-if (!englishAbout.includes("Founder")) fail("English about page is missing the role");
+if (!englishAbout.includes("CEO / CFO")) fail("English about page is missing the role");
+if (!englishAbout.includes('alt="Sebastian Godtfredsen, CEO / CFO"')) fail("English about portrait alt text is missing the title");
+if (/gründer|Founder/i.test(englishAbout)) fail("English about page still says gründer or Founder");
 if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
 if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
 if ((englishAbout.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("English about portrait must be used once");

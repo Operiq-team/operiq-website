@@ -30,11 +30,11 @@
 .menu-hero { height: 8rem; }
 .menu-logo { display: flex; align-items: center; flex: 0 0 auto; }
 .menu-logo img { width: auto; display: block; }
-.menu-logo img { height: 28px; width: auto; max-width: none; }
-.menu-slim .menu-logo img { height: 28px; }
-.menu-compact .menu-logo img { height: 22px; }
-.menu-hero .menu-logo img { height: 58px; }
-.menu-edge .lockup { --h: 44px; }
+.menu-logo img { height: 42px; width: auto; max-width: none; }
+.menu-slim .menu-logo img { height: 42px; }
+.menu-compact .menu-logo img { height: 36px; }
+.menu-hero .menu-logo img { height: 72px; }
+.menu-edge .lockup { --h: 56px; }
 .menu-links {
   display: flex;
   align-items: center;
@@ -362,7 +362,7 @@
 }
 .pv-about h1 { font-size: 3.4rem; margin-bottom: 2rem; }
 .pv-about-who { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 2rem; }
-.pv-about-who img { width: 200px; height: auto; border-radius: 4px; }
+.pv-about-who img { width: 100px; height: auto; border-radius: 4px; }
 .pv-about-name {
   font-family: "Space Grotesk", Inter, sans-serif;
   font-weight: 500;
@@ -377,7 +377,7 @@
 
 @media (max-width: 820px) {
   .pv { font-size: 16px; }
-  .menu-slim { width: calc(100% - 1.5rem); }
+  .menu-slim { width: calc(100% - 1.5rem); flex-wrap: wrap; row-gap: 0.15rem; }
   .menu-hero,
   .menu-edge,
   .menu-compact {
@@ -399,12 +399,13 @@
   }
   .lang-switch { margin-left: auto; }
   .menu-links a, .menu-hero .menu-links a, .menu-slim .menu-links a { font-size: 0.78rem; }
-  .menu-slim .menu-links { flex: 0 1 auto; margin-left: auto; gap: 0.7rem; }
-  .menu-slim .lang-switch { margin-left: 0.35rem; }
+  .menu-slim .menu-links { flex: 1 1 100%; margin-left: 0; justify-content: flex-start; gap: 0.7rem; }
+  .menu-slim .lang-switch { margin-left: auto; }
   .menu-slim .menu-logo img,
-  .menu-compact .menu-logo img { height: 22px; }
-  .menu-hero .menu-logo img { height: 20px; max-width: 62vw; }
-  .menu-edge .lockup { --h: 26px; }
+  .menu-compact .menu-logo img,
+  .menu-edge .menu-logo img { height: 32px; }
+  .menu-hero .menu-logo img { height: 30px; max-width: 58vw; }
+  .menu-edge .lockup { --h: 34px; }
   .pv-land .lockup { --h: 32px; }
   .lang-switch { font-size: 0.62rem; letter-spacing: 0.08em; }
 
@@ -465,7 +466,7 @@
   .pv-about-main { width: calc(100% - 2.4rem); margin: 2.2rem auto 3rem; }
   .pv-about h1 { font-size: 2.4rem; }
   .pv-about-who { align-items: flex-start; gap: 1rem; }
-  .pv-about-who img { width: 112px; }
+  .pv-about-who img { width: 56px; }
   .pv-about-name { font-size: 1.25rem; }
 }
 
