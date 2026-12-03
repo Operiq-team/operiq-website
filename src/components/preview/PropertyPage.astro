@@ -2,9 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { businessAddressLine, site } from "../../site";
 import Band from "./Band.astro";
 import Foot from "./Foot.astro";
+import SiteContact from "./SiteContact.astro";
 import SiteMenu from "./SiteMenu.astro";
 
 interface Props {
@@ -13,7 +13,6 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
-const contact = pathFor(locale, "contact");
 const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
 ---
 
@@ -52,12 +51,8 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
     </section>
 
     <section class="pv-contact" id="kontakt">
-      <div class="pv-tel" translate="no">{site.phone}</div>
-      <p translate="no">
-        <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a><br />
-        {businessAddressLine()}
-      </p>
-      <a class="pv-btn" href={contact}>{copy.touch}</a>
+      <h2>{copy.touch}</h2>
+      <SiteContact locale={locale} />
     </section>
     <Foot locale={locale} />
   </div>

@@ -34,8 +34,7 @@ export function preview(locale: Locale) {
     secureSeg: en
       ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
       : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",
-    survey: en ? "Book a survey" : "Bestill befaring",
-    surveyArrow: en ? "Book a survey →" : "Bestill befaring →",
+    touch: en ? "Contact us" : "Ta kontakt",
     how: en ? "See how we work" : "Se hvordan vi jobber",
     services: en
       ? [
@@ -71,7 +70,15 @@ export function preview(locale: Locale) {
     propertyLead: en
       ? `We look after the ${day} running of commercial buildings, and follow up tenants, suppliers and agreements.`
       : "Vi tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler.",
-    touch: en ? "Get in touch" : "Ta kontakt",
+    formName: en ? "Name" : "Navn",
+    formCompany: en ? "Company" : "Firma",
+    formEmail: en ? "Email" : "E-post",
+    formMessage: en ? "Message" : "Melding",
+    formDirection: en ? "This concerns" : "Dette gjelder",
+    formDrift: en ? "Property" : "Drift",
+    formSecure: "Secure",
+    formSend: en ? "Send" : "Send",
+    formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
       ? [
           ["Operations and management", `${Day} running and technical management of commercial property.`],
@@ -91,18 +98,15 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About – Operiq" : "Om oss – Operiq",
     aboutDescription: en
-      ? "Operiq AS designs and delivers camera systems you own. Sebastian Godtfredsen, CEO / CFO. Karl Johans gate 11, 0154 Oslo."
-      : "Operiq AS prosjekterer og leverer kameraanlegg du eier. Sebastian Godtfredsen, daglig leder / CFO. Karl Johans gate 11, 0154 Oslo.",
+      ? "Operiq Property looks after commercial property. Operiq Secure designs camera systems you own. The company is led by Sebastian Godtfredsen, CEO / CFO. Karl Johans gate 11, 0154 Oslo."
+      : "Operiq Drift tar hånd om næringseiendom. Operiq Secure prosjekterer kameraanlegg du eier. Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO. Karl Johans gate 11, 0154 Oslo.",
     aboutH: en ? "About" : "Om oss",
     aboutLead: en
-      ? "Operiq designs and delivers camera systems for larger properties. The customer owns the system. Recordings are stored in the building. We are independent of any one supplier and supply any brand."
-      : "Operiq prosjekterer og leverer kameraanlegg for større eiendommer. Kunden eier anlegget. Opptakene lagres i bygget. Vi er leverandøruavhengige og leverer alle merker.",
-    aboutName: "Sebastian Godtfredsen",
-    aboutRole: en ? "CEO / CFO" : "Daglig leder / CFO",
-    aboutAlt: en ? "Sebastian Godtfredsen, CEO / CFO" : "Sebastian Godtfredsen, daglig leder / CFO",
-    aboutWho: en
-      ? "Sebastian is responsible for surveys and system design. His background is technical property operations, networks and camera surveillance."
-      : "Sebastian har ansvaret for befaring og prosjektering. Bakgrunnen er teknisk eiendomsdrift, nettverk og kameraovervåkning.",
+      ? `Operiq Property looks after the ${day} running of commercial buildings, and follows up tenants, suppliers and agreements. Operiq Secure designs and delivers camera systems for commercial buildings. The customer owns the system, and recordings are stored in the building.`
+      : "Operiq Drift tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler. Operiq Secure prosjekterer og leverer kameraanlegg for næringsbygg. Kunden eier anlegget, og opptakene lagres i bygget.",
+    aboutLed: en
+      ? "The company is led by Sebastian Godtfredsen, CEO / CFO."
+      : "Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO.",
     aboutCredCompany: en ? "Operiq AS is a Hanwha Vision STEP partner." : "Operiq AS er Hanwha Vision STEP-partner.",
     aboutCredPersonal: en
       ? "Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE), a personal certification."

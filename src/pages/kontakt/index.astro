@@ -8,7 +8,6 @@ import { businessAddressLine, site } from "../../site";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).contact;
-const tel = site.phone.replace(/\s/g, "");
 ---
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "contact")} locale={locale}>
@@ -19,7 +18,6 @@ const tel = site.phone.replace(/\s/g, "");
         <h2>{t.direct}</h2>
         <p>{t.email}<br /><a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a></p>
         <p>{t.place}<br /><span translate="no">{businessAddressLine()}</span></p>
-        <p>{t.phone}<br /><a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a></p>
         {t.aside ? <p>{t.aside}</p> : null}
       </aside>
       <form id="contact-form" method="post" action="/api/contact" data-mode={site.contactMode} data-email={site.email} data-locale={locale}>
@@ -84,8 +82,7 @@ const tel = site.phone.replace(/\s/g, "");
           {t.turnstile} <a href={site.turnstilePrivacyUrl} rel="noopener noreferrer">{t.turnstileLink}</a>.
         </p>
         <p class="form-note" id="form-fallback">
-          {t.fallback} <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
-          {t.fallbackOr} <a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>.
+          {t.fallback} <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>.
         </p>
         <p id="form-status" role="status"></p>
         <noscript>

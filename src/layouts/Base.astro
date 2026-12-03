@@ -34,7 +34,7 @@ const jsonLd = JSON.stringify({
       legalName: site.legalName,
       url: `${site.url}/`,
       email: site.email,
-      telephone: site.phone,
+      ...(site.phone ? { telephone: site.phone } : {}),
       logo: new URL("/brand/logo-white.svg", site.url).href,
       image: ogImage,
       description: t.jsonDescription,

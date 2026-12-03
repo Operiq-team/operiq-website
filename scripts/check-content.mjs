@@ -143,6 +143,7 @@ for (const file of files) {
     fail(`${rel} still uses the old location line`);
   }
   if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
+  if (html.includes("+47 919 94 544") || html.includes("tel:+4791994544")) fail(`${rel} still shows the phone number`);
   if (/hanwha/i.test(html)) {
     let rest = html;
     for (const sentence of [
@@ -168,11 +169,10 @@ for (const snippet of requiredInSite) {
 if (!home.includes('href="/drift/"')) fail("Home is missing the Drift choice");
 if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice");
 if (!home.includes('href="/om-oss/"')) fail("Home is missing the Om oss link");
-if (!home.includes("+47 919 94 544")) fail("Home is missing the phone number");
-if (!home.includes("tel:+4791994544")) fail("Home is missing the tel link");
-if (!home.includes('data-track="phone_click"') || !home.includes('data-track="email_click"')) {
-  fail("Home is missing phone or email tracking");
-}
+if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
+if (!home.includes("sebastian@operiq.no")) fail("Home is missing the enquiry address");
+if (!home.includes('name="direction"')) fail("Home is missing the contact form");
+if (/Bestill befaring/i.test(home)) fail("Home still has a survey button");
 if (/Nkom/i.test(home)) fail("Home must not mention Nkom");
 if (/\b(ferdig|i bruk|planlagt)\b/i.test(home)) fail("Home uses a status word");
 if (/\d+\s*kamera/i.test(home)) fail("Home states a camera count");
@@ -240,9 +240,7 @@ if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address"
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
 if (!contact.includes("Be om vurdering av kameraovervåkning")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("post@operiq.no") || !contact.includes("+47 919 94 544")) {
-  fail("Contact page is missing the email and phone fallback");
-}
+if (!contact.includes("post@operiq.no")) fail("Contact page is missing the email fallback");
 if (!contact.includes("Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning")) {
   fail("Contact page is missing the approved subtitle");
 }
@@ -254,8 +252,8 @@ if (!contact.includes("Skjemaet er beskyttet av Cloudflare Turnstile.")) fail("C
 if (!contact.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
   fail("Contact page is missing the Turnstile privacy addendum");
 }
-if (!contact.includes("+47 919 94 544") || !contact.includes("tel:+4791994544")) {
-  fail("Contact page is missing the phone number");
+if (contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
+  fail("Contact page still shows the phone number");
 }
 const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf8");
 if (building.includes("Riktig dekning starter med hele eiendommen.")) {
@@ -393,20 +391,26 @@ for (const [name, html] of [
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
 if (!about.includes("Daglig leder / CFO")) fail("About page is missing the role");
-if (!about.includes('alt="Sebastian Godtfredsen, daglig leder / CFO"')) fail("About portrait alt text is missing the title");
+if (!about.includes("Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO.")) fail("About page is missing the leadership line");
 if (/gründer|Founder/i.test(about)) fail("About page still says gründer or Founder");
+if (/\/img\/preview\/sebastian/.test(about)) fail("About page still shows the portrait");
 if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the company credential");
 if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.")) {
   fail("About page is missing the personal credential");
 }
-if ((about.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("About portrait must be used once");
+if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (/axis/i.test(about) || /axis/i.test(englishAbout)) fail("About page names Axis");
 if (!englishAbout.includes("CEO / CFO")) fail("English about page is missing the role");
-if (!englishAbout.includes('alt="Sebastian Godtfredsen, CEO / CFO"')) fail("English about portrait alt text is missing the title");
+if (!englishAbout.includes("The company is led by Sebastian Godtfredsen, CEO / CFO.")) {
+  fail("English about page is missing the leadership line");
+}
 if (/gründer|Founder/i.test(englishAbout)) fail("English about page still says gründer or Founder");
+if (/\/img\/preview\/sebastian/.test(englishAbout)) fail("English about page still shows the portrait");
 if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
 if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
-if ((englishAbout.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("English about portrait must be used once");
+if (!norwegianSecure.includes(">Ta kontakt<") && !norwegianSecure.includes(">Ta kontakt ")) fail("Secure page is missing the contact button");
+if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
+if (!englishSecure.includes("Contact us")) fail("English secure page is missing the contact button");
 if (/\/img\/preview\/sebastian/.test(englishProperty)) fail("English property page still shows the portrait");
 if (englishProperty.includes("day-to-day")) fail("English property page can still break day-to-day");
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
@@ -441,8 +445,9 @@ if (!englishContact.includes("This form is protected by Cloudflare Turnstile."))
 if (/nothing is sent|not stored on the website|if the form cannot be sent/i.test(englishContact)) {
   fail("English contact page still explains how the form is delivered");
 }
-if (!englishContact.includes("post@operiq.no") || !englishContact.includes("+47 919 94 544")) {
-  fail("English contact page is missing the fallback contact details");
+if (!englishContact.includes("post@operiq.no")) fail("English contact page is missing the email fallback");
+if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
+  fail("English contact page still shows the phone number");
 }
 if ((englishContact.match(/Nothing (?:is|has been) sent/g) || []).length > 1) {
   fail("English contact page repeats the nothing-is-sent note");

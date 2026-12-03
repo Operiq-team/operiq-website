@@ -7,7 +7,6 @@ import { businessAddressLine, legalLineFor, postalAddressLine, site } from "../s
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).privacy;
-const tel = site.phone.replace(/\s/g, "");
 const orgLabel = locale === "en" ? "Org. no." : "org.nr";
 const controllerAddresses = `${t.businessAddress}: ${businessAddressLine()}. ${t.postalAddress}: ${postalAddressLine()}.`;
 const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "https://www.datatilsynet.no/";
@@ -44,8 +43,7 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
         <h2>{t.rightsH}</h2>
         <p>{t.rights}</p>
         <p>
-          {t.send} <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
-          {t.orCall} <a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>.
+          {t.send} <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>.
           {t.authority} <a href={authorityUrl}>datatilsynet.no</a>.
         </p>
         <h2>{t.changesH}</h2>

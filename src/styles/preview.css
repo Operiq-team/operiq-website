@@ -355,6 +355,30 @@
 .pv-contact p { margin-top: 0.7rem; color: #c5ccd2; }
 .pv-contact p a, .pv-contact a.pv-tel { color: inherit; }
 .pv-contact .pv-btn { margin-top: 2rem; }
+.pv-contact h2 { font-size: 1.7rem; margin-bottom: 1.2rem; }
+.pv-form { display: grid; gap: 0.85rem; max-width: 32rem; text-align: left; }
+.pv-form label, .pv-form legend { color: #c5ccd2; font-size: 0.95rem; }
+.pv-form label { display: grid; gap: 0.35rem; }
+.pv-form fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; }
+.pv-form legend { width: 100%; margin-bottom: 0.15rem; }
+.pv-choice { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pv-form input[type="text"],
+.pv-form input[type="email"],
+.pv-form textarea {
+  width: 100%;
+  background: transparent;
+  color: var(--pv-ink);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+.pv-form textarea { resize: vertical; }
+.pv-hp { position: absolute; left: -10000px; height: 0; overflow: hidden; }
+.pv-form-status, .pv-mail, .pv-address { color: #c5ccd2; margin-top: 0.8rem; }
+.pv-mail a { color: inherit; }
+.pv-land-contact .pv-form, .pv-land-contact .pv-mail, .pv-land-contact .pv-address { margin-inline: auto; }
+.site-footer .pv-form { margin: 0 0 2rem; }
 
 .pv-about-main {
   width: min(860px, calc(100% - 9rem));

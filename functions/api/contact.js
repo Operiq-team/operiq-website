@@ -19,7 +19,6 @@ import { allowIp } from "../../src/lib/rate-limit.js";
 import { verifyTurnstile } from "../../src/lib/turnstile.js";
 
 const PUBLIC_EMAIL = "post@operiq.no";
-const PUBLIC_PHONE = "+47 919 94 544";
 
 function wantsHtml(request) {
   return (request.headers.get("accept") || "").includes("text/html");
@@ -40,7 +39,7 @@ function htmlPage({ title, body, status, locale = "nb" }) {
   const lang = locale === "en" ? "en" : "nb-NO";
   const backLabel = locale === "en" ? "Back to the form" : "Tilbake til skjemaet";
   return new Response(
-    `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><body style="font-family:sans-serif;background:#0b1117;color:#e5e7eb;padding:2rem;line-height:1.5"><h1>${escapeHtml(title)}</h1>${body}<p><a style="color:#c7bda6" href="${back}">${backLabel}</a></p><p><a style="color:#c7bda6" href="mailto:${PUBLIC_EMAIL}">${PUBLIC_EMAIL}</a> · <a style="color:#c7bda6" href="tel:+4791994544">${PUBLIC_PHONE}</a></p></body></html>`,
+    `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><body style="font-family:sans-serif;background:#0b1117;color:#e5e7eb;padding:2rem;line-height:1.5"><h1>${escapeHtml(title)}</h1>${body}<p><a style="color:#c7bda6" href="${back}">${backLabel}</a></p><p><a style="color:#c7bda6" href="mailto:${PUBLIC_EMAIL}">${PUBLIC_EMAIL}</a></p></body></html>`,
     {
       status,
       headers: {

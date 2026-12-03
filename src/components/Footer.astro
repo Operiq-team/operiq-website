@@ -1,6 +1,7 @@
 ---
 import { pathFor, ui, type Locale } from "../i18n";
 import { businessAddressLine, legalLineFor, site } from "../site";
+import SiteContact from "./preview/SiteContact.astro";
 
 interface Props {
   locale?: Locale;
@@ -8,7 +9,6 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const t = ui(locale);
-const tel = site.phone.replace(/\s/g, "");
 const links = [
   [pathFor(locale, "commercial"), t.nav.commercial],
   [pathFor(locale, "warehouse"), t.nav.warehouse],
@@ -24,6 +24,7 @@ const links = [
 
 <footer class="site-footer" id="kontakt">
   <div class="container">
+    <SiteContact locale={locale} />
     <div class="footer-row">
       <a href={pathFor(locale, "home")} aria-label={t.homeAria} translate="no">
         <img src="/brand/logo-secure-white-sand.svg" alt="" width="168" height="22" />
@@ -32,11 +33,6 @@ const links = [
         {links.map(([href, label]) => <a href={href}>{label}</a>)}
         <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
         <a href="https://operiq.no/" translate="no">operiq.no</a>
-        {
-          site.phone && (
-            <a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
-          )
-        }
       </nav>
     </div>
     <div class="legal-line">

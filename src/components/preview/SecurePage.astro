@@ -2,9 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { businessAddressLine, site } from "../../site";
 import Band from "./Band.astro";
 import Foot from "./Foot.astro";
+import SiteContact from "./SiteContact.astro";
 import SiteMenu from "./SiteMenu.astro";
 
 interface Props {
@@ -13,7 +13,6 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
-const contact = pathFor(locale, "contact");
 const bands = [
   { name: "fasade-hjorne", position: "50% 40%" },
   { name: "kamera-detalj", position: "" },
@@ -41,7 +40,7 @@ const bands = [
           <p class="pv-seg">{copy.secureSeg}</p>
         </div>
         <div class="pv-acts">
-          <a class="pv-btn" href="#kontakt">{copy.surveyArrow}</a>
+          <a class="pv-btn" href="#kontakt">{copy.touch}</a>
           <a class="pv-btn pv-btn-ghost" href="#tjenester">{copy.how}</a>
         </div>
       </div>
@@ -79,12 +78,8 @@ const bands = [
     </section>
 
     <section class="pv-contact" id="kontakt">
-      <div class="pv-tel" translate="no">{site.phone}</div>
-      <p translate="no">
-        <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a><br />
-        {businessAddressLine()}
-      </p>
-      <a class="pv-btn" href={contact}>{copy.survey}</a>
+      <h2>{copy.touch}</h2>
+      <SiteContact locale={locale} />
     </section>
     <Foot locale={locale} />
   </div>

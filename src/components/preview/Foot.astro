@@ -1,7 +1,7 @@
 ---
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { businessAddressLine, legalLineFor, site } from "../../site";
+import { businessAddressLine, legalLineFor } from "../../site";
 
 interface Props {
   locale?: Locale;
@@ -10,13 +10,11 @@ interface Props {
 
 const { locale = "nb", quiet = false } = Astro.props;
 const copy = preview(locale);
-const tel = site.phone.replace(/\s/g, "");
 ---
 
 <footer class="pv-foot">
   <span translate="no">{legalLineFor(locale)}</span>
   <span translate="no">{businessAddressLine()}</span>
-  {!quiet && <span><a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a></span>}
   {!quiet && <span><a href="https://operiq.no/" translate="no">operiq.no</a></span>}
   <span><a href={pathFor(locale, "privacy")}>{copy.privacy}</a></span>
 </footer>

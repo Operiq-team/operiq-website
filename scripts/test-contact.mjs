@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { onRequestGet, onRequestPost } from "../functions/api/contact.js";
+import { onRequestPost as siteContactPost } from "../functions/api/site-contact.js";
+import { buildEnquiryMailto, readEnquiry } from "../src/lib/site-contact.js";
 import { onRequestGet as stampGet, onRequestPost as stampPost } from "../functions/api/contact-stamp.js";
 import { issueFormStamp, MIN_FILL_MS, readFormStamp, submissionIsTooFast } from "../src/lib/form-stamp.js";
 import { isMeasuredSubmission, thanksPathFor } from "../src/lib/form-success.js";
@@ -193,7 +195,7 @@ test("html error page escapes markup and shows the public contacts", async () =>
   assert.equal(response.status, 503);
   assert.equal(html.includes("<script>"), false);
   assert.ok(html.includes("post@operiq.no"));
-  assert.ok(html.includes("+47 919 94 544"));
+  assert.equal(html.includes("+47 919 94 544"), false);
 });
 
 test("sendEnquiry reports only a 2xx provider response", async () => {
@@ -518,4 +520,76 @@ test("the stamp endpoint returns a usable stamp and does not echo the secret", a
   assert.equal((await empty.json()).stamp, "");
   const get = await stampGet();
   assert.equal(get.status, 405);
+});
+
+const pageEnquiry = {
+  locale: "nb",
+  name: "Ada Nord",
+  company: "Nord Drift",
+  email: "ada@example.com",
+  message: "Vi trenger hjelp med bygget.",
+  direction: "secure",
+  website: "",
+};
+
+test("the page form rejects a missing direction", () => {
+  const parsed = readEnquiry({ ...pageEnquiry, direction: "" });
+  assert.equal(parsed.ok, false);
+});
+
+test("the page form treats the honeypot as sent and does not email", async () => {
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, website: "https://spam.example" }),
+    }),
+    env: { RESEND_API_KEY: "k", CONTACT_FROM: "Operiq <skjema@send.operiq.no>", SITE_CONTACT_TO: "sebastian@operiq.no" },
+    fetchImpl: async () => {
+      throw new Error("should not send");
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).delivered, true);
+});
+
+test("the page form returns a mailto link when email delivery is not configured", async () => {
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(pageEnquiry),
+    }),
+    env: {},
+  });
+  assert.equal(response.status, 503);
+  const body = await response.json();
+  assert.equal(body.delivered, false);
+  assert.match(body.mailto, /^mailto:sebastian@operiq\.no\?/);
+  assert.equal(body.mailto.includes("Ada"), true);
+});
+
+test("the page form sends to the configured recipient", async () => {
+  let sent;
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(pageEnquiry),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      SITE_CONTACT_TO: "sebastian@operiq.no",
+    },
+    fetchImpl: async (_url, init) => {
+      sent = JSON.parse(init.body);
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).delivered, true);
+  assert.deepEqual(sent.to, ["sebastian@operiq.no"]);
+  assert.equal(sent.reply_to, "ada@example.com");
+  assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:sebastian@operiq\.no\?/);
 });

@@ -6,7 +6,6 @@ import { businessAddressLine, site } from "../site";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).notice;
-const tel = site.phone.replace(/\s/g, "");
 ---
 
 <Base title={t.title} description={t.description} path={pathFor(locale, "notice")} locale={locale} showCta={false}>
@@ -33,8 +32,7 @@ const tel = site.phone.replace(/\s/g, "");
         <h2>{t.h4}</h2>
         <p>
           <a href={`mailto:${site.email}`} translate="no">{site.email}</a><br />
-          <span translate="no">{businessAddressLine()}</span><br />
-          <a href={`tel:${tel}`} translate="no">{site.phone}</a>
+          <span translate="no">{businessAddressLine()}</span>
         </p>
         <p>{t.org} <span translate="no">{site.orgNr}</span>.</p>
       </article>

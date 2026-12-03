@@ -12,7 +12,10 @@ export const site = {
   legalName: "Operiq AS",
   orgNr: "927 212 056",
   email: "post@operiq.no",
-  phone: "+47 919 94 544",
+  /** Enquiry address for the page form. Not a secret. */
+  enquiryEmail: "sebastian@operiq.no",
+  /** Unpublished. Do not render this number. */
+  phone: "",
   city: "Oslo",
   url: "https://operiq.no",
   locale: "nb_NO",

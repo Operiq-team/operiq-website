@@ -2,9 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { site } from "../../site";
 import Foot from "./Foot.astro";
 import Lockup from "./Lockup.astro";
+import SiteContact from "./SiteContact.astro";
 import SiteMenu from "./SiteMenu.astro";
 
 interface Props {
@@ -15,7 +15,6 @@ const { locale = "nb" } = Astro.props;
 const t = ui(locale);
 const copy = preview(locale);
 const home = pathFor(locale, "home");
-const tel = site.phone.replace(/\s/g, "");
 ---
 
 <Base
@@ -46,12 +45,7 @@ const tel = site.phone.replace(/\s/g, "");
       </div>
     </div>
     <section class="pv-land-contact" id="kontakt">
-      <p class="pv-land-lines">
-        <a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
-        <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
-        <a href="https://operiq.no/" translate="no">operiq.no</a>
-        <span translate="no">{site.address.street}, {site.address.postalCode} {site.address.locality}</span>
-      </p>
+      <SiteContact locale={locale} />
       <Foot locale={locale} quiet />
     </section>
   </div>
