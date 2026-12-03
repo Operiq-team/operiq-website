@@ -447,7 +447,7 @@ export const no = {
   },
   contact: {
     title: "Kontakt – Operiq",
-    description: "Be om uforpliktende befaring av kameraovervåkning. E-post post@operiq.no. Karl Johans gate 11, Oslo. Leverer i hele landet.",
+    description: "Be om uforpliktende befaring av kameraovervåkning. E-post sebastian@operiq.no. Karl Johans gate 11, Oslo. Leverer i hele landet.",
     kicker: "Kontakt",
     h: "Be om vurdering av kameraovervåkning",
     lead: "Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning, fortell oss litt om eiendommen og behovet.",
@@ -571,7 +571,7 @@ export const no = {
     spam: "Takk. Vi svarer på e-post.",
     sending: "Sender …",
     delivered: "Takk for henvendelsen. Vi har mottatt forespørselen din og tar kontakt så snart vi kan.",
-    apiRead: "Kunne ikke lese skjemaet. Send e-post til post@operiq.no.",
+    apiRead: "Kunne ikke lese skjemaet. Send e-post til sebastian@operiq.no.",
     apiTitleFail: "Skjemaet ble ikke sendt",
     apiCheck: "Sjekk feltene",
     apiThanks: "Takk",

@@ -1,5 +1,5 @@
 ---
-import { type Locale } from "../i18n";
+import type { Locale } from "../i18n";
 import SiteMenu from "./preview/SiteMenu.astro";
 
 interface Props {
@@ -9,8 +9,4 @@ interface Props {
 const { locale = "nb" } = Astro.props;
 ---
 
-<header class="site-header">
-  <div class="container">
-    <SiteMenu locale={locale} brand="operiq" size="compact" />
-  </div>
-</header>
+<SiteMenu locale={locale} />

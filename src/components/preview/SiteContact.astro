@@ -20,27 +20,37 @@ const copy = preview(locale);
       <input type="text" name="website" tabindex="-1" autocomplete="off" />
     </label>
   </p>
-  <label>
-    {copy.formName}
-    <input name="name" type="text" autocomplete="name" required />
-  </label>
-  <label>
-    {copy.formCompany}
-    <input name="company" type="text" autocomplete="organization" required />
-  </label>
-  <label>
-    {copy.formEmail}
-    <input name="email" type="email" autocomplete="email" required />
-  </label>
-  <fieldset>
-    <legend>{copy.formDirection}</legend>
-    <label class="pv-choice"><input type="radio" name="direction" value="drift" required /> {copy.formDrift}</label>
-    <label class="pv-choice"><input type="radio" name="direction" value="secure" /> {copy.formSecure}</label>
-  </fieldset>
+  <div class="pv-fields">
+    <label>
+      {copy.formName}
+      <input name="name" type="text" autocomplete="name" required />
+    </label>
+    <label>
+      {copy.formCompany}
+      <input name="company" type="text" autocomplete="organization" required />
+    </label>
+    <label class="pv-field-email">
+      {copy.formEmail}
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+  </div>
   <label>
     {copy.formMessage}
-    <textarea name="message" rows="5" required></textarea>
+    <textarea name="message" rows="4" required></textarea>
   </label>
+  <fieldset class="pv-segment">
+    <legend>{copy.formDirection}</legend>
+    <div class="pv-segment-row">
+      <label class="pv-segment-opt">
+        <input type="radio" name="direction" value="drift" required />
+        <span>{copy.formDrift}</span>
+      </label>
+      <label class="pv-segment-opt">
+        <input type="radio" name="direction" value="secure" />
+        <span>{copy.formSecure}</span>
+      </label>
+    </div>
+  </fieldset>
   <button class="pv-btn" type="submit">{copy.formSend}</button>
   <p class="pv-form-status" role="status"></p>
 </form>
@@ -55,45 +65,45 @@ const copy = preview(locale);
   const bound = window as Window & { __operiqFormBound?: boolean };
   if (!bound.__operiqFormBound) {
     bound.__operiqFormBound = true;
-    for (const form of document.querySelectorAll<HTMLFormElement>(".pv-form")) {
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const status = form.querySelector(".pv-form-status");
-        const data = Object.fromEntries(new FormData(form).entries());
-        const fields = {
-          locale: form.dataset.locale === "en" ? "en" : "nb",
-          name: String(data.name || ""),
-          company: String(data.company || ""),
-          email: String(data.email || ""),
-          message: String(data.message || ""),
-          direction: String(data.direction || ""),
-        };
-        const mailto = buildEnquiryMailto(fields, ENQUIRY_EMAIL);
-        if (String(data.website || "").trim()) {
-          if (status) status.textContent = fields.locale === "en" ? "Thank you. The message is ready." : "Takk. Meldingen er klar.";
+    document.addEventListener("submit", async (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || !form.classList.contains("pv-form")) return;
+      event.preventDefault();
+      const status = form.querySelector(".pv-form-status");
+      const data = Object.fromEntries(new FormData(form).entries());
+      const fields = {
+        locale: form.dataset.locale === "en" ? "en" : "nb",
+        name: String(data.name || ""),
+        company: String(data.company || ""),
+        email: String(data.email || ""),
+        message: String(data.message || ""),
+        direction: String(data.direction || ""),
+      };
+      const mailto = buildEnquiryMailto(fields, ENQUIRY_EMAIL);
+      if (String(data.website || "").trim()) {
+        if (status) status.textContent = fields.locale === "en" ? "Thank you. The message is ready." : "Takk. Meldingen er klar.";
+        return;
+      }
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { accept: "application/json", "content-type": "application/json" },
+          body: JSON.stringify({ ...fields, website: String(data.website || ""), locale: fields.locale }),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (body.delivered) {
+          form.reset();
+          if (status) status.textContent = fields.locale === "en" ? "Thank you. The message has been sent." : "Takk. Meldingen er sendt.";
           return;
         }
-        try {
-          const response = await fetch(form.action, {
-            method: "POST",
-            headers: { accept: "application/json", "content-type": "application/json" },
-            body: JSON.stringify({ ...fields, website: String(data.website || ""), locale: fields.locale }),
-          });
-          const body = await response.json().catch(() => ({}));
-          if (body.delivered) {
-            form.reset();
-            if (status) status.textContent = fields.locale === "en" ? "Thank you. The message has been sent." : "Takk. Meldingen er sendt.";
-            return;
-          }
-          if (typeof body.mailto === "string" && body.mailto.startsWith("mailto:")) {
-            window.location.href = body.mailto;
-            return;
-          }
-        } catch {
-          /* The mail program is the fallback. */
+        if (typeof body.mailto === "string" && body.mailto.startsWith("mailto:")) {
+          window.location.href = body.mailto;
+          return;
         }
-        window.location.href = mailto;
-      });
-    }
+      } catch {
+        /* The mail program is the fallback. */
+      }
+      window.location.href = mailto;
+    });
   }
 </script>

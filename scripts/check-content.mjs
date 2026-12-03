@@ -35,7 +35,7 @@ const referenceFacts = [
 
 const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
-  "post@operiq.no",
+  "sebastian@operiq.no",
   "Drift av næringseiendom.",
   "Kameraanlegg for næringsbygg.",
   'lang="nb"',
@@ -240,7 +240,7 @@ if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address"
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
 if (!contact.includes("Be om vurdering av kameraovervåkning")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("post@operiq.no")) fail("Contact page is missing the email fallback");
+if (!contact.includes("sebastian@operiq.no")) fail("Contact page is missing the email fallback");
 if (!contact.includes("Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning")) {
   fail("Contact page is missing the approved subtitle");
 }
@@ -453,7 +453,7 @@ if (!englishContact.includes("This form is protected by Cloudflare Turnstile."))
 if (/nothing is sent|not stored on the website|if the form cannot be sent/i.test(englishContact)) {
   fail("English contact page still explains how the form is delivered");
 }
-if (!englishContact.includes("post@operiq.no")) fail("English contact page is missing the email fallback");
+if (!englishContact.includes("sebastian@operiq.no")) fail("English contact page is missing the email fallback");
 if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
   fail("English contact page still shows the phone number");
 }

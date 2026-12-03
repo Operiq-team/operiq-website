@@ -3,9 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import Band from "./Band.astro";
-import Foot from "./Foot.astro";
-import SiteContact from "./SiteContact.astro";
-import SiteMenu from "./SiteMenu.astro";
+import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
   locale?: Locale;
@@ -30,7 +28,6 @@ const bands = [
 >
   <div class="pv">
     <section class="pv-hero pv-hero-secure">
-      <SiteMenu locale={locale} brand="secure" size="hero" />
       <div class="pv-wrap pv-hero-top">
         <h1>{copy.secureH1a}<br /><em>{copy.secureH1b}</em></h1>
       </div>
@@ -77,10 +74,6 @@ const bands = [
       <p>{copy.cred}</p>
     </section>
 
-    <section class="pv-contact" id="kontakt">
-      <h2>{copy.touch}</h2>
-      <SiteContact locale={locale} />
-    </section>
-    <Foot locale={locale} />
+    <SiteEnd locale={locale} />
   </div>
 </Base>

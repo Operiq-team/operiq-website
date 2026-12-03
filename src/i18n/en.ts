@@ -449,7 +449,7 @@ export const en = {
   },
   contact: {
     title: "Contact – Operiq",
-    description: "Request a no-obligation site survey for camera surveillance. Email post@operiq.no. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
+    description: "Request a no-obligation site survey for camera surveillance. Email sebastian@operiq.no. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
     kicker: "Contact",
     h: "Request a Surveillance System Assessment",
     lead: "Whether you’re planning a new surveillance installation or looking to upgrade an existing system, tell us about your property and requirements.",
@@ -573,7 +573,7 @@ export const en = {
     spam: "Thank you. We will reply by email.",
     sending: "Sending …",
     delivered: "Thank you for your enquiry. We’ve received your message and will be in touch.",
-    apiRead: "The form could not be read. Email post@operiq.no.",
+    apiRead: "The form could not be read. Email sebastian@operiq.no.",
     apiTitleFail: "The form was not sent",
     apiCheck: "Check the fields",
     apiThanks: "Thank you",

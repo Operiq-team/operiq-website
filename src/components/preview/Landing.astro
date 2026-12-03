@@ -2,10 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import Foot from "./Foot.astro";
 import Lockup from "./Lockup.astro";
-import SiteContact from "./SiteContact.astro";
-import SiteMenu from "./SiteMenu.astro";
+import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
   locale?: Locale;
@@ -25,28 +23,77 @@ const home = pathFor(locale, "home");
   bare
   preload={["/img/preview/fasade-secure.webp", "/img/preview/fasade-drift.webp"]}
 >
-  <div class="pv pv-land">
-    <div class="pv-bg pv-bg-drift" aria-hidden="true"></div>
-    <div class="pv-bg pv-bg-secure" aria-hidden="true"></div>
-    <SiteMenu locale={locale} brand="operiq" size="slim" />
-    <div class="pv-land-main">
-      <a class="pv-mark" href={home} aria-label={t.homeAria}>
-        <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
-      </a>
-      <div class="pv-choices">
-        <a class="ch ch-drift" href={pathFor(locale, "property")} aria-label={copy.propertyLabel}>
-          <Lockup locale={locale} kind="drift" />
-          <p class="one">{copy.propertyLine}</p>
+  <div class="pv">
+    <div class="pv-land">
+      <div class="pv-stage" aria-hidden="true">
+        <div class="pv-facade pv-facade-drift">
+          <img class="pv-facade-img" src="/img/preview/fasade-drift.webp" alt="" width="1920" height="1280" decoding="async" />
+        </div>
+        <div class="pv-facade pv-facade-secure">
+          <img class="pv-facade-img" src="/img/preview/fasade-secure.webp" alt="" width="1920" height="1280" decoding="async" />
+        </div>
+      </div>
+      <div class="pv-land-main">
+        <a class="pv-mark" href={home} aria-label={t.homeAria}>
+          <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
         </a>
-        <a class="ch ch-secure" href={pathFor(locale, "secureHome")} aria-label={copy.secureLabel}>
-          <Lockup locale={locale} kind="secure" />
-          <p class="one">{copy.secureLine}</p>
-        </a>
+        <div class="pv-choices">
+          <a class="ch ch-drift" href={pathFor(locale, "property")} aria-label={copy.propertyLabel}>
+            <Lockup locale={locale} kind="drift" />
+            <p class="one">{copy.propertyLine}</p>
+          </a>
+          <a class="ch ch-secure" href={pathFor(locale, "secureHome")} aria-label={copy.secureLabel}>
+            <Lockup locale={locale} kind="secure" />
+            <p class="one">{copy.secureLine}</p>
+          </a>
+        </div>
       </div>
     </div>
-    <section class="pv-land-contact" id="kontakt">
-      <SiteContact locale={locale} />
-      <Foot locale={locale} quiet />
-    </section>
+    <SiteEnd locale={locale} />
   </div>
 </Base>
+
+<script>
+  const bound = window as Window & { __operiqFacadeBound?: boolean };
+
+  function decodeFacades(land: HTMLElement) {
+    for (const img of land.querySelectorAll<HTMLImageElement>(".pv-facade-img")) {
+      const decode = () => img.decode?.().catch(() => undefined);
+      if (img.complete) decode();
+      else img.addEventListener("load", () => decode(), { once: true });
+    }
+  }
+
+  function bindFacades() {
+    const land = document.querySelector<HTMLElement>(".pv-land");
+    if (!land || land.dataset.facadeBound === "1") return;
+    land.dataset.facadeBound = "1";
+    decodeFacades(land);
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const setKind = (kind: "drift" | "secure" | null) => {
+      land.classList.toggle("is-drift", kind === "drift");
+      land.classList.toggle("is-secure", kind === "secure");
+    };
+    for (const link of land.querySelectorAll<HTMLAnchorElement>(".ch")) {
+      const kind = link.classList.contains("ch-secure") ? "secure" : "drift";
+      if (fine) {
+        link.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          setKind(kind);
+        });
+        link.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "touch") return;
+          setKind(null);
+        });
+      }
+      link.addEventListener("focus", () => setKind(kind));
+      link.addEventListener("blur", () => setKind(null));
+    }
+  }
+
+  if (!bound.__operiqFacadeBound) {
+    bound.__operiqFacadeBound = true;
+    document.addEventListener("astro:page-load", bindFacades);
+  }
+  bindFacades();
+</script>

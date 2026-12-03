@@ -2,7 +2,7 @@
 
 import { copyFor } from "../i18n/form-copy.js";
 
-export const CONTACT_EMAIL = "post@operiq.no";
+export const CONTACT_EMAIL = "sebastian@operiq.no";
 
 export const TOPICS = {
   vurdering: "Vurdering av dagens anlegg",

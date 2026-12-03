@@ -3,9 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { businessAddressLine, legalLineFor, site } from "../../site";
-import Foot from "./Foot.astro";
-import SiteContact from "./SiteContact.astro";
-import SiteMenu from "./SiteMenu.astro";
+import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
   locale?: Locale;
@@ -17,7 +15,6 @@ const copy = preview(locale);
 
 <Base title={copy.aboutTitle} description={copy.aboutDescription} path={pathFor(locale, "about")} locale={locale} bare>
   <div class="pv pv-about">
-    <SiteMenu locale={locale} brand="operiq" size="edge" />
     <article class="pv-about-main">
       <h1>{copy.aboutH}</h1>
       <p>{copy.aboutLead}</p>
@@ -41,10 +38,6 @@ const copy = preview(locale);
       </div>
       <p class="pv-about-facts" translate="no">{legalLineFor(locale)}. {businessAddressLine()}. {site.email}.</p>
     </article>
-    <section class="pv-contact" id="kontakt">
-      <h2>{copy.touch}</h2>
-      <SiteContact locale={locale} />
-    </section>
-    <Foot locale={locale} />
+    <SiteEnd locale={locale} />
   </div>
 </Base>
