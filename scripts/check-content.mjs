@@ -151,6 +151,7 @@ for (const file of files) {
   }
   if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
   if (html.includes("+47 919 94 544") || html.includes("tel:+4791994544")) fail(`${rel} still shows the phone number`);
+  if (/Milestone XProtect partner|partner for Milestone/i.test(html)) fail(`${rel} claims a Milestone partnership`);
   if (/hanwha/i.test(html)) {
     let rest = html;
     for (const sentence of [
@@ -424,9 +425,10 @@ if (/srcset="[^"]*sebastian[^"]*\d+w/.test(about) || /\/img\/preview\/sebastian/
 }
 if (!about.includes('alt="Sebastian Godtfredsen"')) fail("About portrait alt text is missing");
 if (!about.includes('draggable="false"')) fail("About portrait can be dragged");
-if (!about.includes("Operiq AS er Hanwha Vision STEP-partner og partner for Milestone XProtect.")) {
-  fail("About page is missing the partner line");
-}
+if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the partner line");
+if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About page claims a Milestone partnership");
+if (/drifts - og/.test(about)) fail("About page has a spaced hyphen in drifts- og");
+if (!about.includes("drifts‑ og serviceavtaler")) fail("About page is missing the non-breaking drifts- og serviceavtaler");
 if (!about.includes("Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).")) {
   fail("About page is missing the XCDE sentence");
 }
@@ -442,9 +444,8 @@ if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/
   fail("The portrait appears outside Om oss");
 }
 if (!englishAbout.includes('name="direction"')) fail("English about page is missing the contact form");
-if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner and a Milestone XProtect partner.")) {
-  fail("English about page is missing the partner line");
-}
+if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the partner line");
+if (/Milestone XProtect partner/i.test(englishAbout)) fail("English about page claims a Milestone partnership");
 if (!englishAbout.includes("He is certified as a Milestone XProtect Certified Design Engineer (XCDE).")) {
   fail("English about page is missing the XCDE sentence");
 }

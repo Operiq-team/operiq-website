@@ -106,10 +106,10 @@ export function preview(locale: Locale) {
       : "Operiq Secure prosjekterer og leverer avanserte kameraanlegg for bedrifter og næringsbygg. Vi kartlegger hva kunden trenger å se og dokumentere, og bruker vår kompetanse innen IT og sikkerhet til å velge kameraer, planlegge plasseringen og dimensjonere nettverk og lagring.",
     aboutProperty: en
       ? "Operiq Property assists building owners with the day-to-day operation of commercial buildings. We follow up tenant enquiries, coordinate suppliers and make sure operation and service agreements are followed up."
-      : "Operiq Drift bistår gårdeiere med den daglige driften av næringsbygg. Vi følger opp henvendelser fra leietakere, koordinerer leverandører og sørger for at drifts- og serviceavtaler følges opp.",
+      : "Operiq Drift bistår gårdeiere med den daglige driften av næringsbygg. Vi følger opp henvendelser fra leietakere, koordinerer leverandører og sørger for at drifts‑ og serviceavtaler følges opp.",
     aboutPartner: en
-      ? "Operiq AS is a Hanwha Vision STEP partner and a Milestone XProtect partner."
-      : "Operiq AS er Hanwha Vision STEP-partner og partner for Milestone XProtect.",
+      ? "Operiq AS is a Hanwha Vision STEP partner."
+      : "Operiq AS er Hanwha Vision STEP-partner.",
     aboutSebastian: en
       ? "Sebastian Godtfredsen is CEO and CFO of Operiq AS. He is certified as a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Sebastian Godtfredsen er daglig leder og CFO i Operiq AS. Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).",
