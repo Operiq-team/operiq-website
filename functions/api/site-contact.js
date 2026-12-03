@@ -35,7 +35,7 @@ export async function onRequestPost(context) {
   if (parsed.spam) return json({ ok: true, delivered: true }, 200);
 
   const recipient = enquiryRecipient(env);
-  const mailto = buildEnquiryMailto(parsed.value, recipient);
+  const mailto = buildEnquiryMailto(parsed.value);
   const apiKey = String(env?.RESEND_API_KEY || "").trim();
   const from = parseAddress(env?.CONTACT_FROM);
   const recipientConfigured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();

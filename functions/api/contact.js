@@ -4,7 +4,7 @@
  * Delivery is Resend's HTTP API. Set these in the Cloudflare dashboard only,
  * never in git:
  *   RESEND_API_KEY
- *   CONTACT_TO     for example sebastian@operiq.no
+ *   CONTACT_TO     recipient, set only in Cloudflare
  *   CONTACT_FROM   for example Operiq <skjema@send.operiq.no>
  *   TURNSTILE_SECRET_KEY   Cloudflare Turnstile secret, dashboard only
  * If delivery settings are missing, the function returns 503 and sends nothing.
@@ -18,7 +18,7 @@ import { mailConfig, sendEnquiry } from "../../src/lib/mailer.js";
 import { allowIp } from "../../src/lib/rate-limit.js";
 import { verifyTurnstile } from "../../src/lib/turnstile.js";
 
-const PUBLIC_EMAIL = "sebastian@operiq.no";
+const PUBLIC_EMAIL = "post@operiq.no";
 
 function wantsHtml(request) {
   return (request.headers.get("accept") || "").includes("text/html");

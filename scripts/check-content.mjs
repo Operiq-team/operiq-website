@@ -35,7 +35,7 @@ const referenceFacts = [
 
 const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
-  "sebastian@operiq.no",
+  "post@operiq.no",
   "Drift av næringseiendom.",
   "Kameraanlegg for næringsbygg.",
   'lang="nb"',
@@ -180,7 +180,7 @@ if (!home.includes('href="/drift/"')) fail("Home is missing the Drift choice");
 if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice");
 if (!home.includes('href="/om-oss/"')) fail("Home is missing the Om oss link");
 if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
-if (!home.includes("sebastian@operiq.no")) fail("Home is missing the enquiry address");
+if (!home.includes("post@operiq.no")) fail("Home is missing the enquiry address");
 if (home.includes('name="direction"') || home.includes('class="pv-form"')) fail("Home should not include the contact form");
 if (!home.includes('id="kontakt"')) fail("Home is missing the contact anchor under the choices");
 if (!home.includes("Operiq AS · org.nr 927 212 056")) fail("Home is missing the org line under the choices");
@@ -255,7 +255,7 @@ if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address"
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
 if (!contact.includes("Be om vurdering av kameraovervåkning")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("sebastian@operiq.no")) fail("Contact page is missing the email fallback");
+if (!contact.includes("post@operiq.no")) fail("Contact page is missing the email fallback");
 if (!contact.includes("Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning")) {
   fail("Contact page is missing the approved subtitle");
 }
@@ -486,7 +486,7 @@ if (!englishContact.includes("This form is protected by Cloudflare Turnstile."))
 if (/nothing is sent|not stored on the website|if the form cannot be sent/i.test(englishContact)) {
   fail("English contact page still explains how the form is delivered");
 }
-if (!englishContact.includes("sebastian@operiq.no")) fail("English contact page is missing the email fallback");
+if (!englishContact.includes("post@operiq.no")) fail("English contact page is missing the email fallback");
 if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
   fail("English contact page still shows the phone number");
 }

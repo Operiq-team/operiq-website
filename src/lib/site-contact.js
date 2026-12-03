@@ -1,5 +1,5 @@
 /** Public enquiry address. Server delivery uses the production name CONTACT_TO. */
-export const ENQUIRY_EMAIL = "sebastian@operiq.no";
+export const ENQUIRY_EMAIL = "post@operiq.no";
 
 export function enquiryRecipient(env) {
   const configured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();

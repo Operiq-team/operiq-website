@@ -9,9 +9,9 @@ export const site = {
   name: "Operiq",
   legalName: "Operiq AS",
   orgNr: "927 212 056",
-  email: "sebastian@operiq.no",
+  email: "post@operiq.no",
   /** Enquiry address for the page form. Not a secret. */
-  enquiryEmail: "sebastian@operiq.no",
+  enquiryEmail: "post@operiq.no",
   city: "Oslo",
   url: "https://operiq.no",
   locale: "nb_NO",

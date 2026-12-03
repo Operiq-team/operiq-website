@@ -1,7 +1,7 @@
 /**
  * Resend's HTTP API. The key and addresses come from the host environment.
  * Intended sender, once approved: Operiq <skjema@send.operiq.no>
- * Intended recipient: sebastian@operiq.no
+ * Intended recipient: the CONTACT_TO environment variable.
  */
 
 import { inquirySubject } from "./inquiry.js";

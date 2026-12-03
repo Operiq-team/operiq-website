@@ -46,7 +46,7 @@ test("honeypot is treated as accepted spam", () => {
 test("mailto contains the public address and escaped subject", () => {
   const parsed = parseInquiry(valid);
   const href = buildMailto(parsed.value);
-  assert.ok(href.startsWith("mailto:sebastian@operiq.no?"));
+  assert.ok(href.startsWith("mailto:post@operiq.no?"));
   assert.ok(href.includes(encodeURIComponent("Kameraovervåkning")));
   assert.ok(href.includes(encodeURIComponent("Ada Nord")));
   assert.equal(mailtoSubject(href), "Forespørsel til Operiq – Nytt anlegg");
@@ -194,7 +194,7 @@ test("html error page escapes markup and shows the public contacts", async () =>
   const html = await response.text();
   assert.equal(response.status, 503);
   assert.equal(html.includes("<script>"), false);
-  assert.ok(html.includes("sebastian@operiq.no"));
+  assert.ok(html.includes("post@operiq.no"));
   assert.equal(html.includes("+47 919 94 544"), false);
 });
 
@@ -261,7 +261,7 @@ test("english turnstile failure names the security check and keeps the enquiry",
   assert.equal(response.status, 403);
   assert.match(html, /The security check was not confirmed/);
   assert.match(html, /still in the form/);
-  assert.ok(html.includes("sebastian@operiq.no"));
+  assert.ok(html.includes("post@operiq.no"));
   assert.equal(html.includes("timeout-or-duplicate"), false);
 });
 
@@ -565,7 +565,7 @@ test("the page form returns a mailto link when email delivery is not configured"
   assert.equal(response.status, 503);
   const body = await response.json();
   assert.equal(body.delivered, false);
-  assert.match(body.mailto, /^mailto:sebastian@operiq\.no\?/);
+  assert.match(body.mailto, /^mailto:post@operiq\.no\?/);
   assert.equal(body.mailto.includes("Ada"), true);
 });
 
@@ -591,5 +591,5 @@ test("the page form sends to the configured recipient", async () => {
   assert.equal((await response.json()).delivered, true);
   assert.deepEqual(sent.to, ["sebastian@operiq.no"]);
   assert.equal(sent.reply_to, "ada@example.com");
-  assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:sebastian@operiq\.no\?/);
+  assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:post@operiq\.no\?/);
 });
