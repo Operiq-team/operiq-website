@@ -526,7 +526,7 @@ export const en = {
     leadAfter: "and tell us which property your enquiry concerns.",
     supplier: "The system was supplied and installed by Operiq AS. Operiq is the supplier, not the party that decides over the recordings.",
     h2: "The property owner or designated data controller",
-    p2: "That party decides why filming takes place, how long recordings are kept, and who may see them. Name and contact should be on the sign by the system.",
+    p2: "The data controller for the property determines the purpose of the surveillance, how long recordings are kept and who has access to them. Name and contact should be on the sign by the system.",
     h3: "How to ask for recordings",
     p3: "Send the request to the controller for the property, not to Operiq. Say who you are, when it concerns, and what you are asking for.",
     p4: "Operiq cannot release recordings. We are not the controller for the surveillance.",

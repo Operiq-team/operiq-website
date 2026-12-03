@@ -13,6 +13,8 @@ const { locale = "nb" } = Astro.props;
 const t = ui(locale);
 const copy = preview(locale);
 const home = pathFor(locale, "home");
+const secureHref = pathFor(locale, "secureHome");
+const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
 ---
 
 <Base
@@ -38,13 +40,13 @@ const home = pathFor(locale, "home");
           <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
         </a>
         <div class="pv-choices">
-          <a class="ch ch-secure" href={pathFor(locale, "secureHome")} data-astro-prefetch="hover" aria-label={`${copy.secureLabel}: ${copy.secureLine}`}>
-            <Lockup locale={locale} kind="secure" />
-            <p class="one">{copy.secureLine}</p>
+          <a class="ch ch-secure" href={secureHref} data-astro-prefetch="hover" aria-label={`${copy.fieldSecureHeading}. ${copy.fieldSecureText}`}>
+            <Lockup heading={copy.fieldSecureHeading} headingNext={copy.fieldSecureHeadingNext} />
+            <p class="one">{copy.fieldSecureText}</p>
           </a>
-          <a class="ch ch-drift" href={pathFor(locale, "property")} data-astro-prefetch="hover" aria-label={`${copy.propertyLabel}: ${copy.propertyLine}`}>
-            <Lockup locale={locale} kind="drift" />
-            <p class="one">{copy.propertyLine}</p>
+          <a class="ch ch-drift" href={projectsHref} data-astro-prefetch="hover" aria-label={`${copy.fieldProjectsHeading}. ${copy.fieldProjectsText}`}>
+            <Lockup heading={copy.fieldProjectsHeading} headingNext={copy.fieldProjectsHeadingNext} />
+            <p class="one">{copy.fieldProjectsText}</p>
           </a>
         </div>
         <div class="pv-land-meta" id="kontakt">

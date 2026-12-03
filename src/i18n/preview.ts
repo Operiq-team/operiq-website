@@ -4,23 +4,25 @@ import type { Locale } from "./routes";
 export function preview(locale: Locale) {
   const en = locale === "en";
   return {
-    homeTitle: en ? "Operiq – Property and Secure" : "Operiq – Drift og Secure",
+    homeTitle: en
+      ? "Operiq – Video surveillance systems for commercial properties and retail chains"
+      : "Operiq – Kameraanlegg for næringsbygg og butikkjeder",
     homeDescription: en
-      ? "Video surveillance design and delivery for commercial properties and retail chains. Technical operations and project coordination for commercial property owners."
-      : "Prosjektering og levering av kameraanlegg for næringsbygg og butikkjeder. Teknisk drift og prosjektoppfølging for eiere av næringseiendom.",
-    propertyLine: en
-      ? "Technical operations and project coordination for commercial property owners."
-      : "Teknisk drift og prosjektoppfølging for eiere av næringseiendom.",
-    secureLine: en
-      ? "Video surveillance design and delivery for commercial properties and retail chains."
-      : "Prosjektering og levering av kameraanlegg for næringsbygg og butikkjeder.",
-    propertyLabel: en ? "Operiq Property" : "Operiq Drift",
-    secureLabel: "Operiq Secure",
+      ? "System design and installation for commercial properties and retail chains. Explore examples of our video surveillance work."
+      : "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder. Se et utvalg av våre kameraprosjekter.",
+    fieldSecureHeading: en ? "Video surveillance systems" : "Kameraanlegg",
+    fieldSecureHeadingNext: en ? "Kameraanlegg" : "Video surveillance systems",
+    fieldSecureText: en
+      ? "System design and installation for commercial properties and retail chains."
+      : "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder.",
+    fieldProjectsHeading: en ? "Selected projects" : "Referanseprosjekter",
+    fieldProjectsHeadingNext: en ? "Referanseprosjekter" : "Selected projects",
+    fieldProjectsText: en
+      ? "Explore examples of our video surveillance work."
+      : "Se et utvalg av våre kameraprosjekter.",
+    menuSecure: en ? "Video surveillance" : "Kameraanlegg",
+    menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
-    menuWord: en ? "Property" : "Drift",
-    menuWordNext: en ? "Drift" : "Property",
-    lockWord: en ? "PROPERTY" : "DRIFT",
-    lockWordNext: en ? "DRIFT" : "PROPERTY",
 
     secureTitle: en
       ? "Video surveillance systems for commercial properties and retail chains – Operiq Secure"
@@ -71,7 +73,7 @@ export function preview(locale: Locale) {
     secureCaps: en
       ? ["Cameras on the façade. Illustration.", "Camera detail. Illustration.", "Camera network. Illustration."]
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
-    refs: en ? "References" : "Referanser",
+    refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
       ? "Complete, advanced camera surveillance with its own fibre infrastructure in central Oslo."
       : "Komplett, avansert kameraovervåkning med egen fiberinfrastruktur i Oslo sentrum.",
@@ -106,7 +108,7 @@ export function preview(locale: Locale) {
     formDirection: en ? "This concerns" : "Dette gjelder",
     formDrift: en ? "Property" : "Drift",
     formSecure: "Secure",
-    formSend: en ? "Send" : "Send",
+    formSend: en ? "Send enquiry" : "Send forespørsel",
     formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
       ? [
@@ -148,12 +150,12 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About Operiq" : "Om Operiq",
     aboutDescription: en
-      ? "Operiq brings together commercial property operations and video surveillance design. Our experience in day-to-day building operations informs how we design each system."
-      : "Operiq kombinerer teknisk eiendomsdrift med prosjektering av kameraanlegg. Erfaring fra den daglige driften av næringsbygg gir oss innsikt i hvordan eiendommene brukes.",
+      ? "Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system."
+      : "Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på.",
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
-      ? "Operiq brings together commercial property operations and video surveillance design. Our experience in day-to-day building operations informs how we design each system. We consider how people use the property, what the footage needs to show and what the operations team will need after handover."
-      : "Operiq kombinerer teknisk eiendomsdrift med prosjektering av kameraanlegg. Erfaring fra den daglige driften av næringsbygg gir oss innsikt i hvordan eiendommene brukes, hvilke hendelser kunden trenger å dokumentere, og hva driftspersonalet trenger når anlegget er overlevert.",
+      ? "Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover."
+      : "Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på. Vi tar hensyn til hvordan eiendommen brukes, hva opptakene skal dokumentere, og hva de som skal drifte anlegget trenger etter overlevering.",
     aboutSecure: en
       ? "Operiq Secure designs and delivers video surveillance systems for organisations. We select the cameras, network infrastructure and video management software for each project and take responsibility for the complete surveillance system."
       : "Operiq Secure prosjekterer og leverer kameraanlegg for profesjonelle kunder. Vi velger kameraer, nettverk og systemer for videohåndtering ut fra kravene i hvert prosjekt og tar ansvar for den samlede kameraleveransen.",

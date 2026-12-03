@@ -524,7 +524,7 @@ export const no = {
     leadAfter: "og oppgi hvilken eiendom det gjelder.",
     supplier: "Anlegget er levert og installert av Operiq AS. Operiq er leverandør, ikke den som bestemmer over opptakene.",
     h2: "Gårdeier eller utpekt behandlingsansvarlig",
-    p2: "Det er denne parten som bestemmer hvorfor det filmes, hvor lenge opptak lagres, og hvem som får se dem. Navn og kontakt skal stå på skiltet ved anlegget.",
+    p2: "Den behandlingsansvarlige for eiendommen bestemmer formålet med overvåkningen, hvor lenge opptak lagres, og hvem som får tilgang. Navn og kontakt skal stå på skiltet ved anlegget.",
     h3: "Slik ber du om opptak",
     p3: "Send forespørselen til behandlingsansvarlig for eiendommen, ikke til Operiq. Oppgi hvem du er, når det gjelder, og hva du ber om.",
     p4: "Operiq kan ikke utlevere opptak. Vi har ikke behandlingsansvaret for overvåkningen.",

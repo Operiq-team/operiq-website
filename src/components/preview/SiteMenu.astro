@@ -13,8 +13,8 @@ const copy = preview(locale);
 const path = Astro.url.pathname;
 const id = pageIdFromPath(path);
 const home = pathFor(locale, "home");
-const propertyHref = pathFor(locale, "property");
 const secureHref = pathFor(locale, "secureHome");
+const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
 const aboutHref = pathFor(locale, "about");
 const landing = id === "home";
 const nbHref = pathFor("nb", id);
@@ -38,13 +38,8 @@ function current(href: string) {
   {
     !landing && (
       <nav class="menu-links" aria-label={t.navAria}>
-        <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>Secure</a>
-        <a href={propertyHref} data-astro-prefetch="hover" aria-current={current(propertyHref)}>
-          <span class="brand-swap" data-brand-swap>
-            <span class="brand-swap-current">{copy.menuWord}</span>
-            <span class="brand-swap-next" aria-hidden="true">{copy.menuWordNext}</span>
-          </span>
-        </a>
+        <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
+        <a href={projectsHref}>{copy.menuProjects}</a>
         <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
         <a href="#kontakt">{copy.contactWord}</a>
       </nav>
