@@ -8,8 +8,8 @@ export function ui(locale: Locale) {
   return dict[locale];
 }
 
-export function htmlLang(locale: Locale): "nb-NO" | "en" {
-  return locale === "en" ? "en" : "nb-NO";
+export function htmlLang(locale: Locale): "nb" | "en" {
+  return locale === "en" ? "en" : "nb";
 }
 
 export function ogLocale(locale: Locale): "nb_NO" | "en_GB" {

@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, ui, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import { site } from "../../site";
+import Foot from "./Foot.astro";
+import Lockup from "./Lockup.astro";
+import Person from "./Person.astro";
+import SiteMenu from "./SiteMenu.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const t = ui(locale);
+const copy = preview(locale);
+const home = pathFor(locale, "home");
+---
+
+<Base
+  title={copy.homeTitle}
+  description={copy.homeDescription}
+  path={home}
+  locale={locale}
+  bare
+  preload={["/img/preview/fasade-secure.webp", "/img/preview/fasade-drift.webp"]}
+>
+  <div class="pv pv-land">
+    <div class="pv-bg pv-bg-drift" aria-hidden="true"></div>
+    <div class="pv-bg pv-bg-secure" aria-hidden="true"></div>
+    <SiteMenu locale={locale} brand="operiq" size="slim" />
+    <div class="pv-land-main">
+      <a class="pv-mark" href={home} aria-label={t.homeAria}>
+        <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
+      </a>
+      <div class="pv-choices">
+        <a class="ch ch-drift" href={pathFor(locale, "property")} aria-label={copy.propertyLabel}>
+          <Lockup locale={locale} kind="drift" />
+          <p class="one">{copy.propertyLine}</p>
+        </a>
+        <a class="ch ch-secure" href={pathFor(locale, "secureHome")} aria-label={copy.secureLabel}>
+          <Lockup locale={locale} kind="secure" />
+          <p class="one">{copy.secureLine}</p>
+        </a>
+      </div>
+    </div>
+    <section class="pv-land-contact" id="kontakt">
+      <Person locale={locale} />
+      <p class="pv-land-lines">
+        <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>
+        <a href="https://operiq.no/" translate="no">operiq.no</a>
+      </p>
+      <Foot locale={locale} quiet />
+    </section>
+  </div>
+</Base>

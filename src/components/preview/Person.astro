@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+---
+
+<div class="pv-person">
+  <picture>
+    <source type="image/avif" srcset="/img/preview/sebastian.avif" />
+    <source type="image/webp" srcset="/img/preview/sebastian.webp" />
+    <img
+      src="/img/preview/sebastian.jpg"
+      alt="Sebastian Godtfredsen"
+      width="480"
+      height="640"
+      decoding="async"
+    />
+  </picture>
+  <div>
+    <p class="pv-who" translate="no">Sebastian Godtfredsen, {copy.role}</p>
+    <a class="pv-who-tel" href="tel:+4791994544" data-track="phone_click" translate="no">+47 919 94 544</a>
+  </div>
+</div>

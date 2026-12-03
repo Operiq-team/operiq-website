@@ -12,10 +12,13 @@ interface Props {
   path: string;
   locale?: Locale;
   noindex?: boolean;
+  /** Kept so existing pages can still pass it. The preview menu has no separate call-to-action. */
   showCta?: boolean;
+  bare?: boolean;
+  preload?: string[];
 }
 
-const { title, description, path, locale = "nb", noindex = false, showCta = true } = Astro.props;
+const { title, description, path, locale = "nb", noindex = false, bare = false, preload = [] } = Astro.props;
 const t = ui(locale);
 const hideFromIndex = noindex || isPagesPreviewBuild();
 const alternates = hreflangSet(pageIdFromPath(path));
@@ -95,15 +98,16 @@ const jsonLd = JSON.stringify({
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {preload.map((href) => <link rel="preload" as="image" href={href} type="image/webp" />)}
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#innhold">{t.skip}</a>
-    <Header showCta={showCta} locale={locale} />
+    {!bare && <Header locale={locale} />}
     <main id="innhold">
       <slot />
     </main>
-    <Footer locale={locale} />
+    {!bare && <Footer locale={locale} />}
     <script>
       import { track } from "../lib/track.js";
 

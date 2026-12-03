@@ -1,0 +1,92 @@
+---
+import "../../styles/preview.css";
+import { pageIdFromPath, pathFor, ui, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import Lockup from "./Lockup.astro";
+
+interface Props {
+  locale?: Locale;
+  brand?: "operiq" | "secure" | "property";
+  size?: "slim" | "compact" | "hero" | "edge";
+}
+
+const { locale = "nb", brand = "operiq", size = "compact" } = Astro.props;
+const t = ui(locale);
+const copy = preview(locale);
+const path = Astro.url.pathname;
+const id = pageIdFromPath(path);
+const home = pathFor(locale, "home");
+const propertyHref = pathFor(locale, "property");
+const secureHref = pathFor(locale, "secureHome");
+const nbHref = pathFor("nb", id);
+const enHref = pathFor("en", id);
+const logoLabel = brand === "secure" ? copy.secureLabel : brand === "property" ? copy.propertyLabel : t.homeAria;
+
+function current(href: string) {
+  const here = path.replace(/\/$/, "") || "/";
+  const target = href.replace(/\/$/, "") || "/";
+  return here === target ? "page" : undefined;
+}
+---
+
+<div class:list={["menu-bar", `menu-${size}`]}>
+  <a class="menu-logo" href={home} aria-label={logoLabel}>
+    {brand === "secure" && <img src="/brand/logo-secure-white-sand.svg" alt="" width="448" height="58" />}
+    {brand === "property" && <Lockup locale={locale} kind="drift" />}
+    {brand === "operiq" && <img src="/brand/logo-white.svg" alt="" width="168" height="28" />}
+  </a>
+  <nav class="menu-links" aria-label={t.navAria}>
+    <a href={propertyHref} aria-current={current(propertyHref)}>
+      <span class="brand-swap" data-brand-swap>
+        <span class="brand-swap-current">{copy.menuWord}</span>
+        <span class="brand-swap-next" aria-hidden="true">{copy.menuWordNext}</span>
+      </span>
+    </a>
+    <a href={secureHref} aria-current={current(secureHref)}>Secure</a>
+    <a href="#kontakt">{copy.contactWord}</a>
+  </nav>
+  <nav class="lang-switch" aria-label={t.langLabel}>
+    <a
+      href={nbHref}
+      hreflang="nb-NO"
+      lang="nb"
+      aria-current={locale === "nb" ? "true" : undefined}
+      data-lang-switch={locale === "en" ? "1" : undefined}
+    >NO</a>
+    <span aria-hidden="true">/</span>
+    <a
+      href={enHref}
+      hreflang="en"
+      lang="en"
+      aria-current={locale === "en" ? "true" : undefined}
+      data-lang-switch={locale === "nb" ? "1" : undefined}
+    >EN</a>
+  </nav>
+</div>
+
+<script>
+  const bound = window as Window & { __operiqLangBound?: boolean };
+  if (!bound.__operiqLangBound) {
+    bound.__operiqLangBound = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hash = location.hash;
+    if (hash) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) {
+        const url = new URL(link.getAttribute("href") || "/", location.origin);
+        link.setAttribute("href", url.pathname + url.search + hash);
+      }
+    }
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]")) {
+      link.addEventListener("click", (event) => {
+        if (reduce || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const swaps = document.querySelectorAll("[data-brand-swap]");
+        if (!swaps.length) return;
+        event.preventDefault();
+        for (const el of swaps) el.classList.add("is-changing");
+        window.setTimeout(() => {
+          window.location.assign(link.href);
+        }, 380);
+      });
+    }
+  }
+</script>

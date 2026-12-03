@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  kind: "drift" | "secure";
+}
+
+const { locale, kind } = Astro.props;
+const en = locale === "en";
+const word = kind === "secure" ? "SECURE" : en ? "PROPERTY" : "DRIFT";
+const next = kind === "secure" ? "" : en ? "DRIFT" : "PROPERTY";
+---
+
+<span class="lockup">
+  <img class="lockup-symbol" src="/brand/symbol-white.svg" alt="" />
+  <img class="lockup-wordmark" src="/brand/wordmark-white.svg" alt="" />
+  <span class="lockup-bar" aria-hidden="true"></span>
+  {
+    next ? (
+      <span class="brand-swap lockup-word" data-brand-swap>
+        <span class="brand-swap-current">{word}</span>
+        <span class="brand-swap-next" aria-hidden="true">{next}</span>
+      </span>
+    ) : (
+      <span class="lockup-word">{word}</span>
+    )
+  }
+</span>

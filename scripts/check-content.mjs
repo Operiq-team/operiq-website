@@ -14,7 +14,7 @@ const forbidden = [
   /sertifisert/i,
   /års erfaring/i,
   /\d[\d\s]*\s*(kr|nok)\b/i,
-  /\b(reolink|verkada|hikvision|dahua|uniview|hanwha|rhombus|avigilon|mobotix)\b/i,
+  /\b(reolink|verkada|hikvision|dahua|uniview|rhombus|avigilon|mobotix)\b/i,
   /\baxis\b/i,
   /gratis befaring/i,
   /kostnadsfritt/i,
@@ -36,8 +36,9 @@ const referenceFacts = [
 const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
   "post@operiq.no",
-  "Bestill en uforpliktende befaring",
-  'lang="nb-NO"',
+  "Drift av næringseiendom.",
+  "Kameraanlegg for næringsbygg.",
+  'lang="nb"',
 ];
 
 async function htmlFiles(dir) {
@@ -142,70 +143,37 @@ for (const file of files) {
     fail(`${rel} still uses the old location line`);
   }
   if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
+  if (/hanwha/i.test(html)) {
+    let rest = html;
+    for (const sentence of [
+      "Operiq AS er Hanwha Vision STEP-partner.",
+      "Operiq AS is a Hanwha Vision STEP partner.",
+    ]) {
+      rest = rest.replaceAll(sentence, "");
+    }
+    if (/hanwha/i.test(rest)) fail(`${rel} mentions Hanwha outside the approved partner sentence`);
+    const onSecure = rel === path.join("secure", "index.html") || rel === path.join("en", "secure", "index.html");
+    if (!onSecure) fail(`${rel} mentions Hanwha`);
+  }
 }
 
 const home = await readFile(path.join(dist, "index.html"), "utf8");
 for (const snippet of requiredInSite) {
   if (!home.includes(snippet)) fail(`Home is missing ${snippet}`);
 }
-if (!home.includes("Intelligent overvåkning")) fail("Home is missing the headline");
-if (!home.includes("Ditt anlegg. Dine opptak. Full kontroll.")) fail("Home is missing the ownership heading");
-if (!home.includes("Kan kameraanlegget koste mer enn det bør?")) fail("Home is missing the existing-system section");
-if (!home.includes("Fra passiv overvåkning til aktiv avskrekking.")) fail("Home is missing the deterrence heading");
-if (!home.includes("Konsept – under utvikling")) fail("Home must label undeveloped deterrence as a concept");
-if (!home.includes("Én leverandør. Fra befaring til ferdig anlegg.")) fail("Home is missing the process heading");
-if (!home.includes("Det som skjer på eiendommen, havner i driftsbudsjettet.")) fail("Home is missing the problems heading");
-if (!home.includes("Kamera hindrer ikke alle hendelser.")) fail("Home is missing the problems close");
-if (!home.includes("Opptak gjør det lettere å se hva som skjedde.")) fail("Home is missing the recording sentence");
-if (!home.includes("Riktig dekning starter med hele eiendommen.")) fail("Home is missing the coverage heading");
-if (home.includes("Vi ser på hele eiendommen, ikke enkeltkameraer.")) fail("Old coverage heading is still on the home page");
-if (!home.includes("Illustrasjon · ikke et faktisk anlegg")) fail("Home must label the coverage map as an illustration");
-for (const zone of ["Inngang og adkomst", "Fasade", "Parkering", "Varemottak og bakgård", "Avfallsområde", "Tekniske rom og fiber", "Perimeter"]) {
-  if (!home.includes(zone)) fail(`Home coverage is missing ${zone}`);
-}
-if (!home.includes(">Du får<") && !home.includes(">Du får ")) fail("Home process steps are missing Du får");
+if (!home.includes('href="/drift/"')) fail("Home is missing the Drift choice");
+if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice");
 if (!home.includes("+47 919 94 544")) fail("Home is missing the phone number");
 if (!home.includes("tel:+4791994544")) fail("Home is missing the tel link");
-if (!home.includes('data-track="primary_cta_click"')) fail("Home is missing tracked calls to action");
 if (!home.includes('data-track="phone_click"') || !home.includes('data-track="email_click"')) {
   fail("Home is missing phone or email tracking");
 }
-if (!home.includes("Tilgjengelig") || !home.includes("Under utvikling")) {
-  fail("Home must separate available functions from work in development");
-}
-if (!home.includes("Én standard. På tvers av eiendomsporteføljen.")) fail("Home is missing the portfolio heading");
-if (!home.includes("Konseptuell illustrasjon. Ikke en programvareplattform.")) {
-  fail("Home must label the portfolio graphic as an illustration");
-}
-if (!home.includes("3 års garanti på kameraer")) fail("Home must limit the camera warranty");
-if (!home.includes("En teknisk installasjon gjør ikke overvåkningen lovlig i seg selv.")) {
-  fail("Home must say installation does not make surveillance lawful");
-}
-if (!home.includes("Individuell GDPR-tilpasning")) fail("Home is missing the GDPR service point");
-if (!home.includes("Kabling og tilkobling til ekomnett utføres av autorisert installatør etter Nkom-regelverket.")) {
-  fail("Home is missing the Nkom wording");
-}
-if (/sertifisert/i.test(home)) fail("Home must not say certified");
-if (/underleverand/i.test(home)) fail("Home must not mention subcontractors");
-if (home.includes("Agent vurderer")) fail("Home still shows an agent deciding events");
-if (!home.includes("Illustrasjon av systemgrensesnitt")) fail("Home is missing the console caption");
-if (home.includes("/eiendomsdrift") || home.includes("Eiendomsdrift")) {
-  fail("Home still promotes property operations");
-}
-if (!/leverer i hele landet/i.test(home)) fail("Home is missing nationwide delivery");
-if (home.includes("Montører i hele landet") || home.includes("Egne montører")) {
-  fail("Home implies Operiq employs the installers");
-}
-if (!home.includes("aktiv avskrekking")) fail("Home is missing the deterrence section");
-if (!home.includes("er ikke i leveransen i dag")) {
-  fail("Home must keep advanced deterrence out of today's delivery");
-}
-if (home.includes("ingen prisliste") || home.includes("AI-videoanalyse")) {
-  fail("Home still has defensive copy that should be gone");
-}
-if (home.includes("ingen referanse") || home.includes("vi oppgir ikke")) {
-  fail("Home still says there are no references");
-}
+if (/Nkom/i.test(home)) fail("Home must not mention Nkom");
+if (/\b(ferdig|i bruk|planlagt)\b/i.test(home)) fail("Home uses a status word");
+if (/\d+\s*kamera/i.test(home)) fail("Home states a camera count");
+if (!home.includes("Sebastian Godtfredsen, daglig leder")) fail("Home is missing the managing director line");
+if (!home.includes('alt="Sebastian Godtfredsen"')) fail("Home portrait alt text is missing");
+if ((home.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("Home portrait must be used once");
 
 const secure = await readFile(path.join(dist, "kameraovervaking/index.html"), "utf8");
 if (secure.includes("AI-videoanalyse") || secure.includes("ingen prisliste")) {
@@ -228,7 +196,6 @@ if (/garanti på (anlegget|installasjonen|kabling|øvrig utstyr)|livstidsgaranti
 }
 
 for (const [name, html] of [
-  ["Home", home],
   ["Kamera page", secure],
 ]) {
   for (const fact of referenceFacts) {
@@ -354,26 +321,17 @@ else {
 }
 
 const englishHome = await readFile(path.join(dist, "en", "index.html"), "utf8");
-if (!englishHome.includes("Cabling and connection to the electronic communications network are carried out by an authorised installer under Nkom regulations.")) {
-  fail("English home is missing the Nkom wording");
-}
-if (!englishHome.includes("Request a System Assessment")) fail("English home is missing the assessment call to action");
-if (!englishHome.includes("One Standard. Across Your Property Portfolio.")) fail("English home is missing the portfolio headline");
-if (!englishHome.includes("Privacy, Security and Compliance.")) fail("English home is missing the compliance headline");
-if (!englishHome.includes("Site Assessment") || !englishHome.includes("Testing, Handover")) {
-  fail("English home is missing the process step names");
-}
-if (!englishHome.includes("Intelligent Surveillance.")) fail("English home is missing the hero line");
-if (!englishHome.includes("You Own the System.")) fail("English home is missing the ownership line");
-if (!englishHome.includes("Modern surveillance systems for commercial properties and real estate portfolios.")) {
-  fail("English home is missing the approved supporting copy");
-}
-if (!englishHome.includes("no-obligation site survey") && !englishHome.includes("Book a no-obligation site survey")) {
-  fail("English home is missing the no-obligation survey wording");
-}
+const englishSecure = await readFile(path.join(dist, "en", "secure", "index.html"), "utf8");
+const englishProperty = await readFile(path.join(dist, "en", "property", "index.html"), "utf8");
+const norwegianSecure = await readFile(path.join(dist, "secure", "index.html"), "utf8");
+const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"), "utf8");
+if (!englishHome.includes("Operiq Property")) fail("English home is missing Operiq Property");
+if (!englishHome.includes('href="/en/property/"')) fail("English home is missing the property choice");
+if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the secure choice");
+if (!englishHome.includes("Commercial property operations.")) fail("English home is missing the property line");
+if (!englishHome.includes("Camera systems for commercial buildings.")) fail("English home is missing the secure line");
+if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
 if (!englishHome.includes('hreflang="en" href="https://operiq.no/en/"')) fail("English home hreflang is wrong");
-if (!englishHome.includes("insurance excesses")) fail("English home still says excess payments");
-if (!englishHome.includes("Tenant complaints")) fail("English home is missing tenant complaints");
 if (!englishHome.includes("Org. no. 927 212 056")) fail("English home is missing Org. no.");
 if (!englishHome.includes("Karl Johans gate 11, 0154 Oslo")) fail("English home is missing the business address");
 if (!englishHome.includes("Delivering throughout Norway")) fail("English home is missing nationwide delivery");
@@ -383,22 +341,50 @@ if (!englishHome.includes("Karl Johans gate 11, Oslo. Delivering throughout Norw
 if (/Langelandveien|Lierskogen|Forretningsadresse|Postadresse/.test(englishHome)) {
   fail("English home shows the postal address or Norwegian address labels");
 }
-if (!englishHome.includes("Illustration of a commercial property with coverage zones")) {
-  fail("English home is missing the English coverage-map label");
+if (/Nkom/i.test(englishHome)) fail("English home must not mention Nkom");
+if (!englishHome.includes("Sebastian Godtfredsen, Managing Director")) fail("English home is missing the managing director line");
+if (!englishSecure.includes("Intelligent Surveillance.")) fail("English secure page is missing the hero line");
+if (!englishSecure.includes("You Own the System.")) fail("English secure page is missing the ownership line");
+if (!englishSecure.includes("Modern surveillance systems for commercial properties and real estate portfolios.")) {
+  fail("English secure page is missing the approved supporting copy");
 }
-if (!/href="\/en\/contact\/"[^>]*>\s*Book a no-obligation site survey/.test(englishHome)) {
-  fail("The English site-survey button should open contact without an inquiry type");
+if (!englishSecure.includes("See how we work")) fail("English secure page is missing the process link");
+if (!englishSecure.includes("Complete, advanced camera surveillance with its own fibre infrastructure in central Oslo.")) {
+  fail("English secure page is missing the Kirkeristen sentence");
 }
-if (/Book a no-obligation site survey[\s\S]{0,80}type=eksisterende|type=eksisterende[\s\S]{0,120}Book a no-obligation site survey/.test(englishHome)) {
-  fail("The English site-survey button still points at an existing-system inquiry");
+if (!englishSecure.includes("Complete, advanced camera surveillance in a commercial building.")) {
+  fail("English secure page is missing the Hegdehaugsveien sentence");
 }
-{
-  const hegde = englishHome.match(/id="ref-hegdehaugsveien"[\s\S]*?<\/article>/)?.[0] ?? "";
-  const years = hegde.match(/2026/g) || [];
-  if (years.length !== 1) fail(`English home mentions 2026 ${years.length} times on Hegdehaugsveien`);
-  if (!hegde.includes("Operiq designed and installed a new camera system in the building.")) {
-    fail("English home is missing the Hegdehaugsveien sentence");
-  }
+if (!englishSecure.includes("Camera network. Illustration.")) fail("English secure page is missing the camera-network caption");
+if (!norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page is missing the camera-network caption");
+if (!norwegianSecure.includes("Komplett, avansert kameraovervåkning med egen fiberinfrastruktur i Oslo sentrum.")) {
+  fail("Secure page is missing the Kirkeristen sentence");
+}
+if (!norwegianSecure.includes("Komplett, avansert kameraovervåkning i næringsbygg.")) {
+  fail("Secure page is missing the Hegdehaugsveien sentence");
+}
+if (!norwegianProperty.includes("Drift av") || !norwegianProperty.includes("næringseiendom.")) fail("Drift page is missing the heading");
+if (!norwegianProperty.includes("Referanse – tekst kommer etter godkjenning")) fail("Drift page is missing the reference placeholder");
+if (!englishProperty.includes("Operiq Property")) fail("English property page is missing the name");
+if (!englishProperty.includes("Commercial property") || !englishProperty.includes("operations.")) {
+  fail("English property page is missing the heading");
+}
+if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishProperty) || /brand-swap-current">(?:Drift|DRIFT)</.test(englishSecure)) {
+  fail("An English preview page shows Drift as the current label");
+}
+for (const [name, html] of [
+  ["Home", home],
+  ["Secure", norwegianSecure],
+  ["Drift", norwegianProperty],
+  ["English home", englishHome],
+  ["English secure", englishSecure],
+  ["English property", englishProperty],
+]) {
+  if (/Nkom/i.test(html)) fail(`${name} mentions Nkom`);
+  if (/\b(ferdig|i bruk|planlagt)\b/i.test(html)) fail(`${name} uses a status word`);
+  if (/\d+\s*kamera/i.test(html)) fail(`${name} states a camera count`);
+  if ((html.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail(`${name} portrait must be used once`);
+  if (!html.includes('class="lang-switch"')) fail(`${name} is missing the language switch`);
 }
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
 if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. Postal address: Langelandveien 9, 3420 Lierskogen.")) {

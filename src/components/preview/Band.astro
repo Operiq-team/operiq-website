@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: string;
+  caption: string;
+  position?: string;
+}
+
+const { name, caption, position } = Astro.props;
+const base = `/img/preview/${name}`;
+---
+
+<figure>
+  <picture>
+    <source type="image/avif" srcset={`${base}.avif`} />
+    <source type="image/webp" srcset={`${base}.webp`} />
+    <img
+      src={`${base}.jpg`}
+      alt=""
+      width="1600"
+      height="1067"
+      loading="lazy"
+      decoding="async"
+      style={position ? `object-position:${position}` : undefined}
+    />
+  </picture>
+  <figcaption>{caption}</figcaption>
+</figure>

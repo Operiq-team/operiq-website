@@ -1,6 +1,7 @@
 ---
 import { pathFor, ui, type Locale } from "../i18n";
 import { businessAddressLine, legalLineFor, site } from "../site";
+import Person from "./preview/Person.astro";
 
 interface Props {
   locale?: Locale;
@@ -22,8 +23,9 @@ const links = [
 ] as const;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="kontakt">
   <div class="container">
+    <Person locale={locale} />
     <div class="footer-row">
       <a href={pathFor(locale, "home")} aria-label={t.homeAria} translate="no">
         <img src="/brand/logo-secure-white-sand.svg" alt="" width="168" height="22" />
