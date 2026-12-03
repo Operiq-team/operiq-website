@@ -74,13 +74,9 @@ const jsonLd = JSON.stringify({
     <link rel="alternate" hreflang="en" href={alternates.en} />
     <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
     <meta name="theme-color" content="#0B1117" />
-    <link
-      rel="preload"
-      href="/fonts/space-grotesk-latin-600-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content={ogLocale(locale)} />
     <meta property="og:locale:alternate" content={locale === "en" ? "nb_NO" : "en_GB"} />
     <meta property="og:site_name" content={site.name} />
@@ -112,7 +108,45 @@ const jsonLd = JSON.stringify({
     </main>
     {!bare && <Footer locale={locale} />}
     <script>
+      import { prefetch } from "astro:prefetch";
       import { track } from "../lib/track.js";
+
+      const heroes: Array<[RegExp, string]> = [
+        [/\/drift\/?$/, "/img/preview/fasade-drift.webp"],
+        [/\/en\/property\/?$/, "/img/preview/fasade-drift.webp"],
+        [/\/secure\/?$/, "/img/preview/fasade-secure.webp"],
+        [/\/en\/secure\/?$/, "/img/preview/fasade-secure.webp"],
+      ];
+      const warmed = new Set<string>();
+
+      function warm(href: string) {
+        let url: URL;
+        try {
+          url = new URL(href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin) return;
+        const path = url.pathname;
+        if (warmed.has(path)) return;
+        warmed.add(path);
+        prefetch(path);
+        for (const [pattern, src] of heroes) {
+          if (!pattern.test(path)) continue;
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+        }
+      }
+
+      for (const type of ["pointerover", "pointerdown"] as const) {
+        document.addEventListener(type, (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const link = target.closest("a[href]");
+          if (link instanceof HTMLAnchorElement) warm(link.href);
+        });
+      }
 
       document.addEventListener("click", (event) => {
         const target = event.target;

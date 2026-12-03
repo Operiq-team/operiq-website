@@ -171,7 +171,11 @@ if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice")
 if (!home.includes('href="/om-oss/"')) fail("Home is missing the Om oss link");
 if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
 if (!home.includes("sebastian@operiq.no")) fail("Home is missing the enquiry address");
-if (!home.includes('name="direction"')) fail("Home is missing the contact form");
+if (home.includes('name="direction"') || home.includes('class="pv-form"')) fail("Home should not include the contact form");
+if (!home.includes('id="kontakt"')) fail("Home is missing the contact anchor under the choices");
+if (!home.includes("Operiq AS · org.nr 927 212 056")) fail("Home is missing the org line under the choices");
+if (!home.includes(">operiq.no<")) fail("Home is missing the operiq.no line");
+if (!home.includes(">Personvern<")) fail("Home is missing the privacy line");
 if (/Bestill befaring/i.test(home)) fail("Home still has a survey button");
 if (/Nkom/i.test(home)) fail("Home must not mention Nkom");
 if (/\b(ferdig|i bruk|planlagt)\b/i.test(home)) fail("Home uses a status word");
@@ -220,6 +224,7 @@ for (const [name, html] of [
 
 const butikk = await readFile(path.join(dist, "butikk/index.html"), "utf8");
 const about = await readFile(path.join(dist, "om-oss/index.html"), "utf8");
+if (!about.includes('name="direction"')) fail("About page is missing the contact form");
 const signEarly = await readFile(path.join(dist, "kamera-info/index.html"), "utf8");
 for (const [name, html] of [
   ["Butikk", butikk],
@@ -345,6 +350,17 @@ if (/Langelandveien|Lierskogen|Forretningsadresse|Postadresse/.test(englishHome)
 }
 if (/Nkom/i.test(englishHome)) fail("English home must not mention Nkom");
 if (/\/img\/preview\/sebastian/.test(englishHome)) fail("English home still shows the portrait");
+if (englishHome.includes('name="direction"') || englishHome.includes('class="pv-form"')) fail("English home should not include the contact form");
+if (!englishHome.includes("Operiq AS · Org. no. 927 212 056")) fail("English home is missing the org line under the choices");
+if (!englishHome.includes(">Privacy<")) fail("English home is missing the privacy line");
+for (const [name, html] of [
+  ["Drift", norwegianProperty],
+  ["Secure", norwegianSecure],
+  ["Property", englishProperty],
+  ["English secure", englishSecure],
+]) {
+  if (!html.includes('name="direction"')) fail(`${name} is missing the contact form`);
+}
 if (!englishSecure.includes("Intelligent Surveillance.")) fail("English secure page is missing the hero line");
 if (!englishSecure.includes("You Own the System.")) fail("English secure page is missing the ownership line");
 if (!englishSecure.includes("Modern surveillance systems for commercial properties and real estate portfolios.")) {
@@ -414,6 +430,7 @@ if ((englishAbout.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("Eng
 if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/img\/sebastian/.test(norwegianSecure) || /\/img\/sebastian/.test(englishProperty)) {
   fail("The portrait appears outside Om oss");
 }
+if (!englishAbout.includes('name="direction"')) fail("English about page is missing the contact form");
 if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
 if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
 if (!norwegianSecure.includes(">Ta kontakt<") && !norwegianSecure.includes(">Ta kontakt ")) fail("Secure page is missing the contact button");
