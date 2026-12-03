@@ -120,6 +120,16 @@ p { max-width: 65ch; }
   padding-top: 0.85rem;
   background: linear-gradient(180deg, rgba(11, 17, 23, 0.72), transparent);
 }
+.site-header-sub {
+  position: fixed;
+  padding-bottom: 0.45rem;
+}
+.site-header-sub.is-scrolled {
+  background: rgba(11, 17, 23, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
 
 .header-bar {
   min-height: var(--header);
@@ -1086,7 +1096,12 @@ input, select, .nav-mobile summary, .footer-links a {
 }
 body { overflow-x: clip; }
 
-#kontakt { scroll-margin-top: 1.35rem; }
+#kontakt,
+#referanser,
+#projects,
+#kirkeristen {
+  scroll-margin-top: calc(var(--header) + 0.85rem);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   a, button {
@@ -1100,14 +1115,14 @@ body { overflow-x: clip; }
   ::view-transition-old(*),
   ::view-transition-new(*) { pointer-events: none; }
   ::view-transition-group(root) {
-    animation-duration: 780ms;
-    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-duration: 1000ms;
+    animation-timing-function: linear;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation-duration: 780ms;
-    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-duration: 1000ms;
+    animation-timing-function: linear;
     animation-fill-mode: both;
   }
   ::view-transition-old(root) { animation-name: vt-fade-out; }
@@ -1135,17 +1150,18 @@ body { overflow-x: clip; }
 
 @keyframes vt-fade-out {
   0% { opacity: 1; }
+  22% { opacity: 0.35; }
   36% { opacity: 0; }
   100% { opacity: 0; }
 }
 @keyframes vt-fade-in {
-  0% { opacity: 0; }
-  46% { opacity: 0; }
+  0%, 56% { opacity: 0; }
+  78% { opacity: 0.82; }
   100% { opacity: 1; }
 }
 @keyframes vt-rise-in {
-  0% { opacity: 0; transform: translateY(8px); }
-  46% { opacity: 0; transform: translateY(8px); }
+  0%, 56% { opacity: 0; transform: translateY(8px); }
+  78% { opacity: 0.82; transform: translateY(2px); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes vt-fade-out-short {
@@ -1157,8 +1173,8 @@ body { overflow-x: clip; }
   to { opacity: 1; }
 }
 
-@media (max-width: 639px) {
-  :root { --header: 6.4rem; }
+@media (max-width: 820px) {
+  :root { --header: 6.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

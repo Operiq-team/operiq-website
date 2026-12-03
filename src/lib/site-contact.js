@@ -1,6 +1,13 @@
 /** Public enquiry address. Server delivery uses the production name CONTACT_TO. */
 export const ENQUIRY_EMAIL = "post@operiq.no";
 
+/** A visitor address Resend can use as Reply-To. Empty means send with no reply-to. */
+export function replyToAddress(email) {
+  const value = String(email || "").trim();
+  if (value.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "";
+  return value;
+}
+
 export function enquiryRecipient(env) {
   const configured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   return configured || ENQUIRY_EMAIL;

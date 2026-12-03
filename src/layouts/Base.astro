@@ -110,7 +110,7 @@ const jsonLd = JSON.stringify({
   <body>
     <a class="skip" href="#innhold">{t.skip}</a>
     <div class="hero-scan" transition:persist="hero-scan" aria-hidden="true"></div>
-    <header class="site-header">
+    <header class:list={["site-header", { "site-header-sub": pageIdFromPath(path) !== "home" }]}>
       <Header locale={locale} />
     </header>
     <main id="innhold" tabindex="-1">
@@ -215,7 +215,7 @@ const jsonLd = JSON.stringify({
             document.documentElement.classList.remove("hash-instant");
             document.documentElement.style.scrollBehavior = "";
             document.documentElement.removeAttribute("data-vt");
-          }, prefersReducedMotion() ? 0 : 860);
+          }, prefersReducedMotion() ? 0 : 1100);
         });
         window.addEventListener("load", () => {
           alignOpenHash();

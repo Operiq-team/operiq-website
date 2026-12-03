@@ -8,7 +8,7 @@
  * mailto link and nothing is sent from the server.
  */
 
-import { buildEnquiryMailto, enquiryDirectionLabel, enquiryRecipient, readEnquiry } from "../../src/lib/site-contact.js";
+import { buildEnquiryMailto, enquiryDirectionLabel, enquiryRecipient, readEnquiry, replyToAddress } from "../../src/lib/site-contact.js";
 import { parseAddress } from "../../src/lib/mailer.js";
 
 function json(body, status) {
@@ -98,6 +98,18 @@ export async function onRequestPost(context) {
     parsed.value.message,
   ].join("\n");
 
+  const replyTo = replyToAddress(parsed.value.email);
+  const message = {
+    from,
+    to: [recipient],
+    subject: en ? "Contact Operiq" : "Kontakt Operiq",
+    text,
+  };
+  if (replyTo) {
+    message.reply_to = [replyTo];
+    message.headers = { "Reply-To": replyTo };
+  }
+
   try {
     const response = await (context.fetchImpl || globalThis.fetch)("https://api.resend.com/emails", {
       method: "POST",
@@ -105,13 +117,7 @@ export async function onRequestPost(context) {
         authorization: `Bearer ${apiKey}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        reply_to: parsed.value.email,
-        subject: en ? "Contact Operiq" : "Kontakt Operiq",
-        text,
-      }),
+      body: JSON.stringify(message),
     });
     if (response.status < 200 || response.status >= 300) {
       return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 502);
