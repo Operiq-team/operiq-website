@@ -113,7 +113,7 @@ const jsonLd = JSON.stringify({
     <header class="site-header">
       <Header locale={locale} />
     </header>
-    <main id="innhold">
+    <main id="innhold" tabindex="-1">
       <slot />
     </main>
     {!bare && <Footer locale={locale} showForm={endForm} />}
@@ -282,6 +282,36 @@ const jsonLd = JSON.stringify({
         formMessage(form, sent === "1" ? "success" : "error");
       }
 
+      function explainForm(form: HTMLFormElement) {
+        const en = form.dataset.locale === "en";
+        const requiredMsg = en ? "Fill in this field." : "Fyll ut dette feltet.";
+        const emailMsg = en ? "Enter a valid email address." : "Skriv inn en gyldig e-postadresse.";
+        const choiceMsg = en ? "Choose Video surveillance or Property operations." : "Velg Kameraanlegg eller Eiendomsdrift.";
+        for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+          if (field.type === "hidden" || field.name === "website") continue;
+          field.setCustomValidity("");
+          if (field.type === "radio") {
+            const chosen = form.querySelector(`input[name="${field.name}"]:checked`);
+            if (field.required && !chosen) field.setCustomValidity(choiceMsg);
+            continue;
+          }
+          if (field.required && !field.value.trim()) {
+            field.setCustomValidity(requiredMsg);
+            continue;
+          }
+          if (field.type === "email" && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+            field.setCustomValidity(emailMsg);
+          }
+        }
+        const ok = form.reportValidity();
+        const status = form.querySelector(".pv-form-status");
+        if (!ok && status) {
+          const invalid = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(":invalid");
+          status.textContent = invalid?.validationMessage || "";
+        }
+        return ok;
+      }
+
       function onFormSubmit(event: Event) {
         const form = event.target;
         if (!(form instanceof HTMLFormElement) || !form.classList.contains("pv-form")) return;
@@ -289,6 +319,7 @@ const jsonLd = JSON.stringify({
         event.stopPropagation();
         const status = form.querySelector(".pv-form-status");
         if (status) status.textContent = "";
+        if (!explainForm(form)) return;
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         if (button) button.disabled = true;
         const data = Object.fromEntries(new FormData(form).entries());
@@ -318,7 +349,8 @@ const jsonLd = JSON.stringify({
               formMessage(form, "success");
               return;
             }
-            formMessage(form, "error");
+            if (status && typeof body.error === "string" && body.error) status.textContent = body.error;
+            else formMessage(form, "error");
           })
           .catch(() => {
             formMessage(form, "error");

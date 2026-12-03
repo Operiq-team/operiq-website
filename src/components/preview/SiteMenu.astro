@@ -71,20 +71,39 @@ function current(href: string) {
 
   const bound = window as Window & { __operiqLangBound?: boolean };
 
-  function referenceHash(hash: string, targetLang: string) {
-    if (hash === "#referanser" && targetLang === "en") return "#projects";
-    if (hash === "#projects" && targetLang === "nb") return "#referanser";
-    return hash;
-  }
-
   function targetLocale(link: HTMLAnchorElement): Locale {
     return link.getAttribute("lang") === "en" ? "en" : "nb";
+  }
+
+  /** The hash follows the section on screen. A leftover #referanser must not survive a scroll back to the top. */
+  function activeHash(locale: Locale) {
+    if (document.querySelector(".pv-land")) return "";
+    const line = Math.min(window.innerHeight * 0.35, 220);
+    let hash = "";
+    const refs = document.getElementById("referanser");
+    if (refs && refs.getBoundingClientRect().top <= line) hash = locale === "en" ? "#projects" : "#referanser";
+    const contact = document.getElementById("kontakt");
+    if (contact?.querySelector("form, h1") && contact.getBoundingClientRect().top <= line) hash = "#kontakt";
+    return hash;
   }
 
   /** The switch is persisted across view transitions, so its href must follow the page now on screen. */
   function retarget(link: HTMLAnchorElement) {
     const locale = targetLocale(link);
-    link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + referenceHash(location.hash, locale));
+    link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + activeHash(locale));
+  }
+
+  function syncAddressHash() {
+    if (document.documentElement.dataset.vt) return;
+    const managed = new Set(["#referanser", "#projects", "#kontakt"]);
+    if (!managed.has(location.hash)) return;
+    const locale: Locale = document.documentElement.dataset.locale === "en" ? "en" : "nb";
+    if (activeHash(locale) === location.hash) return;
+    // Only drop a hash the reader has left. Never invent #referanser while scrolling toward the form.
+    const x = window.scrollX;
+    const y = window.scrollY;
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo({ left: x, top: y, behavior: "instant" });
   }
 
   function syncLangLinks() {
@@ -125,6 +144,23 @@ function current(href: string) {
     document.addEventListener("astro:page-load", syncLangLinks);
     document.addEventListener("astro:after-swap", syncLangLinks);
     window.addEventListener("hashchange", syncLangLinks);
+    let frame = 0;
+    let scrollTimer = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) {
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!document.documentElement.dataset.vt) syncLangLinks();
+          });
+        }
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(syncAddressHash, 180);
+      },
+      { passive: true },
+    );
+    window.addEventListener("scrollend", syncAddressHash);
   }
   syncLangLinks();
 </script>
