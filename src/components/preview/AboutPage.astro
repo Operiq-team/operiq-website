@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import { businessAddressLine, legalLineFor, site } from "../../site";
+import Foot from "./Foot.astro";
+import SiteMenu from "./SiteMenu.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+const tel = site.phone.replace(/\s/g, "");
+---
+
+<Base
+  title={copy.aboutTitle}
+  description={copy.aboutDescription}
+  path={pathFor(locale, "about")}
+  locale={locale}
+  bare
+  preload={["/img/preview/sebastian.webp"]}
+>
+  <div class="pv pv-about">
+    <SiteMenu locale={locale} brand="operiq" size="edge" />
+    <article class="pv-about-main">
+      <h1>{copy.aboutH}</h1>
+      <div class="pv-about-who">
+        <picture>
+          <source type="image/avif" srcset="/img/preview/sebastian.avif" />
+          <source type="image/webp" srcset="/img/preview/sebastian.webp" />
+          <img
+            src="/img/preview/sebastian.jpg"
+            alt="Sebastian Godtfredsen"
+            width="480"
+            height="640"
+            decoding="async"
+          />
+        </picture>
+        <div>
+          <p class="pv-about-name" translate="no">{copy.aboutName}</p>
+          <p class="pv-about-role">{copy.aboutRole}</p>
+        </div>
+      </div>
+      <p>{copy.aboutLead}</p>
+      <p>{copy.aboutWho}</p>
+      <p>{copy.aboutSegments}</p>
+      <p class="pv-about-cred">{copy.aboutCredCompany}</p>
+      <p class="pv-about-cred">{copy.aboutCredPersonal}</p>
+      <p class="pv-about-facts" translate="no">{legalLineFor(locale)}. {businessAddressLine()}. {site.email}. {site.phone}.</p>
+    </article>
+    <section class="pv-contact" id="kontakt">
+      <a class="pv-tel" href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a>
+      <p>
+        <a href="https://operiq.no/" translate="no">operiq.no</a><br />
+        <span translate="no">{businessAddressLine()}</span>
+      </p>
+      <a class="pv-btn" href={pathFor(locale, "contact")}>{copy.touch}</a>
+    </section>
+    <Foot locale={locale} />
+  </div>
+</Base>

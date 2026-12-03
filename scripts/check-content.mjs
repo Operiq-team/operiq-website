@@ -152,8 +152,12 @@ for (const file of files) {
       rest = rest.replaceAll(sentence, "");
     }
     if (/hanwha/i.test(rest)) fail(`${rel} mentions Hanwha outside the approved partner sentence`);
-    const onSecure = rel === path.join("secure", "index.html") || rel === path.join("en", "secure", "index.html");
-    if (!onSecure) fail(`${rel} mentions Hanwha`);
+    const onHanwha =
+      rel === path.join("secure", "index.html") ||
+      rel === path.join("en", "secure", "index.html") ||
+      rel === path.join("om-oss", "index.html") ||
+      rel === path.join("en", "about", "index.html");
+    if (!onHanwha) fail(`${rel} mentions Hanwha`);
   }
 }
 
@@ -163,6 +167,7 @@ for (const snippet of requiredInSite) {
 }
 if (!home.includes('href="/drift/"')) fail("Home is missing the Drift choice");
 if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice");
+if (!home.includes('href="/om-oss/"')) fail("Home is missing the Om oss link");
 if (!home.includes("+47 919 94 544")) fail("Home is missing the phone number");
 if (!home.includes("tel:+4791994544")) fail("Home is missing the tel link");
 if (!home.includes('data-track="phone_click"') || !home.includes('data-track="email_click"')) {
@@ -171,9 +176,7 @@ if (!home.includes('data-track="phone_click"') || !home.includes('data-track="em
 if (/Nkom/i.test(home)) fail("Home must not mention Nkom");
 if (/\b(ferdig|i bruk|planlagt)\b/i.test(home)) fail("Home uses a status word");
 if (/\d+\s*kamera/i.test(home)) fail("Home states a camera count");
-if (!home.includes("Sebastian Godtfredsen, daglig leder")) fail("Home is missing the managing director line");
-if (!home.includes('alt="Sebastian Godtfredsen"')) fail("Home portrait alt text is missing");
-if ((home.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("Home portrait must be used once");
+if (/\/img\/preview\/sebastian/.test(home)) fail("Home still shows the portrait");
 
 const secure = await readFile(path.join(dist, "kameraovervaking/index.html"), "utf8");
 if (secure.includes("AI-videoanalyse") || secure.includes("ingen prisliste")) {
@@ -328,6 +331,7 @@ const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"),
 if (!englishHome.includes("Operiq Property")) fail("English home is missing Operiq Property");
 if (!englishHome.includes('href="/en/property/"')) fail("English home is missing the property choice");
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the secure choice");
+if (!englishHome.includes('href="/en/about/"')) fail("English home is missing the About link");
 if (!englishHome.includes("Commercial property operations.")) fail("English home is missing the property line");
 if (!englishHome.includes("Camera systems for commercial buildings.")) fail("English home is missing the secure line");
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
@@ -342,7 +346,7 @@ if (/Langelandveien|Lierskogen|Forretningsadresse|Postadresse/.test(englishHome)
   fail("English home shows the postal address or Norwegian address labels");
 }
 if (/Nkom/i.test(englishHome)) fail("English home must not mention Nkom");
-if (!englishHome.includes("Sebastian Godtfredsen, Managing Director")) fail("English home is missing the managing director line");
+if (/\/img\/preview\/sebastian/.test(englishHome)) fail("English home still shows the portrait");
 if (!englishSecure.includes("Intelligent Surveillance.")) fail("English secure page is missing the hero line");
 if (!englishSecure.includes("You Own the System.")) fail("English secure page is missing the ownership line");
 if (!englishSecure.includes("Modern surveillance systems for commercial properties and real estate portfolios.")) {
@@ -383,9 +387,24 @@ for (const [name, html] of [
   if (/Nkom/i.test(html)) fail(`${name} mentions Nkom`);
   if (/\b(ferdig|i bruk|planlagt)\b/i.test(html)) fail(`${name} uses a status word`);
   if (/\d+\s*kamera/i.test(html)) fail(`${name} states a camera count`);
-  if ((html.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail(`${name} portrait must be used once`);
+  if (/\/img\/preview\/sebastian/.test(html)) fail(`${name} still shows the portrait`);
+  if (!html.includes('href="/om-oss/"') && !html.includes('href="/en/about/"')) fail(`${name} is missing the about link`);
   if (!html.includes('class="lang-switch"')) fail(`${name} is missing the language switch`);
 }
+const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
+if (!about.includes("Daglig leder og gründer")) fail("About page is missing the role");
+if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the company credential");
+if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.")) {
+  fail("About page is missing the personal credential");
+}
+if ((about.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("About portrait must be used once");
+if (/axis/i.test(about) || /axis/i.test(englishAbout)) fail("About page names Axis");
+if (!englishAbout.includes("Founder")) fail("English about page is missing the role");
+if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
+if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
+if ((englishAbout.match(/\/img\/preview\/sebastian\.jpg/g) || []).length !== 1) fail("English about portrait must be used once");
+if (/\/img\/preview\/sebastian/.test(englishProperty)) fail("English property page still shows the portrait");
+if (englishProperty.includes("day-to-day")) fail("English property page can still break day-to-day");
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
 if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. Postal address: Langelandveien 9, 3420 Lierskogen.")) {
   fail("English privacy page is missing the business and postal addresses");

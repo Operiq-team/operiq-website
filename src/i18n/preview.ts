@@ -1,5 +1,9 @@
 import type { Locale } from "./routes";
 
+/** Keeps “day-to-day” on one line. A normal hyphen is a line-break opportunity. */
+const day = "day\u2011to\u2011day";
+const Day = "Day\u2011to\u2011day";
+
 /** Copy for the approved preview pages. Norwegian follows the mockups. */
 export function preview(locale: Locale) {
   const en = locale === "en";
@@ -60,17 +64,17 @@ export function preview(locale: Locale) {
 
     propertyTitle: en ? "Commercial property operations – Operiq Property" : "Drift av næringseiendom – Operiq Drift",
     propertyDescription: en
-      ? "Operiq Property looks after the day-to-day running of commercial buildings, and follows up tenants, suppliers and agreements. Karl Johans gate 11, 0154 Oslo."
+      ? `Operiq Property looks after the ${day} running of commercial buildings, and follows up tenants, suppliers and agreements. Karl Johans gate 11, 0154 Oslo.`
       : "Operiq Drift tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler. Karl Johans gate 11, 0154 Oslo.",
     propertyH1a: en ? "Commercial property" : "Drift av",
     propertyH1b: en ? "operations." : "næringseiendom.",
     propertyLead: en
-      ? "We look after the day-to-day running of commercial buildings, and follow up tenants, suppliers and agreements."
+      ? `We look after the ${day} running of commercial buildings, and follow up tenants, suppliers and agreements.`
       : "Vi tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler.",
     touch: en ? "Get in touch" : "Ta kontakt",
     propertyServices: en
       ? [
-          ["Operations and management", "Day-to-day running and technical management of commercial property."],
+          ["Operations and management", `${Day} running and technical management of commercial property.`],
           ["Tenants and suppliers", "Follow-up of tenants, suppliers and agreements."],
           ["Documentation", "O&M documentation and internal control."],
         ]
@@ -84,6 +88,26 @@ export function preview(locale: Locale) {
       : ["Inngangsparti. Illustrasjon.", "Teknisk anlegg. Illustrasjon.", "Dokumentasjon. Illustrasjon."],
     propertyRef: en ? "Reference – text follows approval." : "Referanse – tekst kommer etter godkjenning",
     privacy: en ? "Privacy" : "Personvern",
-    role: en ? "Managing Director" : "daglig leder",
+    aboutMenu: en ? "About" : "Om oss",
+    aboutTitle: en ? "About – Operiq" : "Om oss – Operiq",
+    aboutDescription: en
+      ? "Operiq AS designs and delivers camera systems you own. Sebastian Godtfredsen, Founder & CEO. Karl Johans gate 11, 0154 Oslo."
+      : "Operiq AS prosjekterer og leverer kameraanlegg du eier. Sebastian Godtfredsen, daglig leder og gründer. Karl Johans gate 11, 0154 Oslo.",
+    aboutH: en ? "About" : "Om oss",
+    aboutLead: en
+      ? "Operiq designs and delivers camera systems for larger properties. The customer owns the system. Recordings are stored in the building. We are independent of any one supplier and supply any brand."
+      : "Operiq prosjekterer og leverer kameraanlegg for større eiendommer. Kunden eier anlegget. Opptakene lagres i bygget. Vi er leverandøruavhengige og leverer alle merker.",
+    aboutName: "Sebastian Godtfredsen",
+    aboutRole: en ? "Founder & CEO" : "Daglig leder og gründer",
+    aboutWho: en
+      ? "Sebastian is responsible for surveys and system design. His background is technical property operations, networks and camera surveillance."
+      : "Sebastian har ansvaret for befaring og prosjektering. Bakgrunnen er teknisk eiendomsdrift, nettverk og kameraovervåkning.",
+    aboutCredCompany: en ? "Operiq AS is a Hanwha Vision STEP partner." : "Operiq AS er Hanwha Vision STEP-partner.",
+    aboutCredPersonal: en
+      ? "Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE), a personal certification."
+      : "Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.",
+    aboutSegments: en
+      ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
+      : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",
   };
 }

@@ -18,6 +18,7 @@ const id = pageIdFromPath(path);
 const home = pathFor(locale, "home");
 const propertyHref = pathFor(locale, "property");
 const secureHref = pathFor(locale, "secureHome");
+const aboutHref = pathFor(locale, "about");
 const nbHref = pathFor("nb", id);
 const enHref = pathFor("en", id);
 const logoLabel = brand === "secure" ? copy.secureLabel : brand === "property" ? copy.propertyLabel : t.homeAria;
@@ -43,6 +44,7 @@ function current(href: string) {
       </span>
     </a>
     <a href={secureHref} aria-current={current(secureHref)}>Secure</a>
+    <a href={aboutHref} aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
     <a href="#kontakt">{copy.contactWord}</a>
   </nav>
   <nav class="lang-switch" aria-label={t.langLabel}>

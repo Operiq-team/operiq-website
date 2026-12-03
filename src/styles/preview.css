@@ -30,6 +30,7 @@
 .menu-hero { height: 8rem; }
 .menu-logo { display: flex; align-items: center; flex: 0 0 auto; }
 .menu-logo img { width: auto; display: block; }
+.menu-logo img { height: 28px; width: auto; max-width: none; }
 .menu-slim .menu-logo img { height: 28px; }
 .menu-compact .menu-logo img { height: 22px; }
 .menu-hero .menu-logo img { height: 58px; }
@@ -196,7 +197,6 @@
   padding: 0 1.2rem 1.1rem;
   text-align: center;
 }
-.pv-land-contact .pv-person { justify-content: center; }
 .pv-land-lines {
   display: flex;
   flex-wrap: wrap;
@@ -208,27 +208,6 @@
 }
 .pv-land-lines a { color: inherit; }
 .pv-land .pv-foot { padding: 0 0 0.2rem; }
-
-.pv-person { display: flex; align-items: center; gap: 0.9rem; text-align: left; }
-.pv-person img {
-  width: 64px;
-  height: auto;
-  max-width: none;
-  border-radius: 4px;
-  display: block;
-}
-.pv-who {
-  margin: 0;
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-.pv-who-tel {
-  color: #c5ccd2;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.88rem;
-}
 
 .pv-foot {
   display: flex;
@@ -366,7 +345,6 @@
 .pv-cred p { color: #c5ccd2; max-width: 34rem; }
 
 .pv-contact { padding: 0 4.5rem 8rem; }
-.pv-contact .pv-person { margin-bottom: 1.6rem; }
 .pv-tel {
   font-family: "Space Grotesk", Inter, sans-serif;
   font-size: 3.4rem;
@@ -375,10 +353,27 @@
   line-height: 1.1;
 }
 .pv-contact p { margin-top: 0.7rem; color: #c5ccd2; }
-.pv-contact p a { color: inherit; }
+.pv-contact p a, .pv-contact a.pv-tel { color: inherit; }
 .pv-contact .pv-btn { margin-top: 2rem; }
 
-.site-footer .pv-person { margin-bottom: 1.8rem; }
+.pv-about-main {
+  width: min(860px, calc(100% - 9rem));
+  margin: 4.5rem auto 5rem;
+}
+.pv-about h1 { font-size: 3.4rem; margin-bottom: 2rem; }
+.pv-about-who { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 2rem; }
+.pv-about-who img { width: 200px; height: auto; border-radius: 4px; }
+.pv-about-name {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  color: var(--pv-ink);
+}
+.pv-about-role { color: var(--pv-sand); margin-top: 0.35rem; font-size: 1.05rem; }
+.pv-about-main > p { color: #c5ccd2; margin-top: 1rem; max-width: 38rem; }
+.pv-about-cred { color: var(--pv-ink); }
+.pv-about-facts { color: var(--pv-muted); font-size: 0.95rem; }
 
 @media (max-width: 820px) {
   .pv { font-size: 16px; }
@@ -467,7 +462,11 @@
   .pv-cred, .pv-contact { padding-left: 1.2rem; padding-right: 1.2rem; }
   .pv-contact { padding-bottom: 4.5rem; }
   .pv-tel { font-size: 1.9rem; white-space: nowrap; }
-  .pv-person img { width: 56px; }
+  .pv-about-main { width: calc(100% - 2.4rem); margin: 2.2rem auto 3rem; }
+  .pv-about h1 { font-size: 2.4rem; }
+  .pv-about-who { align-items: flex-start; gap: 1rem; }
+  .pv-about-who img { width: 112px; }
+  .pv-about-name { font-size: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

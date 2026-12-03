@@ -5,7 +5,6 @@ import { preview } from "../../i18n/preview";
 import { businessAddressLine, site } from "../../site";
 import Band from "./Band.astro";
 import Foot from "./Foot.astro";
-import Person from "./Person.astro";
 import SiteMenu from "./SiteMenu.astro";
 
 interface Props {
@@ -53,7 +52,6 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
     </section>
 
     <section class="pv-contact" id="kontakt">
-      <Person locale={locale} />
       <div class="pv-tel" translate="no">{site.phone}</div>
       <p translate="no">
         <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a><br />
