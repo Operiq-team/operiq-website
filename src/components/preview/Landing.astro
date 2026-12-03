@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import EmailAddress from "../EmailAddress.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { businessAddressLine, legalLineFor } from "../../site";
@@ -52,7 +53,7 @@ const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser
         <div class="pv-land-meta" id="kontakt">
           <span translate="no">{legalLineFor(locale)}</span>
           <span translate="no">{businessAddressLine()}</span>
-          <a href="mailto:post@operiq.no" data-track="email_click" translate="no">post@operiq.no</a>
+          <EmailAddress />
           <a href="https://operiq.no/" translate="no">operiq.no</a>
           <a href={pathFor(locale, "privacy")}>{copy.privacy}</a>
         </div>

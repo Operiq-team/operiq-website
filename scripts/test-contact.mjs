@@ -624,6 +624,7 @@ test("the page form sends to the configured recipient", async () => {
   assert.equal(response.status, 200);
   assert.equal((await response.json()).delivered, true);
   assert.deepEqual(sent.to, ["sebastian@operiq.no"]);
-  assert.equal(sent.reply_to, "ada@example.com");
+  assert.deepEqual(sent.reply_to, ["ada@example.com"]);
+  assert.equal(sent.headers["Reply-To"], "ada@example.com");
   assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:post@operiq\.no\?/);
 });

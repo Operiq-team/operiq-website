@@ -39,7 +39,7 @@ function htmlPage({ title, body, status, locale = "nb" }) {
   const lang = locale === "en" ? "en" : "nb-NO";
   const backLabel = locale === "en" ? "Back to the form" : "Tilbake til skjemaet";
   return new Response(
-    `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><body style="font-family:sans-serif;background:#0b1117;color:#e5e7eb;padding:2rem;line-height:1.5"><h1>${escapeHtml(title)}</h1>${body}<p><a style="color:#c7bda6" href="${back}">${backLabel}</a></p><p><a style="color:#c7bda6" href="mailto:${PUBLIC_EMAIL}">${PUBLIC_EMAIL}</a></p></body></html>`,
+    `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><body style="font-family:sans-serif;background:#0b1117;color:#e5e7eb;padding:2rem;line-height:1.5"><h1>${escapeHtml(title)}</h1><!--email_off-->${body}<!--/email_off--><p><a style="color:#c7bda6" href="${back}">${backLabel}</a></p><p><!--email_off--><a style="color:#c7bda6" href="mailto:${PUBLIC_EMAIL}">${PUBLIC_EMAIL}</a><!--/email_off--></p></body></html>`,
     {
       status,
       headers: {

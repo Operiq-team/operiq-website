@@ -1,7 +1,7 @@
 ---
 import type { Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { ENQUIRY_EMAIL } from "../../lib/site-contact.js";
+import EmailAddress from "../EmailAddress.astro";
 import Foot from "./Foot.astro";
 import SiteContact from "./SiteContact.astro";
 
@@ -27,9 +27,7 @@ const copy = preview(locale);
         {mail && (
           <>
             {" "}
-            <a href={`mailto:${ENQUIRY_EMAIL}`} data-track="email_click" translate="no">
-              {ENQUIRY_EMAIL}
-            </a>
+            <EmailAddress />
           </>
         )}
       </p>

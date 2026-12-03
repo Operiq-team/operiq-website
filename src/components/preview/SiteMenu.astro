@@ -16,6 +16,7 @@ const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
 const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
 const aboutHref = pathFor(locale, "about");
+const contactHref = id === "notice" || id === "privacy" ? pathFor(locale, "contact") : "#kontakt";
 const landing = id === "home";
 const nbHref = pathFor("nb", id);
 const enHref = pathFor("en", id);
@@ -41,16 +42,15 @@ function current(href: string) {
         <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
         <a href={projectsHref}>{copy.menuProjects}</a>
         <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
-        <a href="#kontakt">{copy.contactWord}</a>
+        <a href={contactHref}>{copy.contactWord}</a>
       </nav>
     )
   }
-  <nav class="lang-switch" transition:persist="lang-switch" aria-label={t.langLabel}>
+  <nav class="lang-switch" aria-label={t.langLabel}>
     <a
       href={nbHref}
       hreflang="nb-NO"
       lang="nb"
-      data-astro-reload
       aria-current={locale === "nb" ? "true" : undefined}
       data-lang-switch={locale === "en" ? "1" : undefined}
     >NO</a>
@@ -59,7 +59,6 @@ function current(href: string) {
       href={enHref}
       hreflang="en"
       lang="en"
-      data-astro-reload
       aria-current={locale === "en" ? "true" : undefined}
       data-lang-switch={locale === "nb" ? "1" : undefined}
     >EN</a>
@@ -67,51 +66,212 @@ function current(href: string) {
 </div>
 
 <script>
+  import { navigate } from "astro:transitions/client";
   import { pageIdFromPath, pathFor, type Locale } from "../../i18n/routes";
 
   const bound = window as Window & { __operiqLangBound?: boolean };
-
-  function referenceHash(hash: string, targetLang: string) {
-    if (hash === "#referanser" && targetLang === "en") return "#projects";
-    if (hash === "#projects" && targetLang === "nb") return "#referanser";
-    return hash;
-  }
 
   function targetLocale(link: HTMLAnchorElement): Locale {
     return link.getAttribute("lang") === "en" ? "en" : "nb";
   }
 
+  /** The hash follows the section on screen. A leftover #referanser must not survive a scroll back to the top. */
+  function activeHash(locale: Locale) {
+    if (document.querySelector(".pv-land")) return "";
+    const line = Math.min(window.innerHeight * 0.42, 260);
+    const reading = (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const top = el.getBoundingClientRect().top;
+      return top <= line && top > -el.getBoundingClientRect().height;
+    };
+    let hash = "";
+    if (reading("referanser") || reading("projects")) hash = locale === "en" ? "#projects" : "#referanser";
+    if (reading("kirkeristen")) hash = "#kirkeristen";
+    const contact = document.getElementById("kontakt");
+    if (contact?.querySelector("form, h1") && reading("kontakt")) hash = "#kontakt";
+    return hash;
+  }
+
   /** The switch is persisted across view transitions, so its href must follow the page now on screen. */
   function retarget(link: HTMLAnchorElement) {
     const locale = targetLocale(link);
-    link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + referenceHash(location.hash, locale));
-    link.setAttribute("data-astro-reload", "");
+    link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + activeHash(locale));
+  }
+
+  function syncAddressHash() {
+    if (document.documentElement.dataset.vt || scrollFrame) return;
+    const managed = new Set(["#referanser", "#projects", "#kirkeristen", "#kontakt"]);
+    if (!managed.has(location.hash)) return;
+    const locale: Locale = document.documentElement.dataset.locale === "en" ? "en" : "nb";
+    const wanted = activeHash(locale);
+    if (wanted === location.hash || wanted) return;
+    // Only drop a hash the reader has left. Never invent a different section hash while scrolling.
+    const x = window.scrollX;
+    const y = window.scrollY;
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo({ left: x, top: y, behavior: "instant" });
   }
 
   function syncLangLinks() {
     for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) retarget(link);
   }
 
+  let langBoxes: Array<{ link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
+
+  function rememberLangBoxes() {
+    const next = [...document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")].map((link) => {
+      const rect = link.getBoundingClientRect();
+      return { link, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    });
+    if (next.length === 0 || next.some((box) => box.right - box.left < 2)) return;
+    langBoxes = next;
+  }
+
+  /** During a page fade the real links are not hit targets. The bar does not move, so the last box still matches. */
+  function langLinkAt(x: number, y: number) {
+    return langBoxes.find((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)?.link;
+  }
+
+  let scrollFrame = 0;
+
+  function cancelScroll() {
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  }
+
+  function easeOut(progress: number) {
+    return 1 - (1 - progress) ** 3;
+  }
+
+  function animateTo(top: number) {
+    cancelScroll();
+    const start = window.scrollY;
+    const delta = top - start;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || Math.abs(delta) < 4) {
+      window.scrollTo({ top, left: 0, behavior: "instant" });
+      return;
+    }
+    const duration = Math.abs(delta) > 900 ? 660 : 560;
+    const began = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - began) / duration);
+      window.scrollTo({ left: 0, top: start + delta * easeOut(progress), behavior: "instant" });
+      scrollFrame = progress < 1 ? requestAnimationFrame(step) : 0;
+    };
+    scrollFrame = requestAnimationFrame(step);
+  }
+
+  function scrollToHash(hash: string) {
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!el) return;
+    const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin);
+    const state = history.state && typeof history.state === "object" ? { ...history.state } : {};
+    if (typeof state.index === "number") state.index += 1;
+    state.scrollX = 0;
+    state.scrollY = top;
+    history.pushState(state, "", location.pathname + location.search + hash);
+    animateTo(top);
+    if (hash === "#kontakt") {
+      const focus = () => el.querySelector<HTMLElement>('input[name="name"]')?.focus({ preventScroll: true });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) focus();
+      else window.setTimeout(focus, 660);
+    }
+  }
+
+  function syncBar() {
+    const header = document.querySelector(".site-header-sub");
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+
   if (!bound.__operiqLangBound) {
     bound.__operiqLangBound = true;
+    document.addEventListener("pointerdown", rememberLangBoxes, true);
+    window.addEventListener("wheel", cancelScroll, { passive: true });
+    window.addEventListener("touchstart", cancelScroll, { passive: true });
     document.addEventListener(
       "click",
       (event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
-        const link = target.closest<HTMLAnchorElement>(".lang-switch a");
+        const link = target.closest<HTMLAnchorElement>("a[href]");
+        if (!link || link.closest(".lang-switch")) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        let url: URL;
+        try {
+          url = new URL(link.href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+        if (!document.getElementById(decodeURIComponent(url.hash.slice(1)))) return;
+        event.preventDefault();
+        event.stopPropagation();
+        scrollToHash(url.hash);
+      },
+      true,
+    );
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>('a[href="#kontakt"]');
+      if (!link) return;
+      const focus = () => {
+        document.getElementById("kontakt")?.querySelector<HTMLElement>('input[name="name"]')?.focus({ preventScroll: true });
+      };
+      const section = document.getElementById("kontakt");
+      const margin = section ? Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0;
+      const near = !!section && Math.abs(section.getBoundingClientRect().top - margin) < 48;
+      if (near || !("onscrollend" in window)) focus();
+      else window.addEventListener("scrollend", focus, { once: true });
+    });
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target;
+        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".lang-switch a") : null;
+        const link = direct || (document.documentElement.dataset.vt ? langLinkAt(event.clientX, event.clientY) : undefined);
         if (!link) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         retarget(link);
         event.preventDefault();
         event.stopPropagation();
-        window.location.assign(link.href);
+        navigate(link.href);
       },
       true,
     );
-    document.addEventListener("astro:page-load", syncLangLinks);
-    document.addEventListener("astro:after-swap", syncLangLinks);
+    document.addEventListener("astro:page-load", () => {
+      syncLangLinks();
+      syncBar();
+    });
+    document.addEventListener("astro:after-swap", () => {
+      syncLangLinks();
+      syncBar();
+    });
     window.addEventListener("hashchange", syncLangLinks);
+    let frame = 0;
+    let scrollTimer = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) {
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            syncBar();
+            if (!document.documentElement.dataset.vt) syncLangLinks();
+          });
+        }
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(syncAddressHash, 180);
+      },
+      { passive: true },
+    );
+    window.addEventListener("scrollend", syncAddressHash);
   }
   syncLangLinks();
+  syncBar();
+  rememberLangBoxes();
 </script>

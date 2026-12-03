@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { pathFor, ui, type Locale } from "../i18n";
+import EmailAddress from "../components/EmailAddress.astro";
 import { businessAddressLine, legalLineFor, postalAddressLine, site } from "../site";
 
 interface Props { locale?: Locale }
@@ -12,13 +13,13 @@ const controllerAddresses = `${t.businessAddress}: ${businessAddressLine()}. ${t
 const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "https://www.datatilsynet.no/";
 ---
 
-<Base title={t.title} description={t.description} path={pathFor(locale, "privacy")} locale={locale}>
+<Base title={t.title} description={t.description} path={pathFor(locale, "privacy")} locale={locale} endForm={false}>
   <PageHero kicker={t.kicker} title={t.h} lead={t.lead} />
   <section class="section section-follow">
     <div class="container">
       <article class="prose">
         <h2>{t.whoH}</h2>
-        <p>{t.who1} <a href={`mailto:${site.email}`} translate="no">{site.email}</a>. <span translate="no">{controllerAddresses}</span></p>
+        <p>{t.who1} <EmailAddress track={false} />. <span translate="no">{controllerAddresses}</span></p>
         <p translate="no">{legalLineFor(locale)}.</p>
         <h2>{t.whatH}</h2>
         <p>{t.whatP}</p>
@@ -28,13 +29,10 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
         <h2>{t.whyH}</h2>
         <p>{t.why}</p>
         <h2>{t.howH}</h2>
-        <p>{t.how1}</p>
-        <p>{t.how2}</p>
-        <p>
-          {t.turnstile} <a href={site.turnstilePrivacyUrl} rel="noopener noreferrer">{t.turnstileLink}</a>.
-        </p>
+        <p><!--email_off-->{t.how1}<!--/email_off--></p>
+        <p><!--email_off-->{t.how2}<!--/email_off--></p>
         <h2>{t.whoRecH}</h2>
-        <p>{t.whoRec}</p>
+        <p><!--email_off-->{t.whoRec}<!--/email_off--></p>
         <h2>{t.timeH}</h2>
         <p>{t.time}</p>
         <h2>{t.camH}</h2>
@@ -43,7 +41,7 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
         <h2>{t.rightsH}</h2>
         <p>{t.rights}</p>
         <p>
-          {t.send} <a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a>.
+          {t.send} <EmailAddress />.
           {t.authority} <a href={authorityUrl}>datatilsynet.no</a>.
         </p>
         <h2>{t.changesH}</h2>

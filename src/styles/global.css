@@ -71,7 +71,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header); background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 0; background: var(--bg); }
+html.hash-instant,
+html[data-vt] { scroll-behavior: auto !important; overflow-anchor: none; }
 
 body {
   margin: 0;
@@ -117,6 +119,16 @@ p { max-width: 65ch; }
   z-index: 50;
   padding-top: 0.85rem;
   background: linear-gradient(180deg, rgba(11, 17, 23, 0.72), transparent);
+}
+.site-header-sub {
+  position: fixed;
+  padding-bottom: 0.45rem;
+}
+.site-header-sub.is-scrolled {
+  background: rgba(11, 17, 23, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .header-bar {
@@ -1084,54 +1096,85 @@ input, select, .nav-mobile summary, .footer-links a {
 }
 body { overflow-x: clip; }
 
-#kontakt { scroll-margin-top: var(--header); }
+#kontakt,
+#referanser,
+#projects,
+#kirkeristen {
+  scroll-margin-top: calc(var(--header) + 0.85rem);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   a, button {
-    transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out;
+    transition: color 140ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, opacity 140ms ease-out;
   }
+  a:active, button:active { transition-duration: 0s; }
   ::view-transition { background-color: #0b1117; }
+  ::view-transition,
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { pointer-events: none; }
   ::view-transition-group(root) {
-    animation-duration: 850ms;
-    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-duration: 1000ms;
+    animation-timing-function: linear;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation-duration: 850ms;
-    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-duration: 1000ms;
+    animation-timing-function: linear;
     animation-fill-mode: both;
   }
   ::view-transition-old(root) { animation-name: vt-fade-out; }
   ::view-transition-new(root) { animation-name: vt-fade-in; }
+  :root[data-vt="section"]::view-transition-new(root) { animation-name: vt-rise-in; }
   ::view-transition-group(site-logo),
   ::view-transition-old(site-logo),
   ::view-transition-new(site-logo),
   ::view-transition-group(lang-switch),
   ::view-transition-old(lang-switch),
-  ::view-transition-new(lang-switch) {
+  ::view-transition-new(lang-switch),
+  ::view-transition-group(hero-scan),
+  ::view-transition-old(hero-scan),
+  ::view-transition-new(hero-scan) {
     animation: none;
     mix-blend-mode: normal;
   }
   html[data-astro-transition-fallback="old"] main {
-    animation: 850ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-out;
+    animation: 280ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-out-short;
   }
   html[data-astro-transition-fallback="new"] main {
-    animation: 850ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-in;
+    animation: 420ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-in-short;
   }
 }
 
 @keyframes vt-fade-out {
+  0% { opacity: 1; }
+  22% { opacity: 0.35; }
+  36% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  0%, 56% { opacity: 0; }
+  78% { opacity: 0.82; }
+  100% { opacity: 1; }
+}
+@keyframes vt-rise-in {
+  0%, 56% { opacity: 0; transform: translateY(8px); }
+  78% { opacity: 0.82; transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes vt-fade-out-short {
   from { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes vt-fade-in {
+@keyframes vt-fade-in-short {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@media (max-width: 639px) {
-  :root { --header: 6.4rem; }
+@media (max-width: 820px) {
+  :root { --header: 6.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,9 @@
+---
+interface Props {
+  href?: string;
+  track?: boolean;
+}
+const email = "post@operiq.no";
+const { href = `mailto:${email}`, track = true } = Astro.props;
+---
+<!--email_off--><a href={href} data-track={track ? "email_click" : undefined} translate="no">{email}</a><!--/email_off-->

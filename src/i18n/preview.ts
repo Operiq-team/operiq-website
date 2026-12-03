@@ -34,18 +34,21 @@ export function preview(locale: Locale) {
       ? ["Video surveillance", "systems for", "commercial properties", "and retail chains"]
       : ["Kameraanlegg for", "næringsbygg og", "butikkjeder"],
     secureLead: en
-      ? "Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains. We also undertake projects with specific security and documentation requirements. Whether you are planning a new installation or upgrading an existing system, Operiq takes responsibility for the project from the initial site survey through to handover."
-      : "Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi tar også oppdrag med særskilte krav til sikkerhet og dokumentasjon. Enten dere planlegger et nytt anlegg eller vil oppgradere et eksisterende, får dere én leverandør med ansvar fra befaring til overlevering.",
+      ? "Operiq designs and delivers video surveillance systems for commercial properties, shopping centres and retail chains, including projects with specific security and documentation requirements. We can select cameras and video management software from a range of suppliers. Our recommendations reflect what you need to see and record, which parts of your existing system you can reuse, and what the system will cost to own and operate. Operiq takes responsibility for design and delivery. After handover, we can also manage and maintain the system under a service agreement."
+      : "Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder, også for prosjekter med særskilte krav til sikkerhet og dokumentasjon. Vi står fritt til å velge kameraer og videoplattform fra flere leverandører. Valget bygger på hva dere trenger å se og dokumentere, hvilket utstyr dere kan bruke videre, og hva anlegget vil koste å eie og drifte. Dere får én leverandør med ansvar for prosjektering og gjennomføring. Etter overlevering kan vi også ta ansvar for drift og vedlikehold etter avtale.",
     secureSeg: en
       ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
       : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
     secureCta: en ? "Discuss a project" : "Diskuter et prosjekt",
-    how: en ? "How we work" : "Se hvordan vi jobber",
+    tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
+    tenderHref: en
+      ? "mailto:post@operiq.no?subject=Invitation%20to%20tender"
+      : "mailto:post@operiq.no?subject=Tilbudsforesp%C3%B8rsel",
     services: en
       ? [
           [
             "Site surveys and system design",
-            "We assess the property, review the existing infrastructure and establish your surveillance requirements. You receive a camera layout showing the intended coverage, together with our recommendations and the reasons behind them.",
+            "What do you need the footage to show when you investigate an incident? During the site survey, we assess the property, the existing infrastructure and what the recordings need to capture. This guides camera placement, image quality, network design and storage capacity. You receive a camera layout and the reasoning behind our recommendations. We assess equipment from different manufacturers and identify where the investment will make the greatest difference.",
           ],
           [
             "Installation and handover",
@@ -57,13 +60,13 @@ export function preview(locale: Locale) {
           ],
           [
             "Service and maintenance",
-            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled.",
+            "With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked. Together, we agree on which parts of the system we will check, how often and how we will handle faults.",
           ],
         ]
       : [
           [
             "Befaring og prosjektering",
-            "Vi kartlegger eiendommen, eksisterende infrastruktur og kravene til overvåkningen. Dere får en kameraplan som viser hva anlegget skal dekke, hvilke løsninger vi anbefaler, og hvorfor.",
+            "Hva skal dere kunne se når en hendelse må undersøkes? På befaringen kartlegger vi eiendommen, eksisterende infrastruktur og hva opptakene skal dokumentere. Det avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring bør dimensjoneres. Dere får en kameraplan med begrunnede anbefalinger. Vi vurderer utstyr fra flere produsenter og viser hvor investeringen gir størst nytte.",
           ],
           [
             "Installasjon og overlevering",
@@ -75,7 +78,7 @@ export function preview(locale: Locale) {
           ],
           [
             "Service og vedlikehold",
-            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres.",
+            "Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres. Sammen avtaler vi hvilke deler av anlegget vi skal følge opp, hvor ofte vi skal kontrollere dem, og hvordan vi håndterer feil.",
           ],
         ],
     secureCaps: en
@@ -83,14 +86,20 @@ export function preview(locale: Locale) {
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
-      ? "Video surveillance system with a dedicated fibre network for Kirkeristen, a commercial property in central Oslo."
-      : "Kameraanlegg med eget fibernett for Kirkeristen, en næringseiendom i Oslo sentrum.",
+      ? [
+          "Operiq is responsible for the design, installation and ongoing operation of the video surveillance system at Kirkeristen in central Oslo.",
+          "The long cable runs across the property made fibre a natural choice. We designed the fibre network so the property owner can also use it for access control and new tenant network services in the future. Camera traffic can be kept separate from other network traffic using virtual LANs (VLANs).",
+        ]
+      : [
+          "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen i Oslo sentrum.",
+          "De lange kabelstrekkene på eiendommen gjorde fiber til et naturlig valg. Vi har planlagt fibernettet slik at gårdeieren senere kan bruke det til adgangskontroll og nye nettverkstjenester for leietakerne. Kameratrafikken kan holdes adskilt fra øvrig nettverkstrafikk ved hjelp av virtuelle lokalnett (VLAN).",
+        ],
     hegde: en
       ? "Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo."
       : "Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.",
     cred: en
-      ? "Operiq AS is a Hanwha Vision STEP partner. Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
-      : "Operiq AS er Hanwha Vision STEP-partner. Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+      ? "Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner. Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
+      : "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision. Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
     secureContactH: en ? "Planning a project or inviting tenders?" : "Har dere et prosjekt eller en tilbudsforespørsel?",
     secureContactLead: en
       ? "Get in touch at the planning stage or invite us to tender. Please include the properties involved, your intended timetable and any submission deadline."
@@ -175,8 +184,8 @@ export function preview(locale: Locale) {
       ? "Operiq Property supports commercial property owners with technical operations, contractor coordination and project delivery."
       : "Operiq Drift bistår eiere av næringseiendom med teknisk drift, leverandøroppfølging og gjennomføring av prosjekter.",
     aboutClose: en
-      ? "Operiq AS is a Hanwha Vision STEP Partner. Managing Director Sebastian Godtfredsen holds the Milestone XProtect Certified Design Engineer (XCDE) certification."
-      : "Operiq AS er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+      ? "Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner. Managing Director Sebastian Godtfredsen holds the Milestone XProtect Certified Design Engineer (XCDE) certification."
+      : "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
     touch: en ? "Contact us" : "Ta kontakt",
   };
 }

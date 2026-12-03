@@ -1,14 +1,16 @@
 ---
 import type { Locale } from "../i18n";
+import Foot from "./preview/Foot.astro";
 import SiteEnd from "./preview/SiteEnd.astro";
 
 interface Props {
   locale?: Locale;
+  showForm?: boolean;
 }
 
-const { locale = "nb" } = Astro.props;
+const { locale = "nb", showForm = true } = Astro.props;
 ---
 
 <div class="pv pv-end">
-  <SiteEnd locale={locale} />
+  {showForm ? <SiteEnd locale={locale} /> : <Foot locale={locale} />}
 </div>
