@@ -178,11 +178,11 @@ for (const snippet of requiredInSite) {
 }
 if (!home.includes('href="/drift/"')) fail("Home is missing the Drift choice");
 if (!home.includes('href="/secure/"')) fail("Home is missing the Secure choice");
-if (!home.includes('href="/om-oss/"')) fail("Home is missing the Om oss link");
+if (!home.includes('class="lang-switch"')) fail("Home is missing the language switch");
 if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
 if (!home.includes("post@operiq.no")) fail("Home is missing the enquiry address");
 if (home.includes('name="direction"') || home.includes('class="pv-form"')) fail("Home should not include the contact form");
-if (!home.includes('id="kontakt"')) fail("Home is missing the contact anchor under the choices");
+if (home.includes('class="menu-links"')) fail("Home should not show the page menu");
 if (!home.includes("Operiq AS · org.nr 927 212 056")) fail("Home is missing the org line under the choices");
 if (!home.includes(">operiq.no<")) fail("Home is missing the operiq.no line");
 if (!home.includes(">Personvern<")) fail("Home is missing the privacy line");
@@ -344,7 +344,7 @@ const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"),
 if (!englishHome.includes("Operiq Property")) fail("English home is missing Operiq Property");
 if (!englishHome.includes('href="/en/property/"')) fail("English home is missing the property choice");
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the secure choice");
-if (!englishHome.includes('href="/en/about/"')) fail("English home is missing the About link");
+if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
 if (!englishHome.includes("Commercial property operations.")) fail("English home is missing the property line");
 if (!englishHome.includes("Camera systems for commercial buildings.")) fail("English home is missing the secure line");
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
@@ -363,6 +363,8 @@ if (/\/img\/preview\/sebastian/.test(englishHome)) fail("English home still show
 if (englishHome.includes('name="direction"') || englishHome.includes('class="pv-form"')) fail("English home should not include the contact form");
 if (!englishHome.includes("Operiq AS · Org. no. 927 212 056")) fail("English home is missing the org line under the choices");
 if (!englishHome.includes(">Privacy<")) fail("English home is missing the privacy line");
+if (englishHome.includes('class="menu-links"')) fail("English home should not show the page menu");
+if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
 for (const [name, html] of [
   ["Drift", norwegianProperty],
   ["Secure", norwegianSecure],
@@ -412,7 +414,12 @@ for (const [name, html] of [
   if (/\b(ferdig|i bruk|planlagt)\b/i.test(html)) fail(`${name} uses a status word`);
   if (/\d+\s*kamera/i.test(html)) fail(`${name} states a camera count`);
   if (/\/img\/preview\/sebastian/.test(html)) fail(`${name} still shows the portrait`);
-  if (!html.includes('href="/om-oss/"') && !html.includes('href="/en/about/"')) fail(`${name} is missing the about link`);
+  if (name !== "Home" && name !== "English home" && !html.includes('href="/om-oss/"') && !html.includes('href="/en/about/"')) {
+    fail(`${name} is missing the about link`);
+  }
+  if ((name === "Home" || name === "English home") && html.includes('href="#kontakt"')) {
+    fail(`${name} still has a Kontakt menu item`);
+  }
   if (!html.includes('class="lang-switch"')) fail(`${name} is missing the language switch`);
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");

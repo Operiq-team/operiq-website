@@ -1092,43 +1092,42 @@ body { overflow-x: clip; }
   }
   ::view-transition { background-color: #0b1117; }
   ::view-transition-group(root) {
-    animation-duration: 520ms;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: 850ms;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation-duration: 520ms;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: 850ms;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
     animation-fill-mode: both;
   }
   ::view-transition-old(root) { animation-name: vt-fade-out; }
   ::view-transition-new(root) { animation-name: vt-fade-in; }
-  ::view-transition-group(site-header),
-  ::view-transition-old(site-header),
-  ::view-transition-new(site-header),
   ::view-transition-group(site-logo),
   ::view-transition-old(site-logo),
-  ::view-transition-new(site-logo) {
+  ::view-transition-new(site-logo),
+  ::view-transition-group(lang-switch),
+  ::view-transition-old(lang-switch),
+  ::view-transition-new(lang-switch) {
     animation: none;
     mix-blend-mode: normal;
   }
-  ::view-transition-group(site-header) { z-index: 100; }
   html[data-astro-transition-fallback="old"] main {
-    animation: 520ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-out;
+    animation: 850ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-out;
   }
   html[data-astro-transition-fallback="new"] main {
-    animation: 520ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-in;
+    animation: 850ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade-in;
   }
 }
 
 @keyframes vt-fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-7px); }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 @keyframes vt-fade-in {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 639px) {

@@ -13,6 +13,7 @@
 .pv p { max-width: none; margin: 0; }
 .pv h1, .pv h2, .pv h3 { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 500; letter-spacing: -0.01em; margin: 0; hyphens: manual; }
 
+.menu-landing { justify-content: flex-end; }
 .menu-bar {
   display: flex;
   align-items: center;

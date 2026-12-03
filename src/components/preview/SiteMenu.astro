@@ -16,6 +16,7 @@ const home = pathFor(locale, "home");
 const propertyHref = pathFor(locale, "property");
 const secureHref = pathFor(locale, "secureHome");
 const aboutHref = pathFor(locale, "about");
+const landing = id === "home";
 const nbHref = pathFor("nb", id);
 const enHref = pathFor("en", id);
 
@@ -26,22 +27,30 @@ function current(href: string) {
 }
 ---
 
-<div class="menu-bar">
-  <a class="menu-logo" href={home} aria-label={t.homeAria}>
-    <img src="/brand/logo-white.svg" alt="" width="168" height="28" transition:persist="site-logo" />
-  </a>
-  <nav class="menu-links" aria-label={t.navAria}>
-    <a href={propertyHref} data-astro-prefetch="hover" aria-current={current(propertyHref)}>
-      <span class="brand-swap" data-brand-swap>
-        <span class="brand-swap-current">{copy.menuWord}</span>
-        <span class="brand-swap-next" aria-hidden="true">{copy.menuWordNext}</span>
-      </span>
-    </a>
-    <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>Secure</a>
-    <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
-    <a href="#kontakt">{copy.contactWord}</a>
-  </nav>
-  <nav class="lang-switch" aria-label={t.langLabel}>
+<div class:list={["menu-bar", { "menu-landing": landing }]}>
+  {
+    !landing && (
+      <a class="menu-logo" href={home} aria-label={t.homeAria}>
+        <img src="/brand/logo-white.svg" alt="" width="168" height="28" transition:persist="site-logo" />
+      </a>
+    )
+  }
+  {
+    !landing && (
+      <nav class="menu-links" aria-label={t.navAria}>
+        <a href={propertyHref} data-astro-prefetch="hover" aria-current={current(propertyHref)}>
+          <span class="brand-swap" data-brand-swap>
+            <span class="brand-swap-current">{copy.menuWord}</span>
+            <span class="brand-swap-next" aria-hidden="true">{copy.menuWordNext}</span>
+          </span>
+        </a>
+        <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>Secure</a>
+        <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
+        <a href="#kontakt">{copy.contactWord}</a>
+      </nav>
+    )
+  }
+  <nav class="lang-switch" transition:persist="lang-switch" aria-label={t.langLabel}>
     <a
       href={nbHref}
       hreflang="nb-NO"
