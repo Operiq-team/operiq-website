@@ -49,15 +49,15 @@ export function preview(locale: Locale) {
           ],
           [
             "Installation and handover",
-            "We coordinate installation and take responsibility for integrating the cameras, network, recording equipment and video management software. We test the system and provide the documentation your team needs to operate it.",
+            "A dedicated project manager is your point of contact from the initial site survey through to handover. We coordinate the installation, test that the cameras, network, recording equipment and video management software work together, and provide the documentation your team needs to operate the system.",
           ],
           [
             "Upgrades and expansion",
-            "We assess which cameras, cabling and systems you can retain and where an upgrade will make the greatest difference. For retail chains, we can develop a common standard and adapt each installation to the individual store.",
+            "We assess which cameras, cabling and systems you can retain and where an upgrade will make the greatest difference. If you operate several stores or properties, we can develop a common standard for your surveillance systems, adapt each installation to the site and cover all sites under one service agreement.",
           ],
           [
             "Service and maintenance",
-            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled. For organisations with multiple sites, one agreement can cover all locations.",
+            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled.",
           ],
         ]
       : [
@@ -67,15 +67,15 @@ export function preview(locale: Locale) {
           ],
           [
             "Installasjon og overlevering",
-            "Vi koordinerer installasjonen og tar ansvar for at kameraer, nettverk, opptak og videohåndtering fungerer sammen. Vi tester anlegget og leverer dokumentasjonen dere trenger for videre drift.",
+            "Dere har én prosjektleder å forholde dere til fra befaring til overlevering. Vi koordinerer installasjonen, tester at kameraer, nettverk, opptak og videohåndtering fungerer sammen, og leverer dokumentasjonen dere trenger for å drifte anlegget.",
           ],
           [
             "Oppgradering og utvidelse",
-            "Vi vurderer hvilke kameraer, kabler og systemer dere kan bruke videre, og hvor en oppgradering gir størst effekt. For butikkjeder kan vi utarbeide en felles standard og tilpasse installasjonen til den enkelte butikk.",
+            "Vi vurderer hvilke kameraer, kabler og systemer dere kan bruke videre, og hvor en oppgradering gir størst effekt. Har dere flere butikker eller eiendommer, kan vi utarbeide en felles standard for kameraanleggene, tilpasse hvert anlegg til det enkelte stedet og samle service og vedlikehold i én avtale.",
           ],
           [
             "Service og vedlikehold",
-            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres. For virksomheter med flere lokasjoner kan oppfølgingen samles i én avtale.",
+            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres.",
           ],
         ],
     secureCaps: en

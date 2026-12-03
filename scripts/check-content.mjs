@@ -443,6 +443,15 @@ if (!englishSecure.includes("Operiq designs and delivers complete video surveill
 if (!englishSecure.includes("Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
 }
+if (!englishSecure.includes("A dedicated project manager is your point of contact from the initial site survey through to handover.")) {
+  fail("English secure page is missing the installation paragraph");
+}
+if (!englishSecure.includes("If you operate several stores or properties, we can develop a common standard for your surveillance systems")) {
+  fail("English secure page is missing the multi-site upgrade sentence");
+}
+if (englishSecure.includes("For organisations with multiple sites, one agreement can cover all locations.")) {
+  fail("English secure page still has the multi-site sentence on the service card");
+}
 if (!englishSecure.includes("Service and maintenance")) fail("English secure page is missing the service card");
 if (englishSecure.includes('value="drift"')) fail("English secure form still offers a property choice");
 if (!englishSecure.includes("Camera network. Illustration.")) fail("English secure page is missing the camera-network caption");
@@ -455,6 +464,15 @@ if (!norwegianSecure.includes("Operiq prosjekterer og leverer komplette kameraan
 }
 if (!norwegianSecure.includes("Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.")) {
   fail("Secure page is missing the Hegdehaugsveien sentence");
+}
+if (!norwegianSecure.includes("Dere har én prosjektleder å forholde dere til fra befaring til overlevering.")) {
+  fail("Secure page is missing the installation paragraph");
+}
+if (!norwegianSecure.includes("Har dere flere butikker eller eiendommer, kan vi utarbeide en felles standard for kameraanleggene")) {
+  fail("Secure page is missing the multi-site upgrade sentence");
+}
+if (norwegianSecure.includes("For virksomheter med flere lokasjoner kan oppfølgingen samles i én avtale.")) {
+  fail("Secure page still has the multi-site sentence on the service card");
 }
 if (!norwegianSecure.includes("Service og vedlikehold")) fail("Secure page is missing the service card");
 if (norwegianSecure.includes('value="drift"')) fail("Secure form still offers a property choice");

@@ -50,6 +50,7 @@ function current(href: string) {
       href={nbHref}
       hreflang="nb-NO"
       lang="nb"
+      data-astro-reload
       aria-current={locale === "nb" ? "true" : undefined}
       data-lang-switch={locale === "en" ? "1" : undefined}
     >NO</a>
@@ -58,6 +59,7 @@ function current(href: string) {
       href={enHref}
       hreflang="en"
       lang="en"
+      data-astro-reload
       aria-current={locale === "en" ? "true" : undefined}
       data-lang-switch={locale === "nb" ? "1" : undefined}
     >EN</a>
@@ -65,7 +67,6 @@ function current(href: string) {
 </div>
 
 <script>
-  import { navigate } from "astro:transitions/client";
   import { pageIdFromPath, pathFor, type Locale } from "../../i18n/routes";
 
   const bound = window as Window & { __operiqLangBound?: boolean };
@@ -84,6 +85,7 @@ function current(href: string) {
   function retarget(link: HTMLAnchorElement) {
     const locale = targetLocale(link);
     link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + referenceHash(location.hash, locale));
+    link.setAttribute("data-astro-reload", "");
   }
 
   function syncLangLinks() {
@@ -92,23 +94,21 @@ function current(href: string) {
 
   if (!bound.__operiqLangBound) {
     bound.__operiqLangBound = true;
-    document.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>(".lang-switch a");
-      if (!link) return;
-      retarget(link);
-      if (!link.hasAttribute("data-lang-switch")) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      const swaps = document.querySelectorAll("[data-brand-swap]");
-      if (!swaps.length) return;
-      event.preventDefault();
-      for (const el of swaps) el.classList.add("is-changing");
-      window.setTimeout(() => {
-        navigate(link.href);
-      }, 360);
-    });
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>(".lang-switch a");
+        if (!link) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        retarget(link);
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.assign(link.href);
+      },
+      true,
+    );
     document.addEventListener("astro:page-load", syncLangLinks);
     document.addEventListener("astro:after-swap", syncLangLinks);
     window.addEventListener("hashchange", syncLangLinks);
