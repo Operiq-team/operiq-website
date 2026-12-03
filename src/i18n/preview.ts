@@ -28,14 +28,14 @@ export function preview(locale: Locale) {
       ? "Video surveillance systems for commercial properties and retail chains – Operiq Secure"
       : "Kameraanlegg for næringsbygg og butikkjeder – Operiq Secure",
     secureDescription: en
-      ? "Operiq designs and delivers complete video surveillance systems. We work with organisations planning a new installation or upgrading an existing system, from shopping centre operators and retail chains to embassies."
-      : "Operiq prosjekterer og leverer komplette kameraanlegg. Vi bistår kjøpesentre, butikkjeder, ambassader og andre virksomheter som trenger et nytt anlegg eller vil oppgradere et eksisterende.",
+      ? "Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains. We also undertake projects with specific security and documentation requirements."
+      : "Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi tar også oppdrag med særskilte krav til sikkerhet og dokumentasjon.",
     secureHeading: en
       ? ["Video surveillance", "systems for", "commercial properties", "and retail chains"]
       : ["Kameraanlegg for", "næringsbygg og", "butikkjeder"],
     secureLead: en
-      ? "Operiq designs and delivers complete video surveillance systems. We work with organisations planning a new installation or upgrading an existing system, from shopping centre operators and retail chains to embassies. You have one supplier responsible for the surveillance system from the initial site survey to handover."
-      : "Operiq prosjekterer og leverer komplette kameraanlegg. Vi bistår kjøpesentre, butikkjeder, ambassader og andre virksomheter som trenger et nytt anlegg eller vil oppgradere et eksisterende. Dere får én leverandør med ansvar for kameraleveransen fra befaring til overlevering.",
+      ? "Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains. We also undertake projects with specific security and documentation requirements. Whether you are planning a new installation or upgrading an existing system, Operiq takes responsibility for the project from the initial site survey through to handover."
+      : "Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi tar også oppdrag med særskilte krav til sikkerhet og dokumentasjon. Enten dere planlegger et nytt anlegg eller vil oppgradere et eksisterende, får dere én leverandør med ansvar fra befaring til overlevering.",
     secureSeg: en
       ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
       : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
@@ -83,8 +83,8 @@ export function preview(locale: Locale) {
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
-      ? "Operiq delivered the video surveillance system at Kirkeristen in central Oslo. A dedicated fibre network connects the cameras across the property."
-      : "Operiq leverte kameraanlegget på Kirkeristen i Oslo sentrum. Kameraene er knyttet sammen via et eget fibernett på eiendommen.",
+      ? "Video surveillance system with a dedicated fibre network for Kirkeristen, a commercial property in central Oslo."
+      : "Kameraanlegg med eget fibernett for Kirkeristen, en næringseiendom i Oslo sentrum.",
     hegde: en
       ? "Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo."
       : "Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.",

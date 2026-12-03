@@ -428,14 +428,17 @@ for (const [name, html] of [
 if (!englishSecure.includes("Video surveillance systems for commercial properties and retail chains")) {
   fail("English secure page is missing the hero line");
 }
-if (!englishSecure.includes("Operiq designs and delivers complete video surveillance systems.")) {
-  fail("English secure page is missing the approved supporting copy");
+if (!englishSecure.includes("What do you need the footage to show when you investigate an incident?")) {
+  fail("English secure page is missing the second paragraph");
 }
 if (!englishSecure.includes("How we work")) fail("English secure page is missing the process link");
 if (!englishSecure.includes('href="#tjenester"')) fail("English secure page process link does not go to the services");
 if (!englishSecure.includes('href="#kontakt"')) fail("English secure page project link does not go to the contact section");
-if (!englishSecure.includes("Operiq delivered the video surveillance system at Kirkeristen in central Oslo. A dedicated fibre network connects the cameras across the property.")) {
+if (!englishSecure.includes("Video surveillance system with a dedicated fibre network for Kirkeristen, a commercial property in central Oslo.")) {
   fail("English secure page is missing the Kirkeristen sentence");
+}
+if (!englishSecure.includes("Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains.")) {
+  fail("English secure page is missing the new introduction");
 }
 if (!englishSecure.includes("Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
@@ -444,8 +447,11 @@ if (!englishSecure.includes("Service and maintenance")) fail("English secure pag
 if (englishSecure.includes('value="drift"')) fail("English secure form still offers a property choice");
 if (!englishSecure.includes("Camera network. Illustration.")) fail("English secure page is missing the camera-network caption");
 if (!norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page is missing the camera-network caption");
-if (!norwegianSecure.includes("Operiq leverte kameraanlegget på Kirkeristen i Oslo sentrum. Kameraene er knyttet sammen via et eget fibernett på eiendommen.")) {
+if (!norwegianSecure.includes("Kameraanlegg med eget fibernett for Kirkeristen, en næringseiendom i Oslo sentrum.")) {
   fail("Secure page is missing the Kirkeristen sentence");
+}
+if (!norwegianSecure.includes("Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder.")) {
+  fail("Secure page is missing the new introduction");
 }
 if (!norwegianSecure.includes("Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.")) {
   fail("Secure page is missing the Hegdehaugsveien sentence");

@@ -66,6 +66,7 @@ function current(href: string) {
 
 <script>
   import { navigate } from "astro:transitions/client";
+  import { pageIdFromPath, pathFor, type Locale } from "../../i18n/routes";
 
   const bound = window as Window & { __operiqLangBound?: boolean };
 
@@ -75,15 +76,18 @@ function current(href: string) {
     return hash;
   }
 
-  function applyLangHash(link: HTMLAnchorElement) {
-    const url = new URL(link.getAttribute("href") || "/", location.origin);
-    const targetLang = link.getAttribute("lang") === "en" ? "en" : "nb";
-    link.setAttribute("href", url.pathname + url.search + referenceHash(location.hash, targetLang));
+  function targetLocale(link: HTMLAnchorElement): Locale {
+    return link.getAttribute("lang") === "en" ? "en" : "nb";
   }
 
-  function syncLangHash() {
-    if (!location.hash) return;
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) applyLangHash(link);
+  /** The switch is persisted across view transitions, so its href must follow the page now on screen. */
+  function retarget(link: HTMLAnchorElement) {
+    const locale = targetLocale(link);
+    link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + referenceHash(location.hash, locale));
+  }
+
+  function syncLangLinks() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) retarget(link);
   }
 
   if (!bound.__operiqLangBound) {
@@ -91,9 +95,10 @@ function current(href: string) {
     document.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>("[data-lang-switch]");
+      const link = target.closest<HTMLAnchorElement>(".lang-switch a");
       if (!link) return;
-      applyLangHash(link);
+      retarget(link);
+      if (!link.hasAttribute("data-lang-switch")) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       const swaps = document.querySelectorAll("[data-brand-swap]");
@@ -104,8 +109,9 @@ function current(href: string) {
         navigate(link.href);
       }, 360);
     });
-    document.addEventListener("astro:page-load", syncLangHash);
-    window.addEventListener("hashchange", syncLangHash);
+    document.addEventListener("astro:page-load", syncLangLinks);
+    document.addEventListener("astro:after-swap", syncLangLinks);
+    window.addEventListener("hashchange", syncLangLinks);
   }
-  syncLangHash();
+  syncLangLinks();
 </script>
