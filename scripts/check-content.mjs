@@ -37,7 +37,7 @@ const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
   "post@operiq.no",
   "Drift av næringseiendom.",
-  "Kameraanlegg for næringsbygg.",
+  "Overvåkning og sikkerhet for næringsbygg",
   'lang="nb"',
 ];
 
@@ -346,7 +346,7 @@ if (!englishHome.includes('href="/en/property/"')) fail("English home is missing
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the secure choice");
 if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
 if (!englishHome.includes("Commercial property operations.")) fail("English home is missing the property line");
-if (!englishHome.includes("Camera systems for commercial buildings.")) fail("English home is missing the secure line");
+if (!englishHome.includes("Surveillance and security for commercial buildings")) fail("English home is missing the secure line");
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
 if (!englishHome.includes('hreflang="en" href="https://operiq.no/en/"')) fail("English home hreflang is wrong");
 if (!englishHome.includes("Org. no. 927 212 056")) fail("English home is missing Org. no.");
