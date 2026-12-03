@@ -96,9 +96,3 @@ for (const [name, file, width] of previewJobs) {
   await emitPreview(pipeline, path.join(previewDir, name));
   console.log(`preview ${name}`);
 }
-
-const portrait = sharp(path.join(previewRoot, "sebastian-godtfredsen.png"))
-  .rotate()
-  .resize({ width: 480, withoutEnlargement: true });
-await emitPreview(portrait, path.join(previewDir, "sebastian"));
-console.log("preview sebastian");

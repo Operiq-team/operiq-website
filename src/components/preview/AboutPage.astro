@@ -23,7 +23,22 @@ const copy = preview(locale);
       <p>{copy.aboutLead}</p>
       <p class="pv-about-cred">{copy.aboutCredCompany}</p>
       <p class="pv-about-cred">{copy.aboutCredPersonal}</p>
-      <p>{copy.aboutLed}</p>
+      <div class="pv-about-led">
+        <span class="pv-about-portrait" oncontextmenu="return false">
+          <picture>
+            <source type="image/webp" srcset="/img/sebastian.webp" />
+            <img
+              src="/img/sebastian.jpg"
+              alt="Sebastian Godtfredsen"
+              width="225"
+              height="300"
+              draggable="false"
+              decoding="async"
+            />
+          </picture>
+        </span>
+        <p>{copy.aboutLed}</p>
+      </div>
       <p class="pv-about-facts" translate="no">{legalLineFor(locale)}. {businessAddressLine()}. {site.email}.</p>
     </article>
     <section class="pv-contact" id="kontakt">

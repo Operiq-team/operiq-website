@@ -393,7 +393,12 @@ const englishAbout = await readFile(path.join(dist, "en", "about", "index.html")
 if (!about.includes("Daglig leder / CFO")) fail("About page is missing the role");
 if (!about.includes("Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO.")) fail("About page is missing the leadership line");
 if (/gründer|Founder/i.test(about)) fail("About page still says gründer or Founder");
-if (/\/img\/preview\/sebastian/.test(about)) fail("About page still shows the portrait");
+if ((about.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("About page must show the small portrait once");
+if (/srcset="[^"]*sebastian[^"]*\d+w/.test(about) || /\/img\/preview\/sebastian/.test(about)) {
+  fail("About page must not offer a larger portrait");
+}
+if (!about.includes('alt="Sebastian Godtfredsen"')) fail("About portrait alt text is missing");
+if (!about.includes('draggable="false"')) fail("About portrait can be dragged");
 if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the company credential");
 if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.")) {
   fail("About page is missing the personal credential");
@@ -405,7 +410,10 @@ if (!englishAbout.includes("The company is led by Sebastian Godtfredsen, CEO / C
   fail("English about page is missing the leadership line");
 }
 if (/gründer|Founder/i.test(englishAbout)) fail("English about page still says gründer or Founder");
-if (/\/img\/preview\/sebastian/.test(englishAbout)) fail("English about page still shows the portrait");
+if ((englishAbout.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("English about page must show the small portrait once");
+if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/img\/sebastian/.test(norwegianSecure) || /\/img\/sebastian/.test(englishProperty)) {
+  fail("The portrait appears outside Om oss");
+}
 if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
 if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
 if (!norwegianSecure.includes(">Ta kontakt<") && !norwegianSecure.includes(">Ta kontakt ")) fail("Secure page is missing the contact button");
