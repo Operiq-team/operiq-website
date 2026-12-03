@@ -71,6 +71,13 @@ for (const file of files) {
   const rel = path.relative(dist, file);
   // Email-signature HTML is not a site page. It lives under public/brand/email.
   if (rel.startsWith(`brand${path.sep}`)) continue;
+  const outsideEmail = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "");
+  if (outsideEmail.includes("post@operiq.no") || /mailto:/i.test(outsideEmail)) {
+    fail(`${rel} has an email address outside <!--email_off-->`);
+  }
+  if (html.includes("email-protection") || html.includes("__cf_email__") || html.includes("[email protected]")) {
+    fail(`${rel} contains an obfuscated email`);
+  }
 
   let scanned = html;
   if (rel === path.join("om-oss", "index.html")) {
@@ -271,21 +278,17 @@ if (!home.includes("Karl Johans gate 11, Oslo. Leverer i hele landet.")) {
 if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address");
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
-if (!contact.includes("Be om vurdering av kameraovervåkning")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("post@operiq.no")) fail("Contact page is missing the email fallback");
-if (!contact.includes("Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning")) {
+if (!contact.includes("Kontakt Operiq")) fail("Contact page is missing the inquiry heading");
+if (!contact.includes("Planlegger dere et nytt kameraanlegg, en oppgradering eller et prosjekt innen eiendomsdrift?")) {
   fail("Contact page is missing the approved subtitle");
 }
-if (!contact.includes("Vi bruker opplysningene til å svare deg.")) fail("Contact page is missing the short privacy line");
-if (!contact.includes("https://challenges.cloudflare.com/turnstile/v0/api.js")) fail("Contact page is missing the Turnstile script");
-if (!contact.includes("0x4AAAAAAGKqOVUuNIkKxLIa")) fail("Contact page is missing the Turnstile site key");
-if (!contact.includes('data-action="contact"')) fail("Contact page is missing the Turnstile action");
-if (!contact.includes("Skjemaet er beskyttet av Cloudflare Turnstile.")) fail("Contact page is missing the Turnstile notice");
-if (!contact.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
-  fail("Contact page is missing the Turnstile privacy addendum");
-}
-if (contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
-  fail("Contact page still shows the phone number");
+if ((contact.match(/class="pv-form"/g) || []).length !== 1) fail("Contact page must show the shared form once");
+if (!contact.includes(">Kameraanlegg<") || !contact.includes(">Eiendomsdrift<")) fail("Contact page is missing the category labels");
+if (!contact.includes('href="mailto:post@operiq.no"')) fail("Contact page is missing the enquiry mailto");
+if (!contact.includes("Karl Johans gate 11, 0154 Oslo")) fail("Contact page is missing the business address");
+if (!contact.includes("927 212 056")) fail("Contact page is missing the organisation number");
+if (contact.includes("turnstile") || contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
+  fail("Contact page still shows Turnstile or the phone number");
 }
 const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf8");
 if (building.includes("Riktig dekning starter med hele eiendommen.")) {
@@ -300,9 +303,12 @@ if (!privacy.includes("behandlingsansvarlig")) fail("Privacy page is missing con
 if (!privacy.includes("Forretningsadresse: Karl Johans gate 11, 0154 Oslo. Postadresse: Langelandveien 9, 3420 Lierskogen.")) {
   fail("Privacy page is missing the business and postal addresses");
 }
-if (!privacy.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
-  fail("Privacy page is missing the Turnstile addendum");
-}
+if (privacy.includes("Turnstile") || privacy.includes("turnstile")) fail("Privacy page still claims Turnstile");
+if (!privacy.includes("E-posten sendes med Resend.")) fail("Privacy page is missing the Resend sentence");
+if (!privacy.includes("Kameraanlegg eller Eiendomsdrift")) fail("Privacy page is missing the form labels");
+if (!privacy.includes("Sist oppdatert 3. desember 2026.")) fail("Privacy page date was not updated");
+if ((privacy.match(/class="pv-form"/g) || []).length !== 0) fail("Privacy page still has the sales form");
+if (!privacy.includes('href="/kontakt/"')) fail("Privacy menu does not link to the contact page");
 if (!privacy.includes("Nettstedet bruker Cloudflare Web Analytics, som ikke bruker informasjonskapsler og ikke lagrer personopplysninger om besøkende.")) {
   fail("Privacy page is missing the Cloudflare Web Analytics sentence");
 }
@@ -321,6 +327,8 @@ if (!sign.includes("Se etter navn og kontaktinformasjon på kameraskiltet ved ei
   fail("Sign page is missing the new introduction");
 }
 if (!sign.includes('href="mailto:post@operiq.no"')) fail("Sign page is missing the enquiry mailto");
+if ((sign.match(/class="pv-form"/g) || []).length !== 0) fail("Sign page still has the sales form");
+if (!sign.includes('href="/kontakt/"')) fail("Sign menu does not link to the contact page");
 if (sign.includes("Finner du ikke behandlingsansvarlig, skriv til")) {
   fail("Sign page repeats the introduction");
 }
@@ -642,38 +650,34 @@ if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. 
 if (!englishPrivacy.includes("https://www.datatilsynet.no/en/")) {
   fail("English privacy page should link to the English Datatilsynet page");
 }
-if (!englishPrivacy.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
-  fail("English privacy page is missing the Turnstile addendum");
+if (englishPrivacy.includes("Turnstile") || englishPrivacy.includes("turnstile")) {
+  fail("English privacy page still claims Turnstile");
 }
+if (!englishPrivacy.includes("The email is sent with Resend.")) fail("English privacy page is missing the Resend sentence");
+if (!englishPrivacy.includes("Video surveillance or Property operations")) fail("English privacy page is missing the form labels");
+if (!englishPrivacy.includes("Last updated 3 December 2026.")) fail("English privacy page date was not updated");
+if ((englishPrivacy.match(/class="pv-form"/g) || []).length !== 0) fail("English privacy page still has the sales form");
+if (!englishPrivacy.includes('href="/en/contact/"')) fail("English privacy menu does not link to the contact page");
 if (!englishPrivacy.includes("The site uses Cloudflare Web Analytics, which does not use cookies or store personal data about visitors.")) {
   fail("English privacy page is missing the Cloudflare Web Analytics sentence");
 }
 if (englishPrivacy.includes("no analytics tool")) fail("English privacy page still says the site has no analytics");
 const englishContact = await readFile(path.join(dist, "en", "contact", "index.html"), "utf8");
-if (englishContact.includes(">Place<") || englishContact.includes("email program")) {
-  fail("English contact page still says Place or email program");
-}
-if (!englishContact.includes("Request a Surveillance System Assessment")) fail("English contact headline is missing");
-if (!englishContact.includes("Whether you’re planning a new surveillance installation or looking to upgrade an existing system, tell us about your property and requirements.")) {
+if (!englishContact.includes("Contact Operiq")) fail("English contact headline is missing");
+if (!englishContact.includes("Are you planning a new video surveillance system, an upgrade or a property operations project?")) {
   fail("English contact page is missing the approved subtitle");
 }
-if (!englishContact.includes("We use these details to reply to you.")) fail("English contact page is missing the short privacy line");
-if (!englishContact.includes("https://challenges.cloudflare.com/turnstile/v0/api.js")) {
-  fail("English contact page is missing the Turnstile script");
+if ((englishContact.match(/class="pv-form"/g) || []).length !== 1) fail("English contact page must show the shared form once");
+if (!englishContact.includes(">Video surveillance<") || !englishContact.includes(">Property operations<")) {
+  fail("English contact page is missing the category labels");
 }
-if (!englishContact.includes("This form is protected by Cloudflare Turnstile.")) {
-  fail("English contact page is missing the Turnstile notice");
+if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");
+if (!englishContact.includes("Karl Johans gate 11, 0154 Oslo")) fail("English contact page is missing the business address");
+if (englishContact.includes("turnstile") || englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
+  fail("English contact page still shows Turnstile or the phone number");
 }
-if (/nothing is sent|not stored on the website|if the form cannot be sent/i.test(englishContact)) {
-  fail("English contact page still explains how the form is delivered");
-}
-if (!englishContact.includes("post@operiq.no")) fail("English contact page is missing the email fallback");
-if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
-  fail("English contact page still shows the phone number");
-}
-if ((englishContact.match(/Nothing (?:is|has been) sent/g) || []).length > 1) {
-  fail("English contact page repeats the nothing-is-sent note");
-}
+if (!englishSign.includes('href="/en/contact/"')) fail("English camera notice menu does not link to the contact page");
+if ((englishSign.match(/class="pv-form"/g) || []).length !== 0) fail("English camera notice still has the sales form");
 for (const route of ["commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "camera-surveillance", "about", "contact", "privacy", "camera-notice"]) {
   try {
     await readFile(path.join(dist, "en", route, "index.html"), "utf8");

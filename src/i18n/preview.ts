@@ -48,7 +48,7 @@ export function preview(locale: Locale) {
       ? [
           [
             "Site surveys and system design",
-            "We assess the property, review the existing infrastructure and establish your surveillance requirements. You receive a camera layout showing the intended coverage, together with our recommendations and the reasons behind them.",
+            "What do you need the footage to show when you investigate an incident? During the site survey, we assess the property, the existing infrastructure and what the recordings need to capture. This guides camera placement, image quality, network design and storage capacity. You receive a camera layout and the reasoning behind our recommendations. We assess equipment from different manufacturers and identify where the investment will make the greatest difference.",
           ],
           [
             "Installation and handover",
@@ -66,7 +66,7 @@ export function preview(locale: Locale) {
       : [
           [
             "Befaring og prosjektering",
-            "Vi kartlegger eiendommen, eksisterende infrastruktur og kravene til overvåkningen. Dere får en kameraplan som viser hva anlegget skal dekke, hvilke løsninger vi anbefaler, og hvorfor.",
+            "Hva skal dere kunne se når en hendelse må undersøkes? På befaringen kartlegger vi eiendommen, eksisterende infrastruktur og hva opptakene skal dokumentere. Det avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring bør dimensjoneres. Dere får en kameraplan med begrunnede anbefalinger. Vi vurderer utstyr fra flere produsenter og viser hvor investeringen gir størst nytte.",
           ],
           [
             "Installasjon og overlevering",

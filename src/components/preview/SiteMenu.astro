@@ -16,6 +16,7 @@ const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
 const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
 const aboutHref = pathFor(locale, "about");
+const contactHref = id === "notice" || id === "privacy" ? pathFor(locale, "contact") : "#kontakt";
 const landing = id === "home";
 const nbHref = pathFor("nb", id);
 const enHref = pathFor("en", id);
@@ -41,7 +42,7 @@ function current(href: string) {
         <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
         <a href={projectsHref}>{copy.menuProjects}</a>
         <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
-        <a href="#kontakt">{copy.contactWord}</a>
+        <a href={contactHref}>{copy.contactWord}</a>
       </nav>
     )
   }
@@ -50,7 +51,6 @@ function current(href: string) {
       href={nbHref}
       hreflang="nb-NO"
       lang="nb"
-      data-astro-reload
       aria-current={locale === "nb" ? "true" : undefined}
       data-lang-switch={locale === "en" ? "1" : undefined}
     >NO</a>
@@ -59,7 +59,6 @@ function current(href: string) {
       href={enHref}
       hreflang="en"
       lang="en"
-      data-astro-reload
       aria-current={locale === "en" ? "true" : undefined}
       data-lang-switch={locale === "nb" ? "1" : undefined}
     >EN</a>
@@ -67,6 +66,7 @@ function current(href: string) {
 </div>
 
 <script>
+  import { navigate } from "astro:transitions/client";
   import { pageIdFromPath, pathFor, type Locale } from "../../i18n/routes";
 
   const bound = window as Window & { __operiqLangBound?: boolean };
@@ -85,7 +85,6 @@ function current(href: string) {
   function retarget(link: HTMLAnchorElement) {
     const locale = targetLocale(link);
     link.setAttribute("href", pathFor(locale, pageIdFromPath(location.pathname)) + referenceHash(location.hash, locale));
-    link.setAttribute("data-astro-reload", "");
   }
 
   function syncLangLinks() {
@@ -94,6 +93,20 @@ function current(href: string) {
 
   if (!bound.__operiqLangBound) {
     bound.__operiqLangBound = true;
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>('a[href="#kontakt"]');
+      if (!link) return;
+      const focus = () => {
+        document.getElementById("kontakt")?.querySelector<HTMLElement>('input[name="name"]')?.focus({ preventScroll: true });
+      };
+      const section = document.getElementById("kontakt");
+      const margin = section ? Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0;
+      const near = !!section && Math.abs(section.getBoundingClientRect().top - margin) < 48;
+      if (near || !("onscrollend" in window)) focus();
+      else window.addEventListener("scrollend", focus, { once: true });
+    });
     document.addEventListener(
       "click",
       (event) => {
@@ -105,7 +118,7 @@ function current(href: string) {
         retarget(link);
         event.preventDefault();
         event.stopPropagation();
-        window.location.assign(link.href);
+        navigate(link.href);
       },
       true,
     );
