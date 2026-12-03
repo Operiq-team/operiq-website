@@ -3,6 +3,8 @@ export type Locale = (typeof locales)[number];
 
 export const pageIds = [
   "home",
+  "secureHome",
+  "property",
   "commercial",
   "warehouse",
   "portfolio",
@@ -25,6 +27,9 @@ export type PageId = (typeof pageIds)[number];
  */
 export const paths: Record<PageId, Record<Locale, string>> = {
   home: { nb: "/", en: "/en/" },
+  /** Preview pages. English property operations live at /en/property/, not /en/drift/. */
+  secureHome: { nb: "/secure/", en: "/en/secure/" },
+  property: { nb: "/drift/", en: "/en/property/" },
   commercial: { nb: "/naeringsbygg/", en: "/en/commercial-buildings/" },
   warehouse: { nb: "/lager-og-logistikk/", en: "/en/warehouse-logistics/" },
   portfolio: { nb: "/eiendomsportefoljer/", en: "/en/portfolios/" },

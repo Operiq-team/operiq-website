@@ -70,3 +70,29 @@ const og = sharp(path.join(root, "a-facade-night.jpg"))
   .resize(1200, 630, { fit: "cover", position: "centre" });
 await og.jpeg({ quality: 70, mozjpeg: true }).toFile(path.resolve("public/og.jpg"));
 console.log("og.jpg");
+
+const previewDir = path.resolve("public/img/preview");
+await mkdir(previewDir, { recursive: true });
+
+async function emitPreview(pipeline, base) {
+  await pipeline.clone().avif({ quality: 46 }).toFile(`${base}.avif`);
+  await pipeline.clone().webp({ quality: 68 }).toFile(`${base}.webp`);
+  await pipeline.clone().jpeg({ quality: 72, mozjpeg: true }).toFile(`${base}.jpg`);
+}
+
+const previewRoot = path.resolve("assets/photos/preview");
+const previewJobs = [
+  ["fasade-secure", "fasade-secure.jpg", 2400],
+  ["fasade-drift", "fasade-drift.jpg", 2000],
+  ["fasade-hjorne", "fasade-hjorne.jpg", 1600],
+  ["kamera-detalj", "kamera-detalj.jpg", 1600],
+  ["kameranett", "kameranett.jpg", 1600],
+  ["lobby", "lobby.jpg", 1600],
+  ["teknisk", "teknisk.jpg", 1600],
+  ["dokumentasjon", "dokumentasjon.jpg", 1600],
+];
+for (const [name, file, width] of previewJobs) {
+  const pipeline = sharp(path.join(previewRoot, file)).rotate().resize({ width, withoutEnlargement: true });
+  await emitPreview(pipeline, path.join(previewDir, name));
+  console.log(`preview ${name}`);
+}

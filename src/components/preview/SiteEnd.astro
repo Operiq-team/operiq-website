@@ -1,0 +1,19 @@
+---
+import type { Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import Foot from "./Foot.astro";
+import SiteContact from "./SiteContact.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+---
+
+<section class="pv-contact" id="kontakt">
+  <h2>{copy.touch}</h2>
+  <SiteContact locale={locale} />
+</section>
+<Foot locale={locale} />

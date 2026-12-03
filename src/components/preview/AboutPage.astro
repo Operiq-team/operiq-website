@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import SiteEnd from "./SiteEnd.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+---
+
+<Base title={copy.aboutTitle} description={copy.aboutDescription} path={pathFor(locale, "about")} locale={locale} bare>
+  <div class="pv pv-about">
+    <article class="pv-about-main">
+      <h1>{copy.aboutH}</h1>
+      <p>{copy.aboutSecure}</p>
+      <p>{copy.aboutProperty}</p>
+      <p>{copy.aboutPartner}</p>
+      <div class="pv-about-led">
+        <span class="pv-about-portrait" oncontextmenu="return false">
+          <picture>
+            <source type="image/webp" srcset="/img/sebastian.webp" />
+            <img
+              src="/img/sebastian.jpg"
+              alt="Sebastian Godtfredsen"
+              width="225"
+              height="300"
+              draggable="false"
+              decoding="async"
+            />
+          </picture>
+        </span>
+        <p>{copy.aboutSebastian}</p>
+      </div>
+    </article>
+    <SiteEnd locale={locale} />
+  </div>
+</Base>

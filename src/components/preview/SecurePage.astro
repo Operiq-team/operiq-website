@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import Band from "./Band.astro";
+import SiteEnd from "./SiteEnd.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+const bands = [
+  { name: "fasade-hjorne", position: "50% 40%" },
+  { name: "kamera-detalj", position: "" },
+  { name: "kameranett", position: "" },
+] as const;
+---
+
+<Base
+  title={copy.secureTitle}
+  description={copy.secureDescription}
+  path={pathFor(locale, "secureHome")}
+  locale={locale}
+  bare
+  preload={["/img/preview/fasade-secure.webp"]}
+>
+  <div class="pv">
+    <section class="pv-hero pv-hero-secure">
+      <div class="pv-wrap pv-hero-top">
+        <h1>{copy.secureH1a}<br /><em>{copy.secureH1b}</em></h1>
+      </div>
+      <div class="pv-wrap pv-hero-bot">
+        <div>
+          <p class="pv-lead">{copy.secureLead}</p>
+          <p class="pv-seg">{copy.secureSeg}</p>
+        </div>
+        <div class="pv-acts">
+          <a class="pv-btn" href="#kontakt">{copy.touch}</a>
+          <a class="pv-btn pv-btn-ghost" href="#tjenester">{copy.how}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-svc" id="tjenester">
+      {copy.services.map(([title, text]) => (
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="pv-band">
+      {bands.map((band, index) => (
+        <Band name={band.name} caption={copy.secureCaps[index]} position={band.position || undefined} />
+      ))}
+    </section>
+
+    <section class="pv-refs" id="referanser">
+      <h2>{copy.refs}</h2>
+      <div>
+        <h3>Kirkeristen</h3>
+        <p>{copy.kirk}</p>
+      </div>
+      <div>
+        <h3>Hegdehaugsveien 36</h3>
+        <p>{copy.hegde}</p>
+      </div>
+    </section>
+
+    <section class="pv-cred">
+      <p>{copy.cred}</p>
+    </section>
+
+    <SiteEnd locale={locale} />
+  </div>
+</Base>

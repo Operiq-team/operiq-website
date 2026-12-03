@@ -148,3 +148,4 @@ vite.config.ts.timestamp-*
 # Generated responsive images
 public/media/
 public/og.jpg
+public/img/preview/

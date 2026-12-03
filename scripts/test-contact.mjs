@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { onRequestGet, onRequestPost } from "../functions/api/contact.js";
+import { onRequestPost as siteContactPost } from "../functions/api/site-contact.js";
+import { buildEnquiryMailto, readEnquiry } from "../src/lib/site-contact.js";
 import { onRequestGet as stampGet, onRequestPost as stampPost } from "../functions/api/contact-stamp.js";
 import { issueFormStamp, MIN_FILL_MS, readFormStamp, submissionIsTooFast } from "../src/lib/form-stamp.js";
 import { isMeasuredSubmission, thanksPathFor } from "../src/lib/form-success.js";
@@ -44,7 +46,7 @@ test("honeypot is treated as accepted spam", () => {
 test("mailto contains the public address and escaped subject", () => {
   const parsed = parseInquiry(valid);
   const href = buildMailto(parsed.value);
-  assert.ok(href.startsWith("mailto:post@operiq.no?"));
+  assert.ok(href.startsWith("mailto:sebastian@operiq.no?"));
   assert.ok(href.includes(encodeURIComponent("Kameraovervåkning")));
   assert.ok(href.includes(encodeURIComponent("Ada Nord")));
   assert.equal(mailtoSubject(href), "Forespørsel til Operiq – Nytt anlegg");
@@ -53,11 +55,11 @@ test("mailto contains the public address and escaped subject", () => {
 test("a quoted display-name sender is kept for Resend", () => {
   const config = mailConfig({
     RESEND_API_KEY: "test-key",
-    CONTACT_TO: "post@operiq.no",
+    CONTACT_TO: "sebastian@operiq.no",
     CONTACT_FROM: '"Operiq <skjema@send.operiq.no>"',
   });
   assert.equal(config.from, "Operiq <skjema@send.operiq.no>");
-  assert.equal(config.to, "post@operiq.no");
+  assert.equal(config.to, "sebastian@operiq.no");
 });
 
 test("company is required", () => {
@@ -69,13 +71,13 @@ test("subject is the bare enquiry line when no type is chosen", () => {
   const fields = { name: "Ada Nord", company: "Nord Drift", email: "ada@example.com", message: "Befaring av et bygg." };
   const english = parseInquiry(fields, "en");
   const norwegian = parseInquiry(fields, "nb");
-  assert.equal(mailtoSubject(buildMailto(english.value, "post@operiq.no", "en")), "Enquiry to Operiq");
-  assert.equal(mailtoSubject(buildMailto(norwegian.value, "post@operiq.no", "nb")), "Forespørsel til Operiq");
+  assert.equal(mailtoSubject(buildMailto(english.value, "sebastian@operiq.no", "en")), "Enquiry to Operiq");
+  assert.equal(mailtoSubject(buildMailto(norwegian.value, "sebastian@operiq.no", "nb")), "Forespørsel til Operiq");
 });
 
 test("a chosen type is still named in the subject", () => {
   const parsed = parseInquiry({ name: "Ada Nord", company: "Nord Drift", email: "ada@example.com", message: "Review.", type: "eksisterende" }, "en");
-  assert.equal(mailtoSubject(buildMailto(parsed.value, "post@operiq.no", "en")), "Enquiry to Operiq – Existing camera system");
+  assert.equal(mailtoSubject(buildMailto(parsed.value, "sebastian@operiq.no", "en")), "Enquiry to Operiq – Existing camera system");
 });
 
 function post(body, extra = {}) {
@@ -107,7 +109,7 @@ function human(extra = {}) {
 
 const ready = {
   RESEND_API_KEY: "test-key",
-  CONTACT_TO: "post@operiq.no",
+  CONTACT_TO: "sebastian@operiq.no",
   CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
 };
 
@@ -167,7 +169,7 @@ test("a mocked provider success is only reported on 2xx", async () => {
   assert.equal(calls[0].url, "https://api.resend.com/emails");
   assert.equal(calls[0].init.headers.authorization, "Bearer test-key");
   const sent = JSON.parse(calls[0].init.body);
-  assert.equal(sent.to[0], "post@operiq.no");
+  assert.equal(sent.to[0], "sebastian@operiq.no");
   assert.equal(sent.reply_to, "ada@example.com");
   assert.ok(sent.text.includes("Ada Nord"));
   assert.equal(sent.from, "Operiq <skjema@send.operiq.no>");
@@ -192,20 +194,20 @@ test("html error page escapes markup and shows the public contacts", async () =>
   const html = await response.text();
   assert.equal(response.status, 503);
   assert.equal(html.includes("<script>"), false);
-  assert.ok(html.includes("post@operiq.no"));
-  assert.ok(html.includes("+47 919 94 544"));
+  assert.ok(html.includes("sebastian@operiq.no"));
+  assert.equal(html.includes("+47 919 94 544"), false);
 });
 
 test("sendEnquiry reports only a 2xx provider response", async () => {
   const ok = await sendEnquiry({
-    config: { apiKey: "k", to: "post@operiq.no", from: "Operiq <skjema@send.operiq.no>" },
+    config: { apiKey: "k", to: "sebastian@operiq.no", from: "Operiq <skjema@send.operiq.no>" },
     inquiry: { name: "Ada", company: "Nord", email: "ada@example.com", phone: "", location: "", propertyLabel: "", existingLabel: "", typeLabel: "", message: "Hi" },
     locale: "en",
     fetchImpl: async () => new Response(null, { status: 202 }),
   });
   assert.equal(ok.ok, true);
   const bad = await sendEnquiry({
-    config: { apiKey: "k", to: "post@operiq.no", from: "Operiq <skjema@send.operiq.no>" },
+    config: { apiKey: "k", to: "sebastian@operiq.no", from: "Operiq <skjema@send.operiq.no>" },
     inquiry: { name: "Ada", company: "Nord", email: "ada@example.com", phone: "", location: "", propertyLabel: "", existingLabel: "", typeLabel: "", message: "Hi" },
     locale: "en",
     fetchImpl: async () => new Response(null, { status: 500 }),
@@ -259,7 +261,7 @@ test("english turnstile failure names the security check and keeps the enquiry",
   assert.equal(response.status, 403);
   assert.match(html, /The security check was not confirmed/);
   assert.match(html, /still in the form/);
-  assert.ok(html.includes("post@operiq.no"));
+  assert.ok(html.includes("sebastian@operiq.no"));
   assert.equal(html.includes("timeout-or-duplicate"), false);
 });
 
@@ -518,4 +520,76 @@ test("the stamp endpoint returns a usable stamp and does not echo the secret", a
   assert.equal((await empty.json()).stamp, "");
   const get = await stampGet();
   assert.equal(get.status, 405);
+});
+
+const pageEnquiry = {
+  locale: "nb",
+  name: "Ada Nord",
+  company: "Nord Drift",
+  email: "ada@example.com",
+  message: "Vi trenger hjelp med bygget.",
+  direction: "secure",
+  website: "",
+};
+
+test("the page form rejects a missing direction", () => {
+  const parsed = readEnquiry({ ...pageEnquiry, direction: "" });
+  assert.equal(parsed.ok, false);
+});
+
+test("the page form treats the honeypot as sent and does not email", async () => {
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, website: "https://spam.example" }),
+    }),
+    env: { RESEND_API_KEY: "k", CONTACT_FROM: "Operiq <skjema@send.operiq.no>", SITE_CONTACT_TO: "sebastian@operiq.no" },
+    fetchImpl: async () => {
+      throw new Error("should not send");
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).delivered, true);
+});
+
+test("the page form returns a mailto link when email delivery is not configured", async () => {
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(pageEnquiry),
+    }),
+    env: {},
+  });
+  assert.equal(response.status, 503);
+  const body = await response.json();
+  assert.equal(body.delivered, false);
+  assert.match(body.mailto, /^mailto:sebastian@operiq\.no\?/);
+  assert.equal(body.mailto.includes("Ada"), true);
+});
+
+test("the page form sends to the configured recipient", async () => {
+  let sent;
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(pageEnquiry),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      SITE_CONTACT_TO: "sebastian@operiq.no",
+    },
+    fetchImpl: async (_url, init) => {
+      sent = JSON.parse(init.body);
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).delivered, true);
+  assert.deepEqual(sent.to, ["sebastian@operiq.no"]);
+  assert.equal(sent.reply_to, "ada@example.com");
+  assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:sebastian@operiq\.no\?/);
 });

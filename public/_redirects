@@ -1,0 +1,11 @@
+# Old addresses that are not pages on the new site.
+# /kontakt/ still exists. Trailing-slash addresses are handled by Pages.
+
+/losning     /secure/ 301
+/losning/    /secure/ 301
+/løsning     /secure/ 301
+/løsning/    /secure/ 301
+/referanser  /secure/#referanser 301
+/referanser/ /secure/#referanser 301
+/referanse   /secure/#referanser 301
+/referanse/  /secure/#referanser 301

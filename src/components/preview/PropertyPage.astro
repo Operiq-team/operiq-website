@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import Band from "./Band.astro";
+import SiteEnd from "./SiteEnd.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
+---
+
+<Base
+  title={copy.propertyTitle}
+  description={copy.propertyDescription}
+  path={pathFor(locale, "property")}
+  locale={locale}
+  bare
+  preload={["/img/preview/fasade-drift.webp"]}
+>
+  <div class="pv">
+    <section class="pv-hero pv-hero-drift">
+      <h1>{copy.propertyH1a}<br />{copy.propertyH1b}</h1>
+      <p class="pv-hero-lead">{copy.propertyLead}</p>
+      <a class="pv-btn" href="#kontakt">{copy.touch}</a>
+    </section>
+
+    <section class="pv-svc" id="tjenester">
+      {copy.propertyServices.map(([title, text]) => (
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="pv-band">
+      {bands.map((name, index) => <Band name={name} caption={copy.propertyCaps[index]} />)}
+    </section>
+
+    <section class="pv-refs pv-refs-single">
+      <h2>{copy.refs}</h2>
+      <p class="pv-ref-pending">{copy.propertyRef}</p>
+    </section>
+
+    <SiteEnd locale={locale} />
+  </div>
+</Base>

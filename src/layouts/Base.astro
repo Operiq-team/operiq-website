@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { hreflangSet, htmlLang, ogLocale, pageIdFromPath, ui, type Locale } from "../i18n";
@@ -12,10 +13,13 @@ interface Props {
   path: string;
   locale?: Locale;
   noindex?: boolean;
+  /** Kept so existing pages can still pass it. The preview menu has no separate call-to-action. */
   showCta?: boolean;
+  bare?: boolean;
+  preload?: string[];
 }
 
-const { title, description, path, locale = "nb", noindex = false, showCta = true } = Astro.props;
+const { title, description, path, locale = "nb", noindex = false, bare = false, preload = [] } = Astro.props;
 const t = ui(locale);
 const hideFromIndex = noindex || isPagesPreviewBuild();
 const alternates = hreflangSet(pageIdFromPath(path));
@@ -31,7 +35,6 @@ const jsonLd = JSON.stringify({
       legalName: site.legalName,
       url: `${site.url}/`,
       email: site.email,
-      telephone: site.phone,
       logo: new URL("/brand/logo-white.svg", site.url).href,
       image: ogImage,
       description: t.jsonDescription,
@@ -71,13 +74,9 @@ const jsonLd = JSON.stringify({
     <link rel="alternate" hreflang="en" href={alternates.en} />
     <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
     <meta name="theme-color" content="#0B1117" />
-    <link
-      rel="preload"
-      href="/fonts/space-grotesk-latin-600-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content={ogLocale(locale)} />
     <meta property="og:locale:alternate" content={locale === "en" ? "nb_NO" : "en_GB"} />
     <meta property="og:site_name" content={site.name} />
@@ -95,17 +94,59 @@ const jsonLd = JSON.stringify({
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <ClientRouter />
+    {preload.map((href) => <link rel="preload" as="image" href={href} type="image/webp" />)}
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#innhold">{t.skip}</a>
-    <Header showCta={showCta} locale={locale} />
+    <header class="site-header" transition:name="site-header">
+      <Header locale={locale} />
+    </header>
     <main id="innhold">
       <slot />
     </main>
-    <Footer locale={locale} />
+    {!bare && <Footer locale={locale} />}
     <script>
+      import { prefetch } from "astro:prefetch";
       import { track } from "../lib/track.js";
+
+      const heroes: Array<[RegExp, string]> = [
+        [/\/drift\/?$/, "/img/preview/fasade-drift.webp"],
+        [/\/en\/property\/?$/, "/img/preview/fasade-drift.webp"],
+        [/\/secure\/?$/, "/img/preview/fasade-secure.webp"],
+        [/\/en\/secure\/?$/, "/img/preview/fasade-secure.webp"],
+      ];
+      const warmed = new Set<string>();
+
+      function warm(href: string) {
+        let url: URL;
+        try {
+          url = new URL(href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin) return;
+        const path = url.pathname;
+        if (warmed.has(path)) return;
+        warmed.add(path);
+        prefetch(path);
+        for (const [pattern, src] of heroes) {
+          if (!pattern.test(path)) continue;
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+        }
+      }
+
+      for (const type of ["pointerover", "pointerdown"] as const) {
+        document.addEventListener(type, (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const link = target.closest("a[href]");
+          if (link instanceof HTMLAnchorElement) warm(link.href);
+        });
+      }
 
       document.addEventListener("click", (event) => {
         const target = event.target;

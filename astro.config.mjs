@@ -9,6 +9,9 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  prefetch: {
+    defaultStrategy: "hover",
+  },
   trailingSlash: "always",
   compressHTML: true,
   build: {

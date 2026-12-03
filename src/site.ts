@@ -1,9 +1,7 @@
 /**
- * Site-wide facts. Phone is intentionally empty until the owner approves a number.
+ * Site-wide facts. No telephone number is published.
  *
- * Telefonen er Sebastian Godtfredsens eget nummer, godkjent for publisering.
- *
- * Merket er Plate 1.1. Header og bunntekst bruker logo-secure-white-sand.svg.
+ * Merket er Plate 1.1. Headeren bruker logo-white.svg på alle sider.
  *
  * TODO(eier): Skal «MVA» stå ved org.nr? Det er utelatt til du bekrefter.
  */
@@ -11,8 +9,9 @@ export const site = {
   name: "Operiq",
   legalName: "Operiq AS",
   orgNr: "927 212 056",
-  email: "post@operiq.no",
-  phone: "+47 919 94 544",
+  email: "sebastian@operiq.no",
+  /** Enquiry address for the page form. Not a secret. */
+  enquiryEmail: "sebastian@operiq.no",
   city: "Oslo",
   url: "https://operiq.no",
   locale: "nb_NO",
@@ -131,10 +130,6 @@ export function organizationJsonLd(): Record<string, unknown> {
       value: site.orgNr,
     },
   };
-
-  if (site.phone) {
-    organization.telephone = site.phone;
-  }
 
   return {
     "@context": "https://schema.org",
