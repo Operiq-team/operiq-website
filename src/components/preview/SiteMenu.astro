@@ -46,7 +46,7 @@ function current(href: string) {
       </nav>
     )
   }
-  <nav class="lang-switch" transition:persist="lang-switch" aria-label={t.langLabel}>
+  <nav class="lang-switch" aria-label={t.langLabel}>
     <a
       href={nbHref}
       hreflang="nb-NO"
@@ -117,6 +117,22 @@ function current(href: string) {
     for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) retarget(link);
   }
 
+  let langBoxes: Array<{ link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
+
+  function rememberLangBoxes() {
+    const next = [...document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")].map((link) => {
+      const rect = link.getBoundingClientRect();
+      return { link, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    });
+    if (next.length === 0 || next.some((box) => box.right - box.left < 2)) return;
+    langBoxes = next;
+  }
+
+  /** During a page fade the real links are not hit targets. The bar does not move, so the last box still matches. */
+  function langLinkAt(x: number, y: number) {
+    return langBoxes.find((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)?.link;
+  }
+
   let scrollFrame = 0;
 
   function cancelScroll() {
@@ -173,6 +189,7 @@ function current(href: string) {
 
   if (!bound.__operiqLangBound) {
     bound.__operiqLangBound = true;
+    document.addEventListener("pointerdown", rememberLangBoxes, true);
     window.addEventListener("wheel", cancelScroll, { passive: true });
     window.addEventListener("touchstart", cancelScroll, { passive: true });
     document.addEventListener(
@@ -215,8 +232,8 @@ function current(href: string) {
       "click",
       (event) => {
         const target = event.target;
-        if (!(target instanceof Element)) return;
-        const link = target.closest<HTMLAnchorElement>(".lang-switch a");
+        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".lang-switch a") : null;
+        const link = direct || (document.documentElement.dataset.vt ? langLinkAt(event.clientX, event.clientY) : undefined);
         if (!link) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         retarget(link);
@@ -256,4 +273,5 @@ function current(href: string) {
   }
   syncLangLinks();
   syncBar();
+  rememberLangBoxes();
 </script>

@@ -456,7 +456,7 @@ if (!englishSecure.includes("Camera traffic can be kept separate from other netw
 if (!englishSecure.includes("With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains.")) {
+if (!englishSecure.includes("Operiq designs and delivers video surveillance systems for commercial properties, shopping centres and retail chains, including projects with specific security and documentation requirements. We can select cameras and video management software from a range of suppliers. Our recommendations reflect what you need to see and record, which parts of your existing system you can reuse, and what the system will cost to own and operate. Operiq takes responsibility for design and delivery. After handover, we can also manage and maintain the system under a service agreement.")) {
   fail("English secure page is missing the new introduction");
 }
 if (!englishSecure.includes("Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo.")) {
@@ -488,7 +488,7 @@ if (!norwegianSecure.includes("Kameratrafikken kan holdes adskilt fra øvrig net
 if (!norwegianSecure.includes("Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres.")) {
   fail("Secure page is missing the service paragraph");
 }
-if (!norwegianSecure.includes("Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder.")) {
+if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder, også for prosjekter med særskilte krav til sikkerhet og dokumentasjon. Vi står fritt til å velge kameraer og videoplattform fra flere leverandører. Valget bygger på hva dere trenger å se og dokumentere, hvilket utstyr dere kan bruke videre, og hva anlegget vil koste å eie og drifte. Dere får én leverandør med ansvar for prosjektering og gjennomføring. Etter overlevering kan vi også ta ansvar for drift og vedlikehold etter avtale.")) {
   fail("Secure page is missing the new introduction");
 }
 if (!norwegianSecure.includes("Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.")) {
