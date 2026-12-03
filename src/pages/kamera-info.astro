@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { pathFor, ui, type Locale } from "../i18n";
-import { site } from "../site";
+import { businessAddressLine, site } from "../site";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
@@ -33,7 +33,7 @@ const tel = site.phone.replace(/\s/g, "");
         <h2>{t.h4}</h2>
         <p>
           <a href={`mailto:${site.email}`} translate="no">{site.email}</a><br />
-          {ui(locale).coverageLine}<br />
+          <span translate="no">{businessAddressLine()}</span><br />
           <a href={`tel:${tel}`} translate="no">{site.phone}</a>
         </p>
         <p>{t.org} <span translate="no">{site.orgNr}</span>.</p>

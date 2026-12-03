@@ -1,6 +1,6 @@
 ---
 import { pathFor, ui, type Locale } from "../i18n";
-import { legalLineFor, site } from "../site";
+import { businessAddressLine, legalLineFor, site } from "../site";
 
 interface Props {
   locale?: Locale;
@@ -40,6 +40,7 @@ const links = [
     </div>
     <div class="legal-line">
       <p translate="no">{legalLineFor(locale)}</p>
+      <p translate="no">{businessAddressLine()}</p>
       <p>{t.coverageLine}</p>
     </div>
   </div>
