@@ -98,19 +98,21 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About – Operiq" : "Om oss – Operiq",
     aboutDescription: en
-      ? "Operiq Property looks after commercial property. Operiq Secure designs camera systems you own. The company is led by Sebastian Godtfredsen, CEO / CFO. Karl Johans gate 11, 0154 Oslo."
-      : "Operiq Drift tar hånd om næringseiendom. Operiq Secure prosjekterer kameraanlegg du eier. Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO. Karl Johans gate 11, 0154 Oslo.",
+      ? "Operiq Secure designs and delivers advanced camera systems for businesses and commercial buildings. Operiq Property assists building owners with day-to-day operation. Karl Johans gate 11, 0154 Oslo."
+      : "Operiq Secure prosjekterer og leverer avanserte kameraanlegg for bedrifter og næringsbygg. Operiq Drift bistår gårdeiere med den daglige driften. Karl Johans gate 11, 0154 Oslo.",
     aboutH: en ? "About" : "Om oss",
-    aboutLead: en
-      ? `Operiq Property looks after the ${day} running of commercial buildings, and follows up tenants, suppliers and agreements. Operiq Secure designs and delivers camera systems for commercial buildings. The customer owns the system, and recordings are stored in the building.`
-      : "Operiq Drift tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler. Operiq Secure prosjekterer og leverer kameraanlegg for næringsbygg. Kunden eier anlegget, og opptakene lagres i bygget.",
-    aboutLed: en
-      ? "The company is led by Sebastian Godtfredsen, CEO / CFO."
-      : "Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO.",
-    aboutCredCompany: en ? "Operiq AS is a Hanwha Vision STEP partner." : "Operiq AS er Hanwha Vision STEP-partner.",
-    aboutCredPersonal: en
-      ? "Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE), a personal certification."
-      : "Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.",
+    aboutSecure: en
+      ? "Operiq Secure designs and delivers advanced camera systems for businesses and commercial buildings. We map what the client needs to see and document, and use our expertise in IT and security to choose cameras, plan their placement and size the network and storage."
+      : "Operiq Secure prosjekterer og leverer avanserte kameraanlegg for bedrifter og næringsbygg. Vi kartlegger hva kunden trenger å se og dokumentere, og bruker vår kompetanse innen IT og sikkerhet til å velge kameraer, planlegge plasseringen og dimensjonere nettverk og lagring.",
+    aboutProperty: en
+      ? "Operiq Property assists building owners with the day-to-day operation of commercial buildings. We follow up tenant enquiries, coordinate suppliers and make sure operation and service agreements are followed up."
+      : "Operiq Drift bistår gårdeiere med den daglige driften av næringsbygg. Vi følger opp henvendelser fra leietakere, koordinerer leverandører og sørger for at drifts- og serviceavtaler følges opp.",
+    aboutPartner: en
+      ? "Operiq AS is a Hanwha Vision STEP partner and a Milestone XProtect partner."
+      : "Operiq AS er Hanwha Vision STEP-partner og partner for Milestone XProtect.",
+    aboutSebastian: en
+      ? "Sebastian Godtfredsen is CEO and CFO of Operiq AS. He is certified as a Milestone XProtect Certified Design Engineer (XCDE)."
+      : "Sebastian Godtfredsen er daglig leder og CFO i Operiq AS. Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).",
     aboutSegments: en
       ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
       : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",

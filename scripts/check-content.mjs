@@ -72,8 +72,15 @@ for (const file of files) {
   // Email-signature HTML is not a site page. It lives under public/brand/email.
   if (rel.startsWith(`brand${path.sep}`)) continue;
 
+  let scanned = html;
+  if (rel === path.join("om-oss", "index.html")) {
+    scanned = scanned.replaceAll(
+      "Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).",
+      "",
+    );
+  }
   for (const pattern of forbidden) {
-    if (pattern.test(html)) fail(`${rel} matches ${pattern}`);
+    if (pattern.test(scanned)) fail(`${rel} matches ${pattern}`);
   }
 
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
@@ -148,7 +155,9 @@ for (const file of files) {
     let rest = html;
     for (const sentence of [
       "Operiq AS er Hanwha Vision STEP-partner.",
+      "Operiq AS er Hanwha Vision STEP-partner og partner for Milestone XProtect.",
       "Operiq AS is a Hanwha Vision STEP partner.",
+      "Operiq AS is a Hanwha Vision STEP partner and a Milestone XProtect partner.",
     ]) {
       rest = rest.replaceAll(sentence, "");
     }
@@ -406,8 +415,8 @@ for (const [name, html] of [
   if (!html.includes('class="lang-switch"')) fail(`${name} is missing the language switch`);
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
-if (!about.includes("Daglig leder / CFO")) fail("About page is missing the role");
-if (!about.includes("Selskapet ledes av Sebastian Godtfredsen, Daglig leder / CFO.")) fail("About page is missing the leadership line");
+if (!about.includes("Sebastian Godtfredsen er daglig leder og CFO i Operiq AS.")) fail("About page is missing the role");
+if (/Selskapet ledes av|Kunden eier anlegget|personlig sertifisering/.test(about)) fail("About page still has the old body lines");
 if (/gründer|Founder/i.test(about)) fail("About page still says gründer or Founder");
 if ((about.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("About page must show the small portrait once");
 if (/srcset="[^"]*sebastian[^"]*\d+w/.test(about) || /\/img\/preview\/sebastian/.test(about)) {
@@ -415,15 +424,17 @@ if (/srcset="[^"]*sebastian[^"]*\d+w/.test(about) || /\/img\/preview\/sebastian/
 }
 if (!about.includes('alt="Sebastian Godtfredsen"')) fail("About portrait alt text is missing");
 if (!about.includes('draggable="false"')) fail("About portrait can be dragged");
-if (!about.includes("Operiq AS er Hanwha Vision STEP-partner.")) fail("About page is missing the company credential");
-if (!about.includes("Milestone XProtect Certified Design Engineer (XCDE), personlig sertifisering.")) {
-  fail("About page is missing the personal credential");
+if (!about.includes("Operiq AS er Hanwha Vision STEP-partner og partner for Milestone XProtect.")) {
+  fail("About page is missing the partner line");
+}
+if (!about.includes("Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).")) {
+  fail("About page is missing the XCDE sentence");
 }
 if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (/axis/i.test(about) || /axis/i.test(englishAbout)) fail("About page names Axis");
-if (!englishAbout.includes("CEO / CFO")) fail("English about page is missing the role");
-if (!englishAbout.includes("The company is led by Sebastian Godtfredsen, CEO / CFO.")) {
-  fail("English about page is missing the leadership line");
+if (!englishAbout.includes("Sebastian Godtfredsen is CEO and CFO of Operiq AS.")) fail("English about page is missing the role");
+if (/The company is led by|The customer owns the system|a personal certification/.test(englishAbout)) {
+  fail("English about page still has the old body lines");
 }
 if (/gründer|Founder/i.test(englishAbout)) fail("English about page still says gründer or Founder");
 if ((englishAbout.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("English about page must show the small portrait once");
@@ -431,8 +442,12 @@ if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/
   fail("The portrait appears outside Om oss");
 }
 if (!englishAbout.includes('name="direction"')) fail("English about page is missing the contact form");
-if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner.")) fail("English about page is missing the company credential");
-if (!englishAbout.includes("a personal certification.")) fail("English about page is missing the personal credential");
+if (!englishAbout.includes("Operiq AS is a Hanwha Vision STEP partner and a Milestone XProtect partner.")) {
+  fail("English about page is missing the partner line");
+}
+if (!englishAbout.includes("He is certified as a Milestone XProtect Certified Design Engineer (XCDE).")) {
+  fail("English about page is missing the XCDE sentence");
+}
 if (!norwegianSecure.includes(">Ta kontakt<") && !norwegianSecure.includes(">Ta kontakt ")) fail("Secure page is missing the contact button");
 if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
 if (!englishSecure.includes("Contact us")) fail("English secure page is missing the contact button");
