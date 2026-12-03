@@ -117,6 +117,10 @@ export function preview(locale: Locale) {
     formDrift: en ? "Property operations" : "Eiendomsdrift",
     formSecure: en ? "Video surveillance" : "Kameraanlegg",
     formSend: en ? "Send enquiry" : "Send forespørsel",
+    formOk: en
+      ? "Thank you for your enquiry. We have received your message."
+      : "Takk for henvendelsen. Vi har mottatt meldingen din.",
+    formErr: en ? "The message was not sent. Please try again." : "Meldingen ble ikke sendt. Prøv igjen.",
     formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
       ? [

@@ -570,6 +570,39 @@ test("the page form returns a mailto link when email delivery is not configured"
   assert.match(decodeURIComponent(body.mailto), /Kameraanlegg/);
 });
 
+test("a browser form post redirects back to the page", async () => {
+  let sent = false;
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ ...pageEnquiry, next: "/secure/" }),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      CONTACT_TO: "post@operiq.no",
+    },
+    fetchImpl: async () => {
+      sent = true;
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get("location"), "/secure/?sent=1#kontakt");
+  assert.equal(sent, true);
+  const rejected = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ ...pageEnquiry, message: "", next: "https://evil.example/phish" }),
+    }),
+    env: {},
+  });
+  assert.equal(rejected.status, 303);
+  assert.equal(rejected.headers.get("location"), "/?sent=0#kontakt");
+});
+
 test("the page form sends to the configured recipient", async () => {
   let sent;
   const response = await siteContactPost({

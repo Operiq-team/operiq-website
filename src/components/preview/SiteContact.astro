@@ -13,8 +13,17 @@ const { locale = "nb", direction } = Astro.props;
 const copy = preview(locale);
 ---
 
-<form class="pv-form" method="post" action="/api/site-contact" data-locale={locale} novalidate>
+<form
+  class="pv-form"
+  method="post"
+  action="/api/site-contact"
+  data-locale={locale}
+  data-success={copy.formOk}
+  data-error={copy.formErr}
+  novalidate
+>
   <input type="hidden" name="locale" value={locale} />
+  <input type="hidden" name="next" value={Astro.url.pathname} />
   <p class="pv-hp" aria-hidden="true">
     <label>
       {copy.formHoney}
@@ -65,52 +74,3 @@ const copy = preview(locale);
   <a href={`mailto:${ENQUIRY_EMAIL}`} data-track="email_click" translate="no">{ENQUIRY_EMAIL}</a>
 </p>
 <p class="pv-address" translate="no">{businessAddressLine()}</p>
-
-<script>
-  import { ENQUIRY_EMAIL, buildEnquiryMailto } from "../../lib/site-contact.js";
-
-  const bound = window as Window & { __operiqFormBound?: boolean };
-  if (!bound.__operiqFormBound) {
-    bound.__operiqFormBound = true;
-    document.addEventListener("submit", async (event) => {
-      const form = event.target;
-      if (!(form instanceof HTMLFormElement) || !form.classList.contains("pv-form")) return;
-      event.preventDefault();
-      const status = form.querySelector(".pv-form-status");
-      const data = Object.fromEntries(new FormData(form).entries());
-      const fields = {
-        locale: form.dataset.locale === "en" ? "en" : "nb",
-        name: String(data.name || ""),
-        company: String(data.company || ""),
-        email: String(data.email || ""),
-        message: String(data.message || ""),
-        direction: String(data.direction || ""),
-      };
-      const mailto = buildEnquiryMailto(fields, ENQUIRY_EMAIL);
-      if (String(data.website || "").trim()) {
-        if (status) status.textContent = fields.locale === "en" ? "Thank you. The message is ready." : "Takk. Meldingen er klar.";
-        return;
-      }
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { accept: "application/json", "content-type": "application/json" },
-          body: JSON.stringify({ ...fields, website: String(data.website || ""), locale: fields.locale }),
-        });
-        const body = await response.json().catch(() => ({}));
-        if (body.delivered) {
-          form.reset();
-          if (status) status.textContent = fields.locale === "en" ? "Thank you. The message has been sent." : "Takk. Meldingen er sendt.";
-          return;
-        }
-        if (typeof body.mailto === "string" && body.mailto.startsWith("mailto:")) {
-          window.location.href = body.mailto;
-          return;
-        }
-      } catch {
-        /* The mail program is the fallback. */
-      }
-      window.location.href = mailto;
-    });
-  }
-</script>

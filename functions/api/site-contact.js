@@ -21,18 +21,62 @@ function json(body, status) {
   });
 }
 
+function safeNext(value) {
+  if (typeof value !== "string") return "/";
+  const path = value.trim().split("?")[0].split("#")[0];
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\") || path.includes("://")) return "/";
+  return path;
+}
+
+function redirect(path, sent) {
+  return new Response(null, {
+    status: 303,
+    headers: {
+      location: `${safeNext(path)}?sent=${sent}#kontakt`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+async function readPayload(request) {
+  const type = request.headers.get("content-type") || "";
+  if (type.includes("application/json")) {
+    try {
+      return { kind: "json", payload: await request.json() };
+    } catch {
+      return { kind: "json", payload: null };
+    }
+  }
+  try {
+    const form = await request.formData();
+    const payload = {};
+    for (const [key, value] of form.entries()) {
+      if (typeof value === "string") payload[key] = value;
+    }
+    return { kind: "form", payload };
+  } catch {
+    return { kind: "form", payload: null };
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return json({ ok: false, delivered: false, error: "Uleselig forespørsel." }, 400);
+  const incoming = await readPayload(request);
+  const formPost = incoming.kind === "form";
+  const payload = incoming.payload;
+  if (!payload) {
+    return formPost ? redirect("/", "0") : json({ ok: false, delivered: false, error: "Uleselig forespørsel." }, 400);
   }
 
   const parsed = readEnquiry(payload);
-  if (!parsed.ok) return json({ ok: false, delivered: false, error: parsed.error }, 400);
-  if (parsed.spam) return json({ ok: true, delivered: true }, 200);
+  if (!parsed.ok) {
+    return formPost
+      ? redirect(payload.next, "0")
+      : json({ ok: false, delivered: false, error: parsed.error }, 400);
+  }
+  if (parsed.spam) {
+    return formPost ? redirect(payload.next, "1") : json({ ok: true, delivered: true }, 200);
+  }
 
   const recipient = enquiryRecipient(env);
   const mailto = buildEnquiryMailto(parsed.value);
@@ -40,7 +84,7 @@ export async function onRequestPost(context) {
   const from = parseAddress(env?.CONTACT_FROM);
   const recipientConfigured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   if (!apiKey || !from || !recipientConfigured) {
-    return json({ ok: false, delivered: false, mailto }, 503);
+    return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 503);
   }
 
   const en = parsed.value.locale === "en";
@@ -70,10 +114,10 @@ export async function onRequestPost(context) {
       }),
     });
     if (response.status < 200 || response.status >= 300) {
-      return json({ ok: false, delivered: false, mailto }, 502);
+      return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 502);
     }
-    return json({ ok: true, delivered: true }, 200);
+    return formPost ? redirect(payload.next, "1") : json({ ok: true, delivered: true }, 200);
   } catch {
-    return json({ ok: false, delivered: false, mailto }, 502);
+    return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 502);
   }
 }

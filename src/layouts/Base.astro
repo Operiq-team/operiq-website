@@ -164,6 +164,75 @@ const jsonLd = JSON.stringify({
         const locale = document.documentElement.dataset.locale === "en" ? "en" : "nb";
         track(name, type ? { type, locale } : { locale });
       });
+
+      const forms = window as Window & { __operiqFormBound?: boolean };
+
+      function formMessage(form: HTMLFormElement, kind: "success" | "error") {
+        const status = form.querySelector(".pv-form-status");
+        if (!status) return;
+        status.textContent = kind === "success" ? form.dataset.success || "" : form.dataset.error || "";
+      }
+
+      function showSentQuery() {
+        const sent = new URLSearchParams(location.search).get("sent");
+        if (sent !== "1" && sent !== "0") return;
+        const form = document.querySelector<HTMLFormElement>(".pv-form");
+        if (!form) return;
+        formMessage(form, sent === "1" ? "success" : "error");
+      }
+
+      function onFormSubmit(event: Event) {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.classList.contains("pv-form")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const status = form.querySelector(".pv-form-status");
+        if (status) status.textContent = "";
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (button) button.disabled = true;
+        const data = Object.fromEntries(new FormData(form).entries());
+        const fields = {
+          locale: form.dataset.locale === "en" ? "en" : "nb",
+          name: String(data.name || ""),
+          company: String(data.company || ""),
+          email: String(data.email || ""),
+          message: String(data.message || ""),
+          direction: String(data.direction || ""),
+          website: String(data.website || ""),
+        };
+        if (fields.website.trim()) {
+          formMessage(form, "success");
+          if (button) button.disabled = false;
+          return;
+        }
+        fetch(form.action, {
+          method: "POST",
+          headers: { accept: "application/json", "content-type": "application/json" },
+          body: JSON.stringify(fields),
+        })
+          .then(async (response) => {
+            const body = await response.json().catch(() => ({}));
+            if (response.ok && (body.delivered === true || body.ok === true)) {
+              form.reset();
+              formMessage(form, "success");
+              return;
+            }
+            formMessage(form, "error");
+          })
+          .catch(() => {
+            formMessage(form, "error");
+          })
+          .finally(() => {
+            if (button) button.disabled = false;
+          });
+      }
+
+      if (!forms.__operiqFormBound) {
+        forms.__operiqFormBound = true;
+        document.addEventListener("submit", onFormSubmit, true);
+        document.addEventListener("astro:page-load", showSentQuery);
+      }
+      showSentQuery();
     </script>
     <script is:inline defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e675b8c5b70d4733818cde323125ff9a"}'></script>
   </body>

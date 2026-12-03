@@ -514,6 +514,12 @@ if (!norwegianSecure.includes(">Referanseprosjekter<")) fail("Secure page is mis
 if (!norwegianSecure.includes(">Send forespørsel<") || !englishSecure.includes(">Send enquiry<")) {
   fail("The contact button text is wrong");
 }
+if (!norwegianSecure.includes("Takk for henvendelsen. Vi har mottatt meldingen din.")) {
+  fail("Secure page is missing the Norwegian confirmation");
+}
+if (!englishSecure.includes("Thank you for your enquiry. We have received your message.")) {
+  fail("English secure page is missing the confirmation");
+}
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishProperty) || /brand-swap-current">(?:Drift|DRIFT)</.test(englishSecure)) {
   fail("An English preview page shows Drift as the current label");
 }
