@@ -6,9 +6,15 @@ export function enquiryRecipient(env) {
   return configured || ENQUIRY_EMAIL;
 }
 
+export function enquiryDirectionLabel(direction, locale) {
+  const en = locale === "en";
+  if (direction === "secure") return en ? "Video surveillance" : "Kameraanlegg";
+  return en ? "Property operations" : "Eiendomsdrift";
+}
+
 export function buildEnquiryMailto(fields, recipient = ENQUIRY_EMAIL) {
   const en = fields.locale === "en";
-  const direction = fields.direction === "secure" ? "Secure" : en ? "Property" : "Drift";
+  const direction = enquiryDirectionLabel(fields.direction, fields.locale);
   const subject = en ? "Contact Operiq" : "Kontakt Operiq";
   const body = [
     `${en ? "Name" : "Navn"}: ${fields.name || ""}`,
@@ -41,7 +47,7 @@ export function readEnquiry(payload) {
     return { ok: false, error: locale === "en" ? "Enter a valid email address." : "Skriv inn en gyldig e-postadresse." };
   }
   if (value.direction !== "drift" && value.direction !== "secure") {
-    return { ok: false, error: locale === "en" ? "Choose Property or Secure." : "Velg Drift eller Secure." };
+    return { ok: false, error: locale === "en" ? "Choose Video surveillance or Property operations." : "Velg Kameraanlegg eller Eiendomsdrift." };
   }
   return { ok: true, spam: false, value };
 }

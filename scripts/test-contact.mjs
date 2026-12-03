@@ -567,6 +567,7 @@ test("the page form returns a mailto link when email delivery is not configured"
   assert.equal(body.delivered, false);
   assert.match(body.mailto, /^mailto:post@operiq\.no\?/);
   assert.equal(body.mailto.includes("Ada"), true);
+  assert.match(decodeURIComponent(body.mailto), /Kameraanlegg/);
 });
 
 test("the page form sends to the configured recipient", async () => {

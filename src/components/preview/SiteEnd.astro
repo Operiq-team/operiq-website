@@ -10,9 +10,11 @@ interface Props {
   heading?: string;
   lead?: string;
   mail?: boolean;
+  /** Locks the enquiry to one service. A shared form shows both choices. */
+  direction?: "secure" | "drift";
 }
 
-const { locale = "nb", heading, lead, mail = false } = Astro.props;
+const { locale = "nb", heading, lead, mail = false, direction } = Astro.props;
 const copy = preview(locale);
 ---
 
@@ -33,6 +35,6 @@ const copy = preview(locale);
       </p>
     )
   }
-  <SiteContact locale={locale} />
+  <SiteContact locale={locale} direction={direction} />
 </section>
 <Foot locale={locale} />

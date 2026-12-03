@@ -69,13 +69,21 @@ function current(href: string) {
 
   const bound = window as Window & { __operiqLangBound?: boolean };
 
+  function referenceHash(hash: string, targetLang: string) {
+    if (hash === "#referanser" && targetLang === "en") return "#projects";
+    if (hash === "#projects" && targetLang === "nb") return "#referanser";
+    return hash;
+  }
+
+  function applyLangHash(link: HTMLAnchorElement) {
+    const url = new URL(link.getAttribute("href") || "/", location.origin);
+    const targetLang = link.getAttribute("lang") === "en" ? "en" : "nb";
+    link.setAttribute("href", url.pathname + url.search + referenceHash(location.hash, targetLang));
+  }
+
   function syncLangHash() {
-    const hash = location.hash;
-    if (!hash) return;
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) {
-      const url = new URL(link.getAttribute("href") || "/", location.origin);
-      link.setAttribute("href", url.pathname + url.search + hash);
-    }
+    if (!location.hash) return;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) applyLangHash(link);
   }
 
   if (!bound.__operiqLangBound) {
@@ -85,6 +93,7 @@ function current(href: string) {
       if (!(target instanceof Element)) return;
       const link = target.closest<HTMLAnchorElement>("[data-lang-switch]");
       if (!link) return;
+      applyLangHash(link);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       const swaps = document.querySelectorAll("[data-brand-swap]");
@@ -96,6 +105,7 @@ function current(href: string) {
       }, 360);
     });
     document.addEventListener("astro:page-load", syncLangHash);
+    window.addEventListener("hashchange", syncLangHash);
   }
   syncLangHash();
 </script>

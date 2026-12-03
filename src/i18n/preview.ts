@@ -55,6 +55,10 @@ export function preview(locale: Locale) {
             "Upgrades and expansion",
             "We assess which cameras, cabling and systems you can retain and where an upgrade will make the greatest difference. For retail chains, we can develop a common standard and adapt each installation to the individual store.",
           ],
+          [
+            "Service and maintenance",
+            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled. For organisations with multiple sites, one agreement can cover all locations.",
+          ],
         ]
       : [
           [
@@ -69,17 +73,21 @@ export function preview(locale: Locale) {
             "Oppgradering og utvidelse",
             "Vi vurderer hvilke kameraer, kabler og systemer dere kan bruke videre, og hvor en oppgradering gir størst effekt. For butikkjeder kan vi utarbeide en felles standard og tilpasse installasjonen til den enkelte butikk.",
           ],
+          [
+            "Service og vedlikehold",
+            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres. For virksomheter med flere lokasjoner kan oppfølgingen samles i én avtale.",
+          ],
         ],
     secureCaps: en
       ? ["Cameras on the façade. Illustration.", "Camera detail. Illustration.", "Camera network. Illustration."]
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
-      ? "Complete, advanced camera surveillance with its own fibre infrastructure in central Oslo."
-      : "Komplett, avansert kameraovervåkning med egen fiberinfrastruktur i Oslo sentrum.",
+      ? "Operiq delivered the video surveillance system at Kirkeristen in central Oslo. A dedicated fibre network connects the cameras across the property."
+      : "Operiq leverte kameraanlegget på Kirkeristen i Oslo sentrum. Kameraene er knyttet sammen via et eget fibernett på eiendommen.",
     hegde: en
-      ? "Complete, advanced camera surveillance in a commercial building."
-      : "Komplett, avansert kameraovervåkning i næringsbygg.",
+      ? "Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo."
+      : "Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.",
     cred: en
       ? "Operiq AS is a Hanwha Vision STEP partner. Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Operiq AS er Hanwha Vision STEP-partner. Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
@@ -106,8 +114,8 @@ export function preview(locale: Locale) {
     formEmail: en ? "Email" : "E-post",
     formMessage: en ? "Message" : "Melding",
     formDirection: en ? "This concerns" : "Dette gjelder",
-    formDrift: en ? "Property" : "Drift",
-    formSecure: "Secure",
+    formDrift: en ? "Property operations" : "Eiendomsdrift",
+    formSecure: en ? "Video surveillance" : "Kameraanlegg",
     formSend: en ? "Send enquiry" : "Send forespørsel",
     formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
@@ -157,8 +165,8 @@ export function preview(locale: Locale) {
       ? "Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover."
       : "Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på. Vi tar hensyn til hvordan eiendommen brukes, hva opptakene skal dokumentere, og hva de som skal drifte anlegget trenger etter overlevering.",
     aboutSecure: en
-      ? "Operiq Secure designs and delivers video surveillance systems for organisations. We select the cameras, network infrastructure and video management software for each project and take responsibility for the complete surveillance system."
-      : "Operiq Secure prosjekterer og leverer kameraanlegg for profesjonelle kunder. Vi velger kameraer, nettverk og systemer for videohåndtering ut fra kravene i hvert prosjekt og tar ansvar for den samlede kameraleveransen.",
+      ? "Through Operiq Secure, we take responsibility for the complete video surveillance system. We select cameras, network equipment and video management software based on what the customer needs to see, record and investigate."
+      : "Gjennom Operiq Secure tar vi ansvar for den samlede kameraleveransen. Vi velger kameraer, nettverk og system for videohåndtering ut fra hva kunden trenger å se, dokumentere og følge opp.",
     aboutProperty: en
       ? "Operiq Property supports commercial property owners with technical operations, contractor coordination and project delivery."
       : "Operiq Drift bistår eiere av næringseiendom med teknisk drift, leverandøroppfølging og gjennomføring av prosjekter.",
