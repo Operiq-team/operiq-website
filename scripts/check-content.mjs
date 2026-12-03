@@ -456,6 +456,12 @@ if (/Milestone XProtect partner/i.test(englishAbout)) fail("English about page c
 if (!englishAbout.includes("He is certified as a Milestone XProtect Certified Design Engineer (XCDE).")) {
   fail("English about page is missing the XCDE sentence");
 }
+if (!norwegianSecure.includes("Vi leverer også IT-infrastruktur for bedrifter: fiber, nettverk, nettsider og tilpasning av AI-verktøy til egen drift.")) {
+  fail("Secure page is missing the IT paragraph");
+}
+if (!englishSecure.includes("We also deliver IT infrastructure for businesses: fibre, networking, websites and adapting AI tools to day-to-day operations.")) {
+  fail("English secure page is missing the IT paragraph");
+}
 if (!norwegianSecure.includes(">Ta kontakt<") && !norwegianSecure.includes(">Ta kontakt ")) fail("Secure page is missing the contact button");
 if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
 if (!englishSecure.includes("Contact us")) fail("English secure page is missing the contact button");

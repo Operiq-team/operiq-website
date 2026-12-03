@@ -34,6 +34,9 @@ export function preview(locale: Locale) {
     secureSeg: en
       ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
       : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",
+    secureIt: en
+      ? "We also deliver IT infrastructure for businesses: fibre, networking, websites and adapting AI tools to day-to-day operations."
+      : "Vi leverer også IT-infrastruktur for bedrifter: fiber, nettverk, nettsider og tilpasning av AI-verktøy til egen drift.",
     touch: en ? "Contact us" : "Ta kontakt",
     how: en ? "See how we work" : "Se hvordan vi jobber",
     services: en
