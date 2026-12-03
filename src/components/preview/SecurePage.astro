@@ -45,7 +45,7 @@ const bands = [
         </div>
         <div class="pv-acts">
           <a class="pv-btn" href="#kontakt">{copy.secureCta}</a>
-          <a class="pv-btn pv-btn-ghost" href="#tjenester">{copy.how}</a>
+          <a class="pv-btn pv-btn-ghost" href={copy.tenderHref}>{copy.tender}</a>
         </div>
       </div>
     </section>
@@ -69,7 +69,7 @@ const bands = [
       <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
       <div>
         <h3>Kirkeristen</h3>
-        <p>{copy.kirk}</p>
+        {copy.kirk.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <div>
         <h3>Hegdehaugsveien 36</h3>

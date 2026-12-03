@@ -379,6 +379,7 @@
 .pv-refs h2 { margin-bottom: 0.4rem; grid-column: 1 / -1; }
 .pv-refs h3 { font-size: 1.25rem; margin-bottom: 0.55rem; }
 .pv-refs p { color: #c5ccd2; max-width: 28rem; }
+.pv-refs p + p { margin-top: 0.75rem; }
 .pv-refs-single { display: block; }
 .pv-refs-single h2 { margin-bottom: 1.6rem; }
 .pv-ref-pending { color: var(--pv-muted); max-width: 28rem; }

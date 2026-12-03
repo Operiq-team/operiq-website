@@ -40,7 +40,10 @@ export function preview(locale: Locale) {
       ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
       : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
     secureCta: en ? "Discuss a project" : "Diskuter et prosjekt",
-    how: en ? "How we work" : "Se hvordan vi jobber",
+    tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
+    tenderHref: en
+      ? "mailto:post@operiq.no?subject=Invitation%20to%20tender"
+      : "mailto:post@operiq.no?subject=Tilbudsforesp%C3%B8rsel",
     services: en
       ? [
           [
@@ -57,7 +60,7 @@ export function preview(locale: Locale) {
           ],
           [
             "Service and maintenance",
-            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled.",
+            "With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked. Together, we agree on which parts of the system we will check, how often and how we will handle faults.",
           ],
         ]
       : [
@@ -75,7 +78,7 @@ export function preview(locale: Locale) {
           ],
           [
             "Service og vedlikehold",
-            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres.",
+            "Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres. Sammen avtaler vi hvilke deler av anlegget vi skal følge opp, hvor ofte vi skal kontrollere dem, og hvordan vi håndterer feil.",
           ],
         ],
     secureCaps: en
@@ -83,8 +86,14 @@ export function preview(locale: Locale) {
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
-      ? "Video surveillance system with a dedicated fibre network for Kirkeristen, a commercial property in central Oslo."
-      : "Kameraanlegg med eget fibernett for Kirkeristen, en næringseiendom i Oslo sentrum.",
+      ? [
+          "Operiq is responsible for the design, installation and ongoing operation of the video surveillance system at Kirkeristen in central Oslo.",
+          "The long cable runs across the property made fibre a natural choice. We designed the fibre network so the property owner can also use it for access control and new tenant network services in the future. Camera traffic can be kept separate from other network traffic using virtual LANs (VLANs).",
+        ]
+      : [
+          "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen i Oslo sentrum.",
+          "De lange kabelstrekkene på eiendommen gjorde fiber til et naturlig valg. Vi har planlagt fibernettet slik at gårdeieren senere kan bruke det til adgangskontroll og nye nettverkstjenester for leietakerne. Kameratrafikken kan holdes adskilt fra øvrig nettverkstrafikk ved hjelp av virtuelle lokalnett (VLAN).",
+        ],
     hegde: en
       ? "Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo."
       : "Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.",
