@@ -24,9 +24,16 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
 >
   <div class="pv">
     <section class="pv-hero pv-hero-drift">
-      <h1>{copy.propertyH1a}<br />{copy.propertyH1b}</h1>
+      <h1>
+        {copy.propertyHeading.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h1>
       <p class="pv-hero-lead">{copy.propertyLead}</p>
-      <a class="pv-btn" href="#kontakt">{copy.touch}</a>
+      <a class="pv-btn" href="#kontakt">{copy.propertyCta}</a>
     </section>
 
     <section class="pv-svc" id="tjenester">
@@ -42,11 +49,6 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
       {bands.map((name, index) => <Band name={name} caption={copy.propertyCaps[index]} />)}
     </section>
 
-    <section class="pv-refs pv-refs-single">
-      <h2>{copy.refs}</h2>
-      <p class="pv-ref-pending">{copy.propertyRef}</p>
-    </section>
-
-    <SiteEnd locale={locale} />
+    <SiteEnd locale={locale} heading={copy.propertyContactH} lead={copy.propertyContactLead} direction="drift" />
   </div>
 </Base>

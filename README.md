@@ -69,9 +69,9 @@ Kanonisk adresse er `https://operiq.no`. Norsk er standardspråk på de eksister
 
 ## Kontakt og telefon
 
-E-post er `sebastian@operiq.no`, satt i `site.email` i `src/site.ts`. Telefonnummer publiseres ikke.
+E-post er `post@operiq.no`, satt i `site.email` i `src/site.ts`. Telefonnummer publiseres ikke.
 
-Skjemaet på forhåndsvisningen poster til `/api/site-contact`. Uten `RESEND_API_KEY`, `CONTACT_FROM` og mottaker i Cloudflare åpnes e-postprogrammet med ferdig tekst til `sebastian@operiq.no`. Feltene lagres ikke på nettstedet. Ingen API-nøkkel ligger i repoet.
+Skjemaet på forhåndsvisningen poster til `/api/site-contact`. Uten `RESEND_API_KEY`, `CONTACT_FROM` og mottaker i Cloudflare åpnes e-postprogrammet med ferdig tekst til `post@operiq.no`. Feltene lagres ikke på nettstedet. Ingen API-nøkkel ligger i repoet.
 
 ## Måling
 

@@ -1,14 +1,20 @@
-/** Public enquiry address. Server delivery uses SITE_CONTACT_TO when set. */
-export const ENQUIRY_EMAIL = "sebastian@operiq.no";
+/** Public enquiry address. Server delivery uses the production name CONTACT_TO. */
+export const ENQUIRY_EMAIL = "post@operiq.no";
 
 export function enquiryRecipient(env) {
-  const configured = String(env?.SITE_CONTACT_TO || env?.CONTACT_TO || "").trim();
+  const configured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   return configured || ENQUIRY_EMAIL;
+}
+
+export function enquiryDirectionLabel(direction, locale) {
+  const en = locale === "en";
+  if (direction === "secure") return en ? "Video surveillance" : "Kameraanlegg";
+  return en ? "Property operations" : "Eiendomsdrift";
 }
 
 export function buildEnquiryMailto(fields, recipient = ENQUIRY_EMAIL) {
   const en = fields.locale === "en";
-  const direction = fields.direction === "secure" ? "Secure" : en ? "Property" : "Drift";
+  const direction = enquiryDirectionLabel(fields.direction, fields.locale);
   const subject = en ? "Contact Operiq" : "Kontakt Operiq";
   const body = [
     `${en ? "Name" : "Navn"}: ${fields.name || ""}`,
@@ -41,7 +47,7 @@ export function readEnquiry(payload) {
     return { ok: false, error: locale === "en" ? "Enter a valid email address." : "Skriv inn en gyldig e-postadresse." };
   }
   if (value.direction !== "drift" && value.direction !== "secure") {
-    return { ok: false, error: locale === "en" ? "Choose Property or Secure." : "Velg Drift eller Secure." };
+    return { ok: false, error: locale === "en" ? "Choose Video surveillance or Property operations." : "Velg Kameraanlegg eller Eiendomsdrift." };
   }
   return { ok: true, spam: false, value };
 }

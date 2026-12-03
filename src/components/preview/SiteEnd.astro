@@ -1,19 +1,40 @@
 ---
 import type { Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
+import { ENQUIRY_EMAIL } from "../../lib/site-contact.js";
 import Foot from "./Foot.astro";
 import SiteContact from "./SiteContact.astro";
 
 interface Props {
   locale?: Locale;
+  heading?: string;
+  lead?: string;
+  mail?: boolean;
+  /** Locks the enquiry to one service. A shared form shows both choices. */
+  direction?: "secure" | "drift";
 }
 
-const { locale = "nb" } = Astro.props;
+const { locale = "nb", heading, lead, mail = false, direction } = Astro.props;
 const copy = preview(locale);
 ---
 
 <section class="pv-contact" id="kontakt">
-  <h2>{copy.touch}</h2>
-  <SiteContact locale={locale} />
+  <h2>{heading ?? copy.touch}</h2>
+  {
+    lead && (
+      <p class="pv-contact-lead">
+        {lead}
+        {mail && (
+          <>
+            {" "}
+            <a href={`mailto:${ENQUIRY_EMAIL}`} data-track="email_click" translate="no">
+              {ENQUIRY_EMAIL}
+            </a>
+          </>
+        )}
+      </p>
+    )
+  }
+  <SiteContact locale={locale} direction={direction} />
 </section>
 <Foot locale={locale} />

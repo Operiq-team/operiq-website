@@ -1,120 +1,182 @@
 import type { Locale } from "./routes";
 
-/** Keeps “day-to-day” on one line. A normal hyphen is a line-break opportunity. */
-const day = "day\u2011to\u2011day";
-const Day = "Day\u2011to\u2011day";
-
-/** Copy for the approved preview pages. Norwegian follows the mockups. */
+/** Copy for the approved preview pages. Wording follows the approved text brief. */
 export function preview(locale: Locale) {
   const en = locale === "en";
   return {
-    homeTitle: en ? "Operiq – Property and Secure" : "Operiq – Drift og Secure",
+    homeTitle: en
+      ? "Operiq – Video surveillance systems for commercial properties and retail chains"
+      : "Operiq – Kameraanlegg for næringsbygg og butikkjeder",
     homeDescription: en
-      ? "Choose Operiq Property for commercial property operations, or Operiq Secure for camera systems in commercial buildings. Karl Johans gate 11, 0154 Oslo."
-      : "Velg Operiq Drift for drift av næringseiendom, eller Operiq Secure for kameraanlegg til næringsbygg. Karl Johans gate 11, 0154 Oslo.",
-    propertyLine: en ? "Commercial property operations." : "Drift av næringseiendom.",
-    secureLine: en ? "Camera systems for commercial buildings." : "Kameraanlegg for næringsbygg.",
-    propertyLabel: en ? "Operiq Property" : "Operiq Drift",
-    secureLabel: "Operiq Secure",
+      ? "System design and installation for commercial properties and retail chains. Explore examples of our video surveillance work."
+      : "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder. Se et utvalg av våre kameraprosjekter.",
+    fieldSecureHeading: en ? "Video surveillance systems" : "Kameraanlegg",
+    fieldSecureHeadingNext: en ? "Kameraanlegg" : "Video surveillance systems",
+    fieldSecureText: en
+      ? "System design and installation for commercial properties and retail chains."
+      : "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder.",
+    fieldProjectsHeading: en ? "Selected projects" : "Referanseprosjekter",
+    fieldProjectsHeadingNext: en ? "Referanseprosjekter" : "Selected projects",
+    fieldProjectsText: en
+      ? "Explore examples of our video surveillance work."
+      : "Se et utvalg av våre kameraprosjekter.",
+    menuSecure: en ? "Video surveillance" : "Kameraanlegg",
+    menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
-    menuWord: en ? "Property" : "Drift",
-    menuWordNext: en ? "Drift" : "Property",
-    lockWord: en ? "PROPERTY" : "DRIFT",
-    lockWordNext: en ? "DRIFT" : "PROPERTY",
 
-    secureTitle: en ? "Intelligent surveillance – Operiq Secure" : "Intelligent overvåkning – Operiq Secure",
+    secureTitle: en
+      ? "Video surveillance systems for commercial properties and retail chains – Operiq Secure"
+      : "Kameraanlegg for næringsbygg og butikkjeder – Operiq Secure",
     secureDescription: en
-      ? "Modern surveillance systems for commercial properties and real estate portfolios. You own the system. Recordings stay on site. Karl Johans gate 11, Oslo."
-      : "Moderne kameraanlegg for næringsbygg og eiendomsporteføljer. Du eier anlegget. Opptak lagres lokalt. Karl Johans gate 11, Oslo.",
-    secureH1a: en ? "Intelligent Surveillance." : "Intelligent overvåkning.",
-    secureH1b: en ? "You Own the System." : "Du eier den.",
+      ? "Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains. We also undertake projects with specific security and documentation requirements."
+      : "Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi tar også oppdrag med særskilte krav til sikkerhet og dokumentasjon.",
+    secureHeading: en
+      ? ["Video surveillance", "systems for", "commercial properties", "and retail chains"]
+      : ["Kameraanlegg for", "næringsbygg og", "butikkjeder"],
     secureLead: en
-      ? "Modern surveillance systems for commercial properties and real estate portfolios. Greater visibility, full control of your equipment and predictable costs – without unnecessary vendor lock-in."
-      : "Moderne kameraanlegg for næringsbygg og eiendomsporteføljer. Bedre oversikt, full kontroll over eget utstyr og forutsigbare kostnader – uten unødvendig leverandørbinding.",
+      ? "Operiq designs and delivers complete video surveillance systems for commercial properties, shopping centres and retail chains. We also undertake projects with specific security and documentation requirements. Whether you are planning a new installation or upgrading an existing system, Operiq takes responsibility for the project from the initial site survey through to handover."
+      : "Operiq prosjekterer og leverer komplette kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi tar også oppdrag med særskilte krav til sikkerhet og dokumentasjon. Enten dere planlegger et nytt anlegg eller vil oppgradere et eksisterende, får dere én leverandør med ansvar fra befaring til overlevering.",
     secureSeg: en
-      ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
-      : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",
-    touch: en ? "Contact us" : "Ta kontakt",
-    how: en ? "See how we work" : "Se hvordan vi jobber",
+      ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
+      : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
+    secureCta: en ? "Discuss a project" : "Diskuter et prosjekt",
+    how: en ? "How we work" : "Se hvordan vi jobber",
     services: en
       ? [
-          ["System design", "On-site survey, camera plan and drawings. We supply all makes and adapt the system to the building."],
-          ["Installation", "Cabling and mounting, fibre where the distance requires it. A separate camera network with PoE and UPS. O&M documentation at handover."],
-          ["Existing systems", "Extension and upgrade of a system you already have."],
+          [
+            "Site surveys and system design",
+            "We assess the property, review the existing infrastructure and establish your surveillance requirements. You receive a camera layout showing the intended coverage, together with our recommendations and the reasons behind them.",
+          ],
+          [
+            "Installation and handover",
+            "A dedicated project manager is your point of contact from the initial site survey through to handover. We coordinate the installation, test that the cameras, network, recording equipment and video management software work together, and provide the documentation your team needs to operate the system.",
+          ],
+          [
+            "Upgrades and expansion",
+            "We assess which cameras, cabling and systems you can retain and where an upgrade will make the greatest difference. If you operate several stores or properties, we can develop a common standard for your surveillance systems, adapt each installation to the site and cover all sites under one service agreement.",
+          ],
+          [
+            "Service and maintenance",
+            "After handover, you can arrange ongoing service with Operiq. We agree on the checks your system needs, how often they should be carried out and how faults should be handled.",
+          ],
         ]
       : [
-          ["Prosjektering", "Befaring på stedet, kameraplan og tegninger. Vi leverer alle merker og tilpasser anlegget til bygget."],
-          ["Installasjon", "Kabling og montering, fiber der avstanden krever det. Eget kameranett med PoE og UPS. FDV-dokumentasjon ved overlevering."],
-          ["Eksisterende anlegg", "Utvidelse og oppgradering av anlegg du allerede har."],
+          [
+            "Befaring og prosjektering",
+            "Vi kartlegger eiendommen, eksisterende infrastruktur og kravene til overvåkningen. Dere får en kameraplan som viser hva anlegget skal dekke, hvilke løsninger vi anbefaler, og hvorfor.",
+          ],
+          [
+            "Installasjon og overlevering",
+            "Dere har én prosjektleder å forholde dere til fra befaring til overlevering. Vi koordinerer installasjonen, tester at kameraer, nettverk, opptak og videohåndtering fungerer sammen, og leverer dokumentasjonen dere trenger for å drifte anlegget.",
+          ],
+          [
+            "Oppgradering og utvidelse",
+            "Vi vurderer hvilke kameraer, kabler og systemer dere kan bruke videre, og hvor en oppgradering gir størst effekt. Har dere flere butikker eller eiendommer, kan vi utarbeide en felles standard for kameraanleggene, tilpasse hvert anlegg til det enkelte stedet og samle service og vedlikehold i én avtale.",
+          ],
+          [
+            "Service og vedlikehold",
+            "Etter overlevering kan dere inngå en serviceavtale med Operiq. Vi avtaler hvilke kontroller som skal utføres, hvor ofte anlegget skal følges opp, og hvordan feil skal håndteres.",
+          ],
         ],
     secureCaps: en
       ? ["Cameras on the façade. Illustration.", "Camera detail. Illustration.", "Camera network. Illustration."]
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
-    refs: en ? "References" : "Referanser",
+    refs: en ? "Selected projects" : "Referanseprosjekter",
     kirk: en
-      ? "Complete, advanced camera surveillance with its own fibre infrastructure in central Oslo."
-      : "Komplett, avansert kameraovervåkning med egen fiberinfrastruktur i Oslo sentrum.",
+      ? "Video surveillance system with a dedicated fibre network for Kirkeristen, a commercial property in central Oslo."
+      : "Kameraanlegg med eget fibernett for Kirkeristen, en næringseiendom i Oslo sentrum.",
     hegde: en
-      ? "Complete, advanced camera surveillance in a commercial building."
-      : "Komplett, avansert kameraovervåkning i næringsbygg.",
+      ? "Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo."
+      : "Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.",
     cred: en
       ? "Operiq AS is a Hanwha Vision STEP partner. Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Operiq AS er Hanwha Vision STEP-partner. Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+    secureContactH: en ? "Planning a project or inviting tenders?" : "Har dere et prosjekt eller en tilbudsforespørsel?",
+    secureContactLead: en
+      ? "Get in touch at the planning stage or invite us to tender. Please include the properties involved, your intended timetable and any submission deadline."
+      : "Ta kontakt tidlig i planleggingen, eller inviter oss til å gi tilbud. Oppgi gjerne hvilke eiendommer det gjelder, ønsket fremdrift og eventuell tilbudsfrist.",
 
-    propertyTitle: en ? "Commercial property operations – Operiq Property" : "Drift av næringseiendom – Operiq Drift",
+    propertyTitle: en
+      ? "Technical operations and project coordination for commercial property – Operiq Property"
+      : "Teknisk drift og prosjektoppfølging for næringseiendom – Operiq Drift",
     propertyDescription: en
-      ? `Operiq Property looks after the ${day} running of commercial buildings, and follows up tenants, suppliers and agreements. Karl Johans gate 11, 0154 Oslo.`
-      : "Operiq Drift tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler. Karl Johans gate 11, 0154 Oslo.",
-    propertyH1a: en ? "Commercial property" : "Drift av",
-    propertyH1b: en ? "operations." : "næringseiendom.",
+      ? "Operiq helps commercial property owners assess building systems, review service agreements and keep track of outstanding work. We identify what needs attention first, help you set priorities and coordinate the work on your behalf."
+      : "Operiq hjelper gårdeiere med å få oversikt over tekniske anlegg, driftsavtaler og arbeider som må følges opp. Vi kartlegger hva som haster, gir dere grunnlag for å prioritere og følger opp gjennomføringen på deres vegne.",
+    propertyHeading: en
+      ? ["Technical operations", "and project coordination", "for commercial property"]
+      : ["Teknisk drift og", "prosjektoppfølging", "for næringseiendom"],
     propertyLead: en
-      ? `We look after the ${day} running of commercial buildings, and follow up tenants, suppliers and agreements.`
-      : "Vi tar hånd om den daglige driften av næringsbygg, og følger opp leietakere, leverandører og avtaler.",
+      ? "Operiq helps commercial property owners assess building systems, review service agreements and keep track of outstanding work. We identify what needs attention first, help you set priorities and coordinate the work on your behalf."
+      : "Operiq hjelper gårdeiere med å få oversikt over tekniske anlegg, driftsavtaler og arbeider som må følges opp. Vi kartlegger hva som haster, gir dere grunnlag for å prioritere og følger opp gjennomføringen på deres vegne.",
+    propertyCta: en ? "Contact Operiq Property" : "Kontakt Operiq Drift",
     formName: en ? "Name" : "Navn",
     formCompany: en ? "Company" : "Firma",
     formEmail: en ? "Email" : "E-post",
     formMessage: en ? "Message" : "Melding",
     formDirection: en ? "This concerns" : "Dette gjelder",
-    formDrift: en ? "Property" : "Drift",
-    formSecure: "Secure",
-    formSend: en ? "Send" : "Send",
+    formDrift: en ? "Property operations" : "Eiendomsdrift",
+    formSecure: en ? "Video surveillance" : "Kameraanlegg",
+    formSend: en ? "Send enquiry" : "Send forespørsel",
+    formOk: en
+      ? "Thank you for your enquiry. We have received your message."
+      : "Takk for henvendelsen. Vi har mottatt meldingen din.",
+    formErr: en ? "The message was not sent. Please try again." : "Meldingen ble ikke sendt. Prøv igjen.",
     formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
       ? [
-          ["Operations and management", `${Day} running and technical management of commercial property.`],
-          ["Tenants and suppliers", "Follow-up of tenants, suppliers and agreements."],
-          ["Documentation", "O&M documentation and internal control."],
+          [
+            "Property reviews and action plans",
+            "When you acquire a property or inherit a maintenance backlog, we review building systems, documentation, service agreements and outstanding work. You receive a prioritised action plan.",
+          ],
+          [
+            "Contractors and cost control",
+            "We coordinate contractors, handle tenant enquiries and check invoices against agreed terms and completed work.",
+          ],
+          [
+            "Project coordination and documentation",
+            "We oversee technical upgrades and repairs on the owner\u2019s behalf. We track progress, resolve questions with contractors and bring together the documentation needed to operate the building.",
+          ],
         ]
       : [
-          ["Drift og forvaltning", "Daglig drift og teknisk forvaltning av næringseiendom."],
-          ["Leietakere og leverandører", "Oppfølging av leietakere, leverandører og avtaler."],
-          ["Dokumentasjon", "FDV-dokumentasjon og internkontroll."],
+          [
+            "Kartlegging og driftsplan",
+            "Ved overtakelse av en eiendom eller etterslep i driften går vi gjennom tekniske anlegg, dokumentasjon, serviceavtaler og utestående tiltak. Dere får en prioritert oversikt over hva som bør gjøres først.",
+          ],
+          [
+            "Leverandører og kostnadskontroll",
+            "Vi koordinerer leverandører, følger opp henvendelser fra leietakere og kontrollerer fakturaer mot avtaler og utført arbeid.",
+          ],
+          [
+            "Prosjektoppfølging og dokumentasjon",
+            "Vi følger opp tekniske tiltak og utbedringer på vegne av gårdeier. Vi holder oversikt over fremdriften, avklarer spørsmål med leverandørene og samler dokumentasjonen som trengs i videre drift.",
+          ],
         ],
     propertyCaps: en
       ? ["Entrance. Illustration.", "Technical installation. Illustration.", "Documentation. Illustration."]
       : ["Inngangsparti. Illustrasjon.", "Teknisk anlegg. Illustrasjon.", "Dokumentasjon. Illustrasjon."],
-    propertyRef: en ? "Reference – text follows approval." : "Referanse – tekst kommer etter godkjenning",
+    propertyContactH: en ? "Need a clearer picture of your property\u2019s operations?" : "Trenger dere bedre oversikt over driften?",
+    propertyContactLead: en
+      ? "Tell us about the property and where you need support. We can help with an initial review, a specific project or ongoing operational support."
+      : "Fortell oss om eiendommen og hva dere trenger hjelp til. Vi kan bistå med en innledende kartlegging, et avgrenset prosjekt eller løpende oppfølging.",
     privacy: en ? "Privacy" : "Personvern",
     aboutMenu: en ? "About" : "Om oss",
-    aboutTitle: en ? "About – Operiq" : "Om oss – Operiq",
+    aboutTitle: en ? "About Operiq" : "Om Operiq",
     aboutDescription: en
-      ? "Operiq Secure designs and delivers advanced camera systems for businesses and commercial buildings. Operiq Property assists building owners with day-to-day operation. Karl Johans gate 11, 0154 Oslo."
-      : "Operiq Secure prosjekterer og leverer avanserte kameraanlegg for bedrifter og næringsbygg. Operiq Drift bistår gårdeiere med den daglige driften. Karl Johans gate 11, 0154 Oslo.",
-    aboutH: en ? "About" : "Om oss",
+      ? "Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system."
+      : "Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på.",
+    aboutH: en ? "About Operiq" : "Om Operiq",
+    aboutIntro: en
+      ? "Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover."
+      : "Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på. Vi tar hensyn til hvordan eiendommen brukes, hva opptakene skal dokumentere, og hva de som skal drifte anlegget trenger etter overlevering.",
     aboutSecure: en
-      ? "Operiq Secure designs and delivers advanced camera systems for businesses and commercial buildings. We map what the client needs to see and document, and use our expertise in IT and security to choose cameras, plan their placement and size the network and storage."
-      : "Operiq Secure prosjekterer og leverer avanserte kameraanlegg for bedrifter og næringsbygg. Vi kartlegger hva kunden trenger å se og dokumentere, og bruker vår kompetanse innen IT og sikkerhet til å velge kameraer, planlegge plasseringen og dimensjonere nettverk og lagring.",
+      ? "Through Operiq Secure, we take responsibility for the complete video surveillance system. We select cameras, network equipment and video management software based on what the customer needs to see, record and investigate."
+      : "Gjennom Operiq Secure tar vi ansvar for den samlede kameraleveransen. Vi velger kameraer, nettverk og system for videohåndtering ut fra hva kunden trenger å se, dokumentere og følge opp.",
     aboutProperty: en
-      ? "Operiq Property assists building owners with the day-to-day operation of commercial buildings. We follow up tenant enquiries, coordinate suppliers and make sure operation and service agreements are followed up."
-      : "Operiq Drift bistår gårdeiere med den daglige driften av næringsbygg. Vi følger opp henvendelser fra leietakere, koordinerer leverandører og sørger for at drifts‑ og serviceavtaler følges opp.",
-    aboutPartner: en
-      ? "Operiq AS is a Hanwha Vision STEP partner."
-      : "Operiq AS er Hanwha Vision STEP-partner.",
-    aboutSebastian: en
-      ? "Sebastian Godtfredsen is CEO and CFO of Operiq AS. He is certified as a Milestone XProtect Certified Design Engineer (XCDE)."
-      : "Sebastian Godtfredsen er daglig leder og CFO i Operiq AS. Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).",
-    aboutSegments: en
-      ? "We tailor systems for commercial property, housing cooperatives, shopping centres and buildings with high security requirements."
-      : "Vi skreddersyr anlegg for næringseiendom, borettslag, kjøpesentre og bygg med høye sikkerhetskrav.",
+      ? "Operiq Property supports commercial property owners with technical operations, contractor coordination and project delivery."
+      : "Operiq Drift bistår eiere av næringseiendom med teknisk drift, leverandøroppfølging og gjennomføring av prosjekter.",
+    aboutClose: en
+      ? "Operiq AS is a Hanwha Vision STEP Partner. Managing Director Sebastian Godtfredsen holds the Milestone XProtect Certified Design Engineer (XCDE) certification."
+      : "Operiq AS er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+    touch: en ? "Contact us" : "Ta kontakt",
   };
 }

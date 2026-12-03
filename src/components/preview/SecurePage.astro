@@ -29,7 +29,14 @@ const bands = [
   <div class="pv">
     <section class="pv-hero pv-hero-secure">
       <div class="pv-wrap pv-hero-top">
-        <h1>{copy.secureH1a}<br /><em>{copy.secureH1b}</em></h1>
+        <h1>
+          {copy.secureHeading.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h1>
       </div>
       <div class="pv-wrap pv-hero-bot">
         <div>
@@ -37,7 +44,7 @@ const bands = [
           <p class="pv-seg">{copy.secureSeg}</p>
         </div>
         <div class="pv-acts">
-          <a class="pv-btn" href="#kontakt">{copy.touch}</a>
+          <a class="pv-btn" href="#kontakt">{copy.secureCta}</a>
           <a class="pv-btn pv-btn-ghost" href="#tjenester">{copy.how}</a>
         </div>
       </div>
@@ -58,8 +65,8 @@ const bands = [
       ))}
     </section>
 
-    <section class="pv-refs" id="referanser">
-      <h2>{copy.refs}</h2>
+    <section class="pv-refs">
+      <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
       <div>
         <h3>Kirkeristen</h3>
         <p>{copy.kirk}</p>
@@ -74,6 +81,6 @@ const bands = [
       <p>{copy.cred}</p>
     </section>
 
-    <SiteEnd locale={locale} />
+    <SiteEnd locale={locale} heading={copy.secureContactH} lead={copy.secureContactLead} mail direction="secure" />
   </div>
 </Base>

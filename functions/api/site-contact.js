@@ -1,13 +1,14 @@
 /**
  * Simple page contact form.
  *
- * Sends with Resend only when RESEND_API_KEY, CONTACT_FROM and a recipient
- * (SITE_CONTACT_TO, otherwise CONTACT_TO) are set in Cloudflare. Those values
+ * Sends with Resend only when RESEND_API_KEY, CONTACT_FROM and CONTACT_TO
+ * are set in Cloudflare, the same names as the previous contact function.
+ * SITE_CONTACT_TO is accepted only when CONTACT_TO is empty. Those values
  * stay in the dashboard, not in git. Without them the response includes a
  * mailto link and nothing is sent from the server.
  */
 
-import { buildEnquiryMailto, enquiryRecipient, readEnquiry } from "../../src/lib/site-contact.js";
+import { buildEnquiryMailto, enquiryDirectionLabel, enquiryRecipient, readEnquiry } from "../../src/lib/site-contact.js";
 import { parseAddress } from "../../src/lib/mailer.js";
 
 function json(body, status) {
@@ -20,30 +21,74 @@ function json(body, status) {
   });
 }
 
+function safeNext(value) {
+  if (typeof value !== "string") return "/";
+  const path = value.trim().split("?")[0].split("#")[0];
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\") || path.includes("://")) return "/";
+  return path;
+}
+
+function redirect(path, sent) {
+  return new Response(null, {
+    status: 303,
+    headers: {
+      location: `${safeNext(path)}?sent=${sent}#kontakt`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+async function readPayload(request) {
+  const type = request.headers.get("content-type") || "";
+  if (type.includes("application/json")) {
+    try {
+      return { kind: "json", payload: await request.json() };
+    } catch {
+      return { kind: "json", payload: null };
+    }
+  }
+  try {
+    const form = await request.formData();
+    const payload = {};
+    for (const [key, value] of form.entries()) {
+      if (typeof value === "string") payload[key] = value;
+    }
+    return { kind: "form", payload };
+  } catch {
+    return { kind: "form", payload: null };
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return json({ ok: false, delivered: false, error: "Uleselig forespørsel." }, 400);
+  const incoming = await readPayload(request);
+  const formPost = incoming.kind === "form";
+  const payload = incoming.payload;
+  if (!payload) {
+    return formPost ? redirect("/", "0") : json({ ok: false, delivered: false, error: "Uleselig forespørsel." }, 400);
   }
 
   const parsed = readEnquiry(payload);
-  if (!parsed.ok) return json({ ok: false, delivered: false, error: parsed.error }, 400);
-  if (parsed.spam) return json({ ok: true, delivered: true }, 200);
+  if (!parsed.ok) {
+    return formPost
+      ? redirect(payload.next, "0")
+      : json({ ok: false, delivered: false, error: parsed.error }, 400);
+  }
+  if (parsed.spam) {
+    return formPost ? redirect(payload.next, "1") : json({ ok: true, delivered: true }, 200);
+  }
 
   const recipient = enquiryRecipient(env);
-  const mailto = buildEnquiryMailto(parsed.value, recipient);
+  const mailto = buildEnquiryMailto(parsed.value);
   const apiKey = String(env?.RESEND_API_KEY || "").trim();
   const from = parseAddress(env?.CONTACT_FROM);
-  const recipientConfigured = String(env?.SITE_CONTACT_TO || env?.CONTACT_TO || "").trim();
+  const recipientConfigured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   if (!apiKey || !from || !recipientConfigured) {
-    return json({ ok: false, delivered: false, mailto }, 503);
+    return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 503);
   }
 
   const en = parsed.value.locale === "en";
-  const direction = parsed.value.direction === "secure" ? "Secure" : en ? "Property" : "Drift";
+  const direction = enquiryDirectionLabel(parsed.value.direction, parsed.value.locale);
   const text = [
     `${en ? "Name" : "Navn"}: ${parsed.value.name}`,
     `${en ? "Company" : "Firma"}: ${parsed.value.company}`,
@@ -69,10 +114,10 @@ export async function onRequestPost(context) {
       }),
     });
     if (response.status < 200 || response.status >= 300) {
-      return json({ ok: false, delivered: false, mailto }, 502);
+      return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 502);
     }
-    return json({ ok: true, delivered: true }, 200);
+    return formPost ? redirect(payload.next, "1") : json({ ok: true, delivered: true }, 200);
   } catch {
-    return json({ ok: false, delivered: false, mailto }, 502);
+    return formPost ? redirect(payload.next, "0") : json({ ok: false, delivered: false, mailto }, 502);
   }
 }
