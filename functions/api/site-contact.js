@@ -1,8 +1,9 @@
 /**
  * Simple page contact form.
  *
- * Sends with Resend only when RESEND_API_KEY, CONTACT_FROM and a recipient
- * (SITE_CONTACT_TO, otherwise CONTACT_TO) are set in Cloudflare. Those values
+ * Sends with Resend only when RESEND_API_KEY, CONTACT_FROM and CONTACT_TO
+ * are set in Cloudflare, the same names as the previous contact function.
+ * SITE_CONTACT_TO is accepted only when CONTACT_TO is empty. Those values
  * stay in the dashboard, not in git. Without them the response includes a
  * mailto link and nothing is sent from the server.
  */
@@ -37,7 +38,7 @@ export async function onRequestPost(context) {
   const mailto = buildEnquiryMailto(parsed.value, recipient);
   const apiKey = String(env?.RESEND_API_KEY || "").trim();
   const from = parseAddress(env?.CONTACT_FROM);
-  const recipientConfigured = String(env?.SITE_CONTACT_TO || env?.CONTACT_TO || "").trim();
+  const recipientConfigured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   if (!apiKey || !from || !recipientConfigured) {
     return json({ ok: false, delivered: false, mailto }, 503);
   }

@@ -1,8 +1,8 @@
-/** Public enquiry address. Server delivery uses SITE_CONTACT_TO when set. */
+/** Public enquiry address. Server delivery uses the production name CONTACT_TO. */
 export const ENQUIRY_EMAIL = "sebastian@operiq.no";
 
 export function enquiryRecipient(env) {
-  const configured = String(env?.SITE_CONTACT_TO || env?.CONTACT_TO || "").trim();
+  const configured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
   return configured || ENQUIRY_EMAIL;
 }
 

@@ -364,16 +364,22 @@ h3 {
   mask-image: radial-gradient(ellipse at 70% 50%, #000 20%, transparent 75%);
 }
 .hero-scan {
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   height: 160px;
-  top: -160px;
-  z-index: -1;
+  top: 0;
+  z-index: 4;
+  pointer-events: none;
   background: linear-gradient(180deg, transparent, rgba(111, 214, 232, 0.07), transparent);
+  transform: translateY(-160px);
   animation: scan 7s linear infinite;
+  will-change: transform;
 }
-@keyframes scan { to { top: 100%; } }
+@keyframes scan {
+  from { transform: translateY(-160px); }
+  to { transform: translateY(100vh); }
+}
 
 .hero-command {
   display: grid;

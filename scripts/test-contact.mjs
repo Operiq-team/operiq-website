@@ -580,7 +580,7 @@ test("the page form sends to the configured recipient", async () => {
     env: {
       RESEND_API_KEY: "k",
       CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
-      SITE_CONTACT_TO: "sebastian@operiq.no",
+      CONTACT_TO: "sebastian@operiq.no",
     },
     fetchImpl: async (_url, init) => {
       sent = JSON.parse(init.body);
