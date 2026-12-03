@@ -13,7 +13,7 @@ export function preview(locale: Locale) {
       ? "Choose Operiq Property for commercial property operations, or Operiq Secure for camera systems in commercial buildings. Karl Johans gate 11, 0154 Oslo."
       : "Velg Operiq Drift for drift av næringseiendom, eller Operiq Secure for kameraanlegg til næringsbygg. Karl Johans gate 11, 0154 Oslo.",
     propertyLine: en ? "Commercial property operations." : "Drift av næringseiendom.",
-    secureLine: en ? "Surveillance and security for commercial buildings" : "Overvåkning og sikkerhet for næringsbygg",
+    secureLine: en ? "Surveillance and security" : "Overvåkning og sikkerhet",
     propertyLabel: en ? "Operiq Property" : "Operiq Drift",
     secureLabel: "Operiq Secure",
     contactWord: en ? "Contact" : "Kontakt",
