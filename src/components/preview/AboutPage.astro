@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import { businessAddressLine, legalLineFor, site } from "../../site";
 import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
@@ -36,7 +35,6 @@ const copy = preview(locale);
         </span>
         <p>{copy.aboutSebastian}</p>
       </div>
-      <p class="pv-about-facts" translate="no">{legalLineFor(locale)}. {businessAddressLine()}. {site.email}.</p>
     </article>
     <SiteEnd locale={locale} />
   </div>
