@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { pathFor, ui, type Locale } from "../i18n";
+import { ENQUIRY_EMAIL } from "../lib/site-contact.js";
 import { businessAddressLine, site } from "../site";
 
 interface Props { locale?: Locale }
@@ -13,20 +14,20 @@ const t = ui(locale).notice;
     <div class="container">
       <p class="kicker">{t.kicker}</p>
       <h1>{t.h}</h1>
-      <p class="lead">{t.lead}</p>
+      <p class="lead">{t.leadBefore} <a href={`mailto:${ENQUIRY_EMAIL}`} data-track="email_click" translate="no">{ENQUIRY_EMAIL}</a> {t.leadAfter}</p>
     </div>
   </header>
   <section class="section section-follow">
     <div class="container info-stack">
       <article class="info-box emphasis">
         <h2>{t.h2}</h2>
+        <p>{t.supplier}</p>
         <p>{t.p2}</p>
       </article>
       <article class="info-box">
         <h2>{t.h3}</h2>
         <p>{t.p3}</p>
         <p>{t.p4}</p>
-        <p>{t.p5} <a href={`mailto:${site.email}`} translate="no">{site.email}</a> {t.p5b}</p>
       </article>
       <article class="info-box">
         <h2>{t.h4}</h2>

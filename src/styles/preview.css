@@ -271,7 +271,7 @@
   font-size: clamp(2.5rem, 5.6vw, 4.75rem);
   max-width: 16ch;
 }
-.pv-hero-secure h1 { max-width: 14ch; }
+.pv-hero-secure h1 { max-width: 14em; }
 .pv-hero-secure h1 em { font-style: normal; color: var(--pv-sand); }
 .pv-hero-secure { padding-top: var(--header); }
 .pv-hero-top { padding-top: 0.6rem; }
@@ -299,7 +299,7 @@
     linear-gradient(90deg, rgba(11, 17, 23, 1) 0%, rgba(11, 17, 23, 0.88) 36%, rgba(11, 17, 23, 0.12) 78%),
     url("/img/preview/fasade-drift.webp") 68% 46% / cover no-repeat;
 }
-.pv-hero-drift h1 { max-width: 12ch; }
+.pv-hero-drift h1 { max-width: 14em; }
 .pv-hero-lead,
 .pv-lead {
   margin-top: 1.4rem;
@@ -361,6 +361,7 @@
 .pv-cred p { color: #c5ccd2; max-width: 34rem; }
 
 .pv-contact { padding-bottom: var(--section-sm); }
+.pv-contact-lead { max-width: 38rem; margin-bottom: 1.4rem; }
 .pv-contact p { margin-top: 0.7rem; color: #c5ccd2; }
 .pv-contact p a { color: inherit; }
 .pv-contact h2 { margin-bottom: 1.2rem; }
@@ -517,6 +518,7 @@
       linear-gradient(180deg, rgba(11, 17, 23, 0.45) 0%, rgba(11, 17, 23, 0.35) 30%, rgba(11, 17, 23, 1) 82%),
       url("/img/preview/fasade-drift.webp") 70% 40% / cover no-repeat;
   }
+  .pv-hero-secure h1,
   .pv-hero-drift h1 { max-width: 100%; }
   .pv-svc { grid-template-columns: 1fr; gap: 2.2rem; }
   .pv-band { grid-template-columns: 1fr 1fr; gap: 0.7rem; padding-left: 0; padding-right: 0; }
