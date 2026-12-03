@@ -7,7 +7,6 @@ const forbidden = [
   /fauna/i,
   /strandveien/i,
   /caspar/i,
-  /karl\s*johan/i,
   // Former registered name. The legal entity is Operiq AS.
   /godtbo/i,
   /powered by ai/i,
@@ -120,9 +119,29 @@ for (const file of files) {
   if (html.includes("LocalBusiness") || html.includes("AggregateRating") || html.includes('"@type":"Review"') || html.includes('"@type": "Review"')) {
     fail(`${rel} has ratings or a local-business type in structured data`);
   }
-  if (/"address"\s*:/.test(html) || /streetAddress/.test(html)) {
-    fail(`${rel} includes a street address in structured data`);
+  const businessLd =
+    '"address":{"@type":"PostalAddress","streetAddress":"Karl Johans gate 11","postalCode":"0154","addressLocality":"Oslo","addressCountry":"NO"}';
+  if (!html.includes(businessLd)) fail(`${rel} is missing the business PostalAddress on Organization`);
+  if ((html.match(/"streetAddress"/g) || []).length !== 1) {
+    fail(`${rel} should have exactly one street address in structured data`);
   }
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
+  if (/Langelandveien|Lierskogen|3420/.test(ld)) fail(`${rel} puts the postal address in JSON-LD`);
+  if (/karl\s*johan(?!s gate 11\b)/i.test(html)) fail(`${rel} mentions Karl Johan outside the business address`);
+  const businessVisible = "Karl Johans gate 11, 0154 Oslo";
+  const coverage = english ? "Delivering throughout Norway" : "Leverer i hele landet";
+  if (!html.includes(businessVisible)) fail(`${rel} is missing the business address`);
+  if (!html.includes(coverage)) fail(`${rel} is missing the coverage sentence`);
+  const privacyPage = rel === path.join("personvern", "index.html") || rel === path.join("en", "privacy", "index.html");
+  if (/Langelandveien|Lierskogen/.test(html)) {
+    if (!privacyPage) fail(`${rel} shows the postal address outside the privacy page`);
+  } else if (privacyPage) {
+    fail(`${rel} is missing the postal address`);
+  }
+  if (html.includes("Basert i Oslo, leverer i hele landet") || html.includes("Based in Oslo, delivering throughout Norway")) {
+    fail(`${rel} still uses the old location line`);
+  }
+  if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
 }
 
 const home = await readFile(path.join(dist, "index.html"), "utf8");
@@ -241,9 +260,13 @@ for (const [name, html] of [
 }
 
 if (!about.includes("Sebastian Godtfredsen")) fail("About page is missing the founder");
-if (!/Basert i Oslo, leverer i hele landet/.test(home) || !/Norway/.test(home)) {
-  fail("Home must state nationwide delivery and Norway in structured data");
+if (!home.includes("Karl Johans gate 11, 0154 Oslo") || !home.includes("Leverer i hele landet") || !/Norway/.test(home)) {
+  fail("Home must state the business address, nationwide delivery and Norway in structured data");
 }
+if (!home.includes("Karl Johans gate 11, Oslo. Leverer i hele landet.")) {
+  fail("Home meta or JSON-LD description is missing the business address sentence");
+}
+if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address");
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
 if (!contact.includes("Be om vurdering av kameraovervåkning")) fail("Contact page is missing the inquiry heading");
@@ -274,6 +297,9 @@ if (!building.includes("type=eksisterende") || !building.includes("type=nytt")) 
 
 const privacy = await readFile(path.join(dist, "personvern/index.html"), "utf8");
 if (!privacy.includes("behandlingsansvarlig")) fail("Privacy page is missing controller language");
+if (!privacy.includes("Forretningsadresse: Karl Johans gate 11, 0154 Oslo. Postadresse: Langelandveien 9, 3420 Lierskogen.")) {
+  fail("Privacy page is missing the business and postal addresses");
+}
 if (!privacy.includes("https://www.cloudflare.com/turnstile-privacy-policy/")) {
   fail("Privacy page is missing the Turnstile addendum");
 }
@@ -349,6 +375,14 @@ if (!englishHome.includes('hreflang="en" href="https://operiq.no/en/"')) fail("E
 if (!englishHome.includes("insurance excesses")) fail("English home still says excess payments");
 if (!englishHome.includes("Tenant complaints")) fail("English home is missing tenant complaints");
 if (!englishHome.includes("Org. no. 927 212 056")) fail("English home is missing Org. no.");
+if (!englishHome.includes("Karl Johans gate 11, 0154 Oslo")) fail("English home is missing the business address");
+if (!englishHome.includes("Delivering throughout Norway")) fail("English home is missing nationwide delivery");
+if (!englishHome.includes("Karl Johans gate 11, Oslo. Delivering throughout Norway.")) {
+  fail("English home JSON-LD description is missing the business address sentence");
+}
+if (/Langelandveien|Lierskogen|Forretningsadresse|Postadresse/.test(englishHome)) {
+  fail("English home shows the postal address or Norwegian address labels");
+}
 if (!englishHome.includes("Illustration of a commercial property with coverage zones")) {
   fail("English home is missing the English coverage-map label");
 }
@@ -367,6 +401,9 @@ if (/Book a no-obligation site survey[\s\S]{0,80}type=eksisterende|type=eksister
   }
 }
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
+if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. Postal address: Langelandveien 9, 3420 Lierskogen.")) {
+  fail("English privacy page is missing the business and postal addresses");
+}
 if (!englishPrivacy.includes("https://www.datatilsynet.no/en/")) {
   fail("English privacy page should link to the English Datatilsynet page");
 }

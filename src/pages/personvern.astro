@@ -2,13 +2,14 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { pathFor, ui, type Locale } from "../i18n";
-import { legalLineFor, site } from "../site";
+import { businessAddressLine, legalLineFor, postalAddressLine, site } from "../site";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const t = ui(locale).privacy;
 const tel = site.phone.replace(/\s/g, "");
 const orgLabel = locale === "en" ? "Org. no." : "org.nr";
+const controllerAddresses = `${t.businessAddress}: ${businessAddressLine()}. ${t.postalAddress}: ${postalAddressLine()}.`;
 const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "https://www.datatilsynet.no/";
 ---
 
@@ -18,7 +19,7 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
     <div class="container">
       <article class="prose">
         <h2>{t.whoH}</h2>
-        <p>{t.who1} <a href={`mailto:${site.email}`} translate="no">{site.email}</a>. {t.who2}</p>
+        <p>{t.who1} <a href={`mailto:${site.email}`} translate="no">{site.email}</a>. <span translate="no">{controllerAddresses}</span></p>
         <p translate="no">{legalLineFor(locale)}.</p>
         <h2>{t.whatH}</h2>
         <p>{t.whatP}</p>

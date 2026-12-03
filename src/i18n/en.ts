@@ -15,13 +15,13 @@ export const en = {
   illustration: "Illustration",
   illustrationPhoto: "Illustration photo",
   youGet: "You receive",
-  coverageLine: "Based in Oslo, delivering throughout Norway",
+  coverageLine: "Delivering throughout Norway",
   ogAlt: "Operiq – camera surveillance for commercial buildings",
   jsonService: "Camera surveillance for commercial buildings",
   jsonServiceType: "Camera surveillance",
   jsonIdName: "Organisation number",
   jsonDescription:
-    "Operiq designs and installs camera surveillance for commercial buildings. You own the system. Recordings are stored on site. Based in Oslo, delivering throughout Norway.",
+    "Operiq designs and installs camera surveillance for commercial buildings. You own the system. Recordings are stored on site. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
   ctaShort: "Request an Assessment",
   nav: {
     commercial: "Buildings",
@@ -430,7 +430,7 @@ export const en = {
   },
   about: {
     title: "About us – Operiq",
-    description: "Operiq Secure (Operiq AS, org. no. 927 212 056) supplies camera surveillance for commercial buildings and shops. Based in Oslo, delivering throughout Norway.",
+    description: "Operiq Secure (Operiq AS, org. no. 927 212 056) supplies camera surveillance for commercial buildings and shops. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
     kicker: "The company",
     h: "About Operiq",
     lead: "Operiq combines experience from technical property operations, network infrastructure and camera surveillance.",
@@ -449,7 +449,7 @@ export const en = {
   },
   contact: {
     title: "Contact – Operiq",
-    description: "Request a no-obligation site survey for camera surveillance. Email post@operiq.no. Phone +47 919 94 544. Based in Oslo, delivering throughout Norway.",
+    description: "Request a no-obligation site survey for camera surveillance. Email post@operiq.no. Phone +47 919 94 544. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
     kicker: "Contact",
     h: "Request a Surveillance System Assessment",
     lead: "Whether you’re planning a new surveillance installation or looking to upgrade an existing system, tell us about your property and requirements.",
@@ -488,7 +488,8 @@ export const en = {
     lead: "This notice covers operiq.no: the form and email you send us. It does not cover camera recordings on a customer’s property.",
     whoH: "Who the controller is",
     who1: "The controller for personal data you send to this website is Operiq AS. Organisation number 927 212 056. Email",
-    who2: "Location: Oslo.",
+    businessAddress: "Business address",
+    postalAddress: "Postal address",
     whatH: "What we process",
     whatP: "When you use the form or write to us, we may receive:",
     what: ["name, email and phone", "company name", "the address of the building the enquiry concerns", "what you write about the need, for example a number of cameras"],

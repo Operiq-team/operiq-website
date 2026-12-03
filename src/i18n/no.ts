@@ -13,13 +13,13 @@ export const no = {
   illustration: "Illustrasjon",
   illustrationPhoto: "Illustrasjonsfoto",
   youGet: "Du får",
-  coverageLine: "Basert i Oslo, leverer i hele landet",
+  coverageLine: "Leverer i hele landet",
   ogAlt: "Operiq – kameraovervåkning for næringsbygg",
   jsonService: "Kameraovervåkning for næringsbygg",
   jsonServiceType: "Kameraovervåkning",
   jsonIdName: "Organisasjonsnummer",
   jsonDescription:
-    "Operiq prosjekterer og monterer kameraovervåkning for næringsbygg. Du eier anlegget. Opptak lagres lokalt. Basert i Oslo, leverer i hele landet.",
+    "Operiq prosjekterer og monterer kameraovervåkning for næringsbygg. Du eier anlegget. Opptak lagres lokalt. Karl Johans gate 11, Oslo. Leverer i hele landet.",
   ctaShort: "Uforpliktende befaring",
   nav: {
     commercial: "Næringsbygg",
@@ -39,7 +39,7 @@ export const no = {
   home: {
     title: "Intelligent overvåkning for næringsbygg – Operiq",
     description:
-      "Kameraovervåkning for næringsbygg og eiendomsporteføljer. Du eier anlegget. Opptak lagres lokalt. Operiq prosjekterer og monterer. Basert i Oslo, leverer i hele landet.",
+      "Kameraovervåkning for næringsbygg og eiendomsporteføljer. Du eier anlegget. Opptak lagres lokalt. Operiq prosjekterer og monterer. Karl Johans gate 11, Oslo. Leverer i hele landet.",
     pill: "Kameraovervåkning for næringsbygg og eiendomsporteføljer",
     h1a: "Intelligent overvåkning.",
     h1b: "Du eier den.",
@@ -428,7 +428,7 @@ export const no = {
   },
   about: {
     title: "Om oss – Operiq",
-    description: "Operiq Secure (Operiq AS, org.nr 927 212 056) leverer kameraovervåkning for næringsbygg og butikk. Basert i Oslo, leverer i hele landet.",
+    description: "Operiq Secure (Operiq AS, org.nr 927 212 056) leverer kameraovervåkning for næringsbygg og butikk. Karl Johans gate 11, Oslo. Leverer i hele landet.",
     kicker: "Selskapet",
     h: "Om Operiq",
     lead: "Operiq kombinerer erfaring fra teknisk eiendomsdrift, nettverksinfrastruktur og kameraovervåkning.",
@@ -447,7 +447,7 @@ export const no = {
   },
   contact: {
     title: "Kontakt – Operiq",
-    description: "Be om uforpliktende befaring av kameraovervåkning. E-post post@operiq.no. Telefon +47 919 94 544. Basert i Oslo, leverer i hele landet.",
+    description: "Be om uforpliktende befaring av kameraovervåkning. E-post post@operiq.no. Telefon +47 919 94 544. Karl Johans gate 11, Oslo. Leverer i hele landet.",
     kicker: "Kontakt",
     h: "Be om vurdering av kameraovervåkning",
     lead: "Enten dere vurderer et nytt kameraanlegg eller ønsker å forbedre en eksisterende løsning, fortell oss litt om eiendommen og behovet.",
@@ -486,7 +486,8 @@ export const no = {
     lead: "Denne erklæringen gjelder operiq.no: skjemaet og e-post du sender til oss. Den gjelder ikke kameraopptak på en kundes eiendom.",
     whoH: "Hvem som er behandlingsansvarlig",
     who1: "Behandlingsansvarlig for personopplysninger du sender til dette nettstedet, er Operiq AS. Organisasjonsnummer 927 212 056. E-post",
-    who2: "Sted: Oslo.",
+    businessAddress: "Forretningsadresse",
+    postalAddress: "Postadresse",
     whatH: "Hva vi behandler",
     whatP: "Når du bruker skjemaet eller skriver til oss, kan vi få:",
     what: ["navn, e-post og telefon", "firmanavn", "adresse til bygget henvendelsen gjelder", "det du skriver om behovet, for eksempel antall kameraer"],

@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { TURNSTILE_ACTION } from "../../lib/turnstile.js";
-import { site } from "../../site";
+import { businessAddressLine, site } from "../../site";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
@@ -18,7 +18,7 @@ const tel = site.phone.replace(/\s/g, "");
       <aside class="contact-aside">
         <h2>{t.direct}</h2>
         <p>{t.email}<br /><a href={`mailto:${site.email}`} data-track="email_click" translate="no">{site.email}</a></p>
-        <p>{t.place}<br />{ui(locale).coverageLine}</p>
+        <p>{t.place}<br /><span translate="no">{businessAddressLine()}</span></p>
         <p>{t.phone}<br /><a href={`tel:${tel}`} data-track="phone_click" translate="no">{site.phone}</a></p>
         {t.aside ? <p>{t.aside}</p> : null}
       </aside>

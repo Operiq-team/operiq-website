@@ -16,10 +16,29 @@ export const site = {
   city: "Oslo",
   url: "https://operiq.no",
   locale: "nb_NO",
-  /** Basert i Oslo. Leveranse kan skje i hele Norge. Ingen gateadresse. */
-  coverage: "Basert i Oslo, leverer i hele landet",
+  /**
+   * Forretningsadresse. Postadresse (postalAddress) vises bare på personvernsiden,
+   * aldri som kontor- eller forretningsadresse.
+   * Dekning er en egen setning: no «Leverer i hele landet», en «Delivering throughout Norway».
+   */
+  address: {
+    street: "Karl Johans gate 11",
+    postalCode: "0154",
+    locality: "Oslo",
+    country: "NO",
+  },
+  postalAddress: {
+    street: "Langelandveien 9",
+    postalCode: "3420",
+    locality: "Lierskogen",
+    country: "NO",
+  },
+  coverage: {
+    nb: "Leverer i hele landet",
+    en: "Delivering throughout Norway",
+  },
   description:
-    "Operiq prosjekterer og monterer kameraovervåkning for næringsbygg. Du eier anlegget. Opptak lagres lokalt. Basert i Oslo, leverer i hele landet.",
+    "Operiq prosjekterer og monterer kameraovervåkning for næringsbygg. Du eier anlegget. Opptak lagres lokalt. Karl Johans gate 11, Oslo. Leverer i hele landet.",
   /**
    * The form posts to /api/contact. Delivery uses Resend only when
    * RESEND_API_KEY, CONTACT_TO and CONTACT_FROM are set in the host.
@@ -34,6 +53,31 @@ export const site = {
 export function legalLineFor(locale: "nb" | "en" = "nb"): string {
   const label = locale === "en" ? "Org. no." : "org.nr";
   return `${site.legalName} · ${label} ${site.orgNr}`;
+}
+
+function formatStreetLine(address: { street: string; postalCode: string; locality: string }): string {
+  return `${address.street}, ${address.postalCode} ${address.locality}`;
+}
+
+/** Forretningsadresse, synlig i bunntekst, om oss, kontakt og kamera-info. */
+export function businessAddressLine(): string {
+  return formatStreetLine(site.address);
+}
+
+/** Postadresse. Bare personvernsiden. */
+export function postalAddressLine(): string {
+  return formatStreetLine(site.postalAddress);
+}
+
+/** Schema.org PostalAddress for forretningsadressen. Ikke postadressen. */
+export function businessPostalAddress(): Record<string, string> {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.locality,
+    addressCountry: site.address.country,
+  };
 }
 
 export const legalLine = legalLineFor("nb");
@@ -80,6 +124,7 @@ export function organizationJsonLd(): Record<string, unknown> {
       "@type": "Country",
       name: "Norway",
     },
+    address: businessPostalAddress(),
     identifier: {
       "@type": "PropertyValue",
       name: "Organisasjonsnummer",
