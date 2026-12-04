@@ -15,11 +15,11 @@ export const no = {
   youGet: "Du får",
   coverageLine: "Leverer i hele landet",
   ogAlt: "Operiq",
-  jsonService: "Kameraovervåkning for næringsbygg",
-  jsonServiceType: "Kameraovervåkning",
+  jsonService: "Kameraovervåking for virksomheter",
+  jsonServiceType: "Kameraovervåking",
   jsonIdName: "Organisasjonsnummer",
   jsonDescription:
-    "Operiq prosjekterer og monterer kameraovervåkning for næringsbygg. Du eier anlegget. Opptak lagres lokalt. Karl Johans gate 11, Oslo. Leverer i hele landet.",
+    "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Karl Johans gate 11, Oslo. Leverer i hele landet.",
   ctaShort: "Uforpliktende befaring",
   nav: {
     commercial: "Næringsbygg",

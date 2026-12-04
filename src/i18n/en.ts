@@ -17,11 +17,11 @@ export const en = {
   youGet: "You receive",
   coverageLine: "Delivering throughout Norway",
   ogAlt: "Operiq",
-  jsonService: "Camera surveillance for commercial buildings",
-  jsonServiceType: "Camera surveillance",
+  jsonService: "Surveillance systems",
+  jsonServiceType: "Surveillance systems",
   jsonIdName: "Organisation number",
   jsonDescription:
-    "Operiq designs and installs camera surveillance for commercial buildings. You own the system. Recordings are stored on site. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
+    "Operiq designs, installs and operates surveillance systems for businesses and public sector organisations. Karl Johans gate 11, Oslo. Delivering throughout Norway.",
   ctaShort: "Request an Assessment",
   nav: {
     commercial: "Buildings",
