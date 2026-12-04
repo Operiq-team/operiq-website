@@ -71,8 +71,8 @@ for (const file of files) {
 
   let scanned = html;
   for (const sentence of [
-    "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.",
-    "Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.",
+    "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
+    "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.",
   ]) {
     scanned = scanned.replaceAll(sentence, "");
   }
@@ -175,8 +175,8 @@ for (const file of files) {
   if (/hanwha/i.test(html)) {
     let rest = html;
     for (const sentence of [
-      "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.",
-      "Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.",
+      "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
+      "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.",
     ]) {
       rest = rest.replaceAll(sentence, "");
     }
@@ -593,7 +593,7 @@ if (/srcset="[^"]*sebastian[^"]*\d+w/.test(about) || /\/img\/preview\/sebastian/
 }
 if (!about.includes('alt="Sebastian Godtfredsen"')) fail("About portrait alt text is missing");
 if (!about.includes('draggable="false"')) fail("About portrait can be dragged");
-if (!about.includes("Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.")) {
+if (!about.includes("Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.")) {
   fail("About page is missing the partner line");
 }
 if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About page claims a Milestone partnership");
@@ -620,7 +620,7 @@ if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/
   fail("The portrait appears outside Om oss");
 }
 if (!englishAbout.includes('class="pv-form"') || englishAbout.includes('name="direction"')) fail("English about page form should drop the service choice");
-if (!englishAbout.includes("Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.")) {
+if (!englishAbout.includes("Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.")) {
   fail("English about page is missing the partner line");
 }
 if (/Milestone XProtect partner/i.test(englishAbout)) fail("English about page claims a Milestone partnership");
@@ -630,10 +630,10 @@ if (norwegianSecure.includes("Vi leverer også IT-infrastruktur for bedrifter:")
 if (englishSecure.includes("We also deliver IT infrastructure for businesses:")) {
   fail("English secure page still has the IT paragraph");
 }
-if (!norwegianSecure.includes("Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.")) {
+if (!norwegianSecure.includes("Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.")) {
   fail("Secure page is missing the partner line");
 }
-if (!englishSecure.includes("Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.")) {
+if (!englishSecure.includes("Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.")) {
   fail("English secure page is missing the partner line");
 }
 if (!norwegianSecure.includes(">Se referanseprosjekter<")) fail("Secure page is missing the project button");
