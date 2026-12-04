@@ -14,9 +14,9 @@
 import { copyFor } from "../../src/i18n/form-copy.js";
 import { submissionIsTooFast } from "../../src/lib/form-stamp.js";
 import { escapeHtml, parseInquiry } from "../../src/lib/inquiry.js";
-import { mailConfig, sendEnquiry } from "../../src/lib/mailer.js";
+import { mailConfig, mailTransport, sendEnquiry } from "../../src/lib/mailer.js";
 import { allowIp } from "../../src/lib/rate-limit.js";
-import { verifyTurnstile } from "../../src/lib/turnstile.js";
+import { formDeliveryPlan, PREVIEW_TEST_SUBJECT_PREFIX, requestHostname, verifyTurnstile } from "../../src/lib/turnstile.js";
 
 const PUBLIC_EMAIL = "post@operiq.no";
 
@@ -135,15 +135,21 @@ export async function onRequestPost(context) {
 
   const remoteip = request.headers.get("cf-connecting-ip")?.trim() || "";
   const token = textField(payload, "cf-turnstile-response");
+  const host = requestHostname(request);
+  const secret = env?.TURNSTILE_SECRET_KEY;
+  const plan = formDeliveryPlan({ secret, requestHost: host, env });
+  if (plan.mode === "refuse") return fail(html, copy, locale, 403, copy.errTurnstile);
   const verdict = context.verifyTurnstile
     ? await context.verifyTurnstile({ token, remoteip })
     : await verifyTurnstile({
         token,
-        secret: env?.TURNSTILE_SECRET_KEY,
+        secret,
         remoteip,
+        expectedHostname: host,
         fetchImpl: context.turnstileFetch || globalThis.fetch,
       });
   if (!verdict?.ok) return fail(html, copy, locale, 403, copy.errTurnstile);
+  if (plan.mode === "simulate") return json({ ok: true, delivered: true, simulated: true }, 200);
 
   const allowed = await allowIp(clientIp(request), {
     limiter: context.limiter,
@@ -151,7 +157,8 @@ export async function onRequestPost(context) {
   });
   if (!allowed) return fail(html, copy, locale, 429, copy.errRate);
 
-  const config = mailConfig(env);
+  const preview = plan.mode === "preview-test";
+  const config = preview ? mailTransport(env) : mailConfig(env);
   if (!config) return fail(html, copy, locale, 503, copy.errUnavailable);
 
   try {
@@ -159,6 +166,8 @@ export async function onRequestPost(context) {
       config,
       inquiry: parsed.value,
       locale,
+      to: preview ? plan.to : undefined,
+      subjectPrefix: preview ? PREVIEW_TEST_SUBJECT_PREFIX : "",
       fetchImpl: context.fetchImpl || globalThis.fetch,
     });
     if (!sent.ok) return fail(html, copy, locale, 502, copy.errSend);

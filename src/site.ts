@@ -44,7 +44,10 @@ export const site = {
    * Do not put those values in the repo. Without them the endpoint returns 503.
    */
   contactMode: "server" as const,
-  /** Public Turnstile site key. The secret is TURNSTILE_SECRET_KEY in Pages, not here. */
+  /**
+   * Production Turnstile site key. Pages builds use PUBLIC_TURNSTILE_SITE_KEY
+   * via resolveTurnstileSiteKey(). The secret is TURNSTILE_SECRET_KEY, not here.
+   */
   turnstileSiteKey: "0x4AAAAAAGKqOVUuNIkKxLIa",
   turnstilePrivacyUrl: "https://www.cloudflare.com/turnstile-privacy-policy/",
 };

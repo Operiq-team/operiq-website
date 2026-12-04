@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale, type PageId } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import Band from "./Band.astro";
 import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
@@ -13,11 +12,6 @@ const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
 const contactHref = pathFor(locale, "contact");
 const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
-const bands = [
-  { name: "fasade-hjorne", position: "50% 40%" },
-  { name: "kamera-detalj", position: "" },
-  { name: "kameranett", position: "" },
-] as const;
 ---
 
 <Base
@@ -49,10 +43,54 @@ const bands = [
       ))}
     </section>
 
-    <section class="pv-band">
-      {bands.map((band, index) => (
-        <Band name={band.name} caption={copy.secureCaps[index]} position={band.position || undefined} />
-      ))}
+    <section class="pv-refs">
+      <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
+      <article class="pv-ref pv-ref-lead" id="kirkeristen">
+        <div class="pv-ref-text">
+          <h3>{copy.kirkTitle}</h3>
+          <p class="pv-ref-kicker">{copy.kirkKicker}</p>
+          <p class="pv-ref-client">{copy.kirkClient}</p>
+          <div class="pv-ref-body">
+            {copy.kirkParas.map((para) => <p>{para}</p>)}
+          </div>
+        </div>
+        <figure class="pv-ref-photo">
+          <!-- Operiq's own night photograph of Kirkeristen, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
+          <img
+            src="/img/kirkeristen-natt-1448.webp"
+            srcset="/img/kirkeristen-natt-480.webp 480w, /img/kirkeristen-natt-800.webp 800w, /img/kirkeristen-natt-1200.webp 1200w, /img/kirkeristen-natt-1448.webp 1448w"
+            sizes="(min-width: 821px) min(640px, 40vw), calc(100vw - 2.5rem)"
+            width="1448"
+            height="1086"
+            alt={copy.kirkAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </article>
+      <article class="pv-ref pv-ref-lead" id="hegdehaugsveien">
+        <div class="pv-ref-text">
+          <h3>{copy.hegdeTitle}</h3>
+          <p class="pv-ref-kicker">{copy.hegdeKicker}</p>
+          <div class="pv-ref-body">
+            {copy.hegdeParas.map((para) => <p>{para}</p>)}
+          </div>
+        </div>
+        <figure class="pv-ref-photo">
+          <!-- Operiq's edited photograph of Hegdehaugsveien 36, 1448×1086, already 4:3. Full frame, no crop. Credit sits under the image. -->
+          <img
+            src="/img/hegdehaugsveien-36-1448.webp"
+            srcset="/img/hegdehaugsveien-36-480.webp 480w, /img/hegdehaugsveien-36-800.webp 800w, /img/hegdehaugsveien-36-1200.webp 1200w, /img/hegdehaugsveien-36-1448.webp 1448w"
+            sizes="(min-width: 821px) min(640px, 40vw), calc(100vw - 2.5rem)"
+            width="1448"
+            height="1086"
+            alt={copy.hegdeAlt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="pv-ref-credit">{locale === "en" ? <>Original photo by <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitally edited. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></> : <>Originalfoto av <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitalt bearbeidet. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></>}</figcaption>
+        </figure>
+      </article>
     </section>
 
     <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
@@ -63,50 +101,6 @@ const bands = [
         ))}
       </div>
     </nav>
-
-    <section class="pv-refs">
-      <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
-      <article class="pv-ref pv-ref-lead" id="kirkeristen">
-        <div class="pv-ref-text">
-          <h3>{copy.kirkTitle}</h3>
-          <div class="pv-ref-copy">
-            <p class="pv-ref-kicker">{copy.kirkKicker}</p>
-            <p>{copy.kirk}</p>
-          </div>
-        </div>
-        <figure class="pv-ref-photo">
-          <!--
-            Placeholder until Fredrik Hansson approves the Kirkeristen photo.
-            The approved files stay in the repo: public/img/kirkeristen-buegang-{480,800,1200,1600}.webp.
-            To restore them, point src and srcset back at those files, remove this caption,
-            and set kirkAlt in src/i18n/preview.ts back to the Kirkeristen walkway sentences.
-            TODO: Foto: Fredrik Hansson. Do not render that credit until permission is confirmed.
-            This placeholder is not an Operiq installation and not Kirkeristen.
-            Photo: Bernard Hermant, Unsplash.
-            https://unsplash.com/photos/white-and-black-dome-security-camera-Xm3SPoOvNXs
-            License: Unsplash License, https://unsplash.com/license/ — free for commercial use, attribution not required.
-            Source file is 6000×4000 (3:2). Crop, from that file: left 2137, top 1739, width 1728, height 1296.
-            That is a 4:3 frame centred on the dome. No darkening, no colour filter. WebP.
-          -->
-          <img
-            src="/img/dome-camera-1600.webp"
-            srcset="/img/dome-camera-480.webp 480w, /img/dome-camera-800.webp 800w, /img/dome-camera-1200.webp 1200w, /img/dome-camera-1600.webp 1600w"
-            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
-            width="1600"
-            height="1200"
-            alt={copy.kirkAlt}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>{copy.kirkCaption}</figcaption>
-        </figure>
-      </article>
-      <article class="pv-ref" id="hegdehaugsveien">
-        <h3>{copy.hegdeTitle}</h3>
-        <p class="pv-ref-kicker">{copy.hegdeKicker}</p>
-        <p>{copy.hegde}</p>
-      </article>
-    </section>
 
     <section class="pv-cred">
       <p>{copy.cred}</p>

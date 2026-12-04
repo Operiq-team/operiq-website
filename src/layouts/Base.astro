@@ -274,7 +274,15 @@ const jsonLd = JSON.stringify({
       function formMessage(form: HTMLFormElement, kind: "success" | "error") {
         const status = form.querySelector(".pv-form-status");
         if (!status) return;
-        status.textContent = kind === "success" ? form.dataset.success || "" : form.dataset.error || "";
+        const text = kind === "success" ? form.dataset.success || "" : form.dataset.error || "";
+        status.textContent = kind === "error" ? withEnquiryAddress(form, text) : text;
+      }
+
+      function withEnquiryAddress(form: HTMLFormElement, text: string) {
+        if (text.includes("post@operiq.no")) return text;
+        return form.dataset.locale === "en"
+          ? `${text} Or write to post@operiq.no.`
+          : `${text} Eller skriv til post@operiq.no.`;
       }
 
       function showSentQuery() {
@@ -309,6 +317,104 @@ const jsonLd = JSON.stringify({
         return ok;
       }
 
+      type TurnstileApi = {
+        render: (el: HTMLElement, options: Record<string, string>) => string;
+        reset: (id?: string) => void;
+        remove: (id: string) => void;
+      };
+
+      function turnstileApi() {
+        return (window as Window & { turnstile?: TurnstileApi }).turnstile;
+      }
+
+      function clearTurnstileToken(form: HTMLFormElement) {
+        const spent = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+        if (spent) spent.value = "";
+      }
+
+      function resetTurnstile(form: HTMLFormElement) {
+        clearTurnstileToken(form);
+        const api = turnstileApi();
+        const widget = form.querySelector<HTMLElement>(".cf-turnstile");
+        if (!api || !widget) return;
+        const id = widget.dataset.widgetId;
+        try {
+          if (id) api.reset(id);
+          else api.reset();
+        } catch {
+          if (id) {
+            try {
+              api.remove(id);
+            } catch {
+              /* The next page load renders a new widget. */
+            }
+          }
+          delete widget.dataset.widgetId;
+          mountTurnstile();
+        }
+      }
+
+      function mountTurnstile() {
+        const api = turnstileApi();
+        if (!api) return;
+        for (const widget of document.querySelectorAll<HTMLElement>(".cf-turnstile")) {
+          if (widget.dataset.widgetId || widget.dataset.mounting === "1" || !widget.dataset.sitekey) continue;
+          if (widget.querySelector("iframe")) continue;
+          widget.dataset.mounting = "1";
+          try {
+            widget.dataset.widgetId = api.render(widget, {
+              sitekey: widget.dataset.sitekey,
+              theme: "dark",
+              appearance: widget.dataset.appearance || "interaction-only",
+              language: widget.dataset.language || "no",
+              action: widget.dataset.action || "contact",
+              "response-field-name": "cf-turnstile-response",
+              "refresh-expired": "auto",
+            });
+          } catch {
+            /* Leave the container for the next page load. */
+          } finally {
+            delete widget.dataset.mounting;
+          }
+        }
+      }
+
+      function ensureTurnstile() {
+        const api = turnstileApi();
+        if (api) {
+          mountTurnstile();
+          return;
+        }
+        if (document.querySelector("script[data-operiq-turnstile]")) return;
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.dataset.operiqTurnstile = "1";
+        script.addEventListener("load", () => mountTurnstile());
+        document.head.appendChild(script);
+      }
+
+      function prepareForms() {
+        for (const form of document.querySelectorAll<HTMLFormElement>(".pv-form")) {
+          const rendered = form.querySelector<HTMLInputElement>('input[name="renderedAt"]');
+          if (rendered && !rendered.value) rendered.value = String(Date.now());
+          const stamp = form.querySelector<HTMLInputElement>('input[name="formStamp"]');
+          if (!stamp || stamp.value || stamp.dataset.pending === "1") continue;
+          stamp.dataset.pending = "1";
+          fetch("/api/contact-stamp", { method: "POST", headers: { accept: "application/json" } })
+            .then((response) => response.json())
+            .then((body) => {
+              if (typeof body?.stamp === "string") stamp.value = body.stamp;
+            })
+            .catch(() => {
+              /* Turnstile still has to pass before any email is sent. */
+            })
+            .finally(() => {
+              delete stamp.dataset.pending;
+            });
+        }
+      }
+
       function onFormSubmit(event: Event) {
         const form = event.target;
         if (!(form instanceof HTMLFormElement) || !form.classList.contains("pv-form")) return;
@@ -327,6 +433,9 @@ const jsonLd = JSON.stringify({
           email: String(data.email || ""),
           message: String(data.message || ""),
           website: String(data.website || ""),
+          renderedAt: String(data.renderedAt || ""),
+          formStamp: String(data.formStamp || ""),
+          "cf-turnstile-response": String(data["cf-turnstile-response"] || ""),
         };
         if (fields.website.trim()) {
           formMessage(form, "success");
@@ -340,15 +449,20 @@ const jsonLd = JSON.stringify({
         })
           .then(async (response) => {
             const body = await response.json().catch(() => ({}));
-            if (response.ok && (body.delivered === true || body.ok === true)) {
+            if (response.ok && body.delivered === true) {
               form.reset();
+              const rendered = form.querySelector<HTMLInputElement>('input[name="renderedAt"]');
+              if (rendered) rendered.value = String(Date.now());
+              resetTurnstile(form);
               formMessage(form, "success");
               return;
             }
-            if (status && typeof body.error === "string" && body.error) status.textContent = body.error;
+            resetTurnstile(form);
+            if (status && typeof body.error === "string" && body.error) status.textContent = withEnquiryAddress(form, body.error);
             else formMessage(form, "error");
           })
           .catch(() => {
+            resetTurnstile(form);
             formMessage(form, "error");
           })
           .finally(() => {
@@ -359,8 +473,27 @@ const jsonLd = JSON.stringify({
       if (!forms.__operiqFormBound) {
         forms.__operiqFormBound = true;
         document.addEventListener("submit", onFormSubmit, true);
-        document.addEventListener("astro:page-load", showSentQuery);
+        document.addEventListener("astro:page-load", () => {
+          prepareForms();
+          ensureTurnstile();
+          showSentQuery();
+        });
+        document.addEventListener("astro:before-swap", () => {
+          const api = turnstileApi();
+          for (const widget of document.querySelectorAll<HTMLElement>(".cf-turnstile")) {
+            const id = widget.dataset.widgetId;
+            delete widget.dataset.widgetId;
+            if (!api || !id) continue;
+            try {
+              api.remove(id);
+            } catch {
+              /* The outgoing page is about to be replaced. */
+            }
+          }
+        });
       }
+      prepareForms();
+      ensureTurnstile();
       showSentQuery();
     </script>
     <script is:inline defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e675b8c5b70d4733818cde323125ff9a"}'></script>
