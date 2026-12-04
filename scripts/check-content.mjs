@@ -207,7 +207,7 @@ for (const snippet of requiredInSite) {
 if (home.includes('href="/drift/"')) fail("Home still links to Drift");
 if (!home.includes('href="/secure/"')) fail("Home is missing the camera choice");
 if (!home.includes('href="/secure/#referanser"')) fail("Home is missing the reference choice");
-if (!home.includes("<title>Operiq – Kameraanlegg for næringsbygg og butikkjeder</title>")) {
+if (!home.includes("<title>Operiq – Overvåkingssystemer</title>")) {
   fail("Home title is wrong");
 }
 if (!home.includes('property="og:title" content="Operiq – Kameraanlegg for næringsbygg og butikkjeder"')) {
@@ -411,10 +411,10 @@ if (!englishHome.includes('href="/en/secure/#projects"')) fail("English home is 
 if (!englishHome.includes("<title>Operiq – Surveillance systems</title>")) {
   fail("English home title is wrong");
 }
-if (!englishHome.includes('property="og:title" content="Operiq – Video surveillance systems for commercial properties and retail chains"')) {
+if (!englishHome.includes('property="og:title" content="Operiq – Surveillance systems for commercial properties and retail chains"')) {
   fail("English home Open Graph title changed");
 }
-if (!englishHome.includes('name="twitter:title" content="Operiq – Video surveillance systems for commercial properties and retail chains"')) {
+if (!englishHome.includes('name="twitter:title" content="Operiq – Surveillance systems for commercial properties and retail chains"')) {
   fail("English home Twitter title is wrong");
 }
 if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
@@ -456,7 +456,7 @@ for (const [name, html] of [
 ]) {
   if (!html.includes('name="direction"')) fail(`${name} is missing the contact form`);
 }
-if (!englishSecure.includes("Video surveillance systems for commercial properties and retail chains")) {
+if (!englishSecure.includes("Surveillance systems for commercial properties and retail chains")) {
   fail("English secure page is missing the hero line");
 }
 if (!englishSecure.includes("What do you need the footage to show when you investigate an incident?")) {
@@ -467,7 +467,7 @@ if (!englishSecure.includes('href="mailto:post@operiq.no?subject=Invitation%20to
   fail("English secure page tender link is wrong");
 }
 if (!englishSecure.includes('href="#kontakt"')) fail("English secure page project link does not go to the contact section");
-if (!englishSecure.includes("Operiq is responsible for the design, installation and ongoing operation of the video surveillance system at Kirkeristen in central Oslo.")) {
+if (!englishSecure.includes("Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen in central Oslo.")) {
   fail("English secure page is missing the Kirkeristen sentence");
 }
 if (!englishSecure.includes("Camera traffic can be kept separate from other network traffic using virtual LANs (VLANs).")) {
@@ -476,10 +476,10 @@ if (!englishSecure.includes("Camera traffic can be kept separate from other netw
 if (!englishSecure.includes("With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and delivers video surveillance systems for commercial properties, shopping centres and retail chains. We choose cameras and software from a range of manufacturers based on what you need to capture, what you can reuse and the total cost of ownership. We can also operate and maintain the system after handover.")) {
+if (!englishSecure.includes("Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We choose cameras and software from a range of manufacturers based on what you need to capture, what you can reuse and the total cost of ownership. We can also operate and maintain the system after handover.")) {
   fail("English secure page is missing the new introduction");
 }
-if (!englishSecure.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete video surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
+if (!englishSecure.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
 }
 if (!englishSecure.includes("A dedicated project manager is your point of contact from the initial site survey through to handover.")) {
@@ -625,14 +625,14 @@ if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About
 if (/drifts - og/.test(about)) fail("About page has a spaced hyphen in drifts- og");
 if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (!englishAbout.includes("About Operiq")) fail("English about page is missing the heading");
-if (!englishAbout.includes("Through Operiq Secure, we take responsibility for the complete video surveillance system.")) {
+if (!englishAbout.includes("Through Operiq Secure, we take responsibility for the complete surveillance system.")) {
   fail("English about page is missing the Secure paragraph");
 }
 const englishAboutForm = englishAbout.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
 if (englishAboutForm.indexOf(">Video surveillance<") < 0 || englishAboutForm.indexOf(">Video surveillance<") > englishAboutForm.indexOf(">Property operations<")) {
   fail("English about form should list Video surveillance before Property operations");
 }
-if (!englishAbout.includes("Operiq designs and delivers video surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover.")) {
+if (!englishAbout.includes("Operiq designs and delivers surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover.")) {
   fail("English about page is missing the opening paragraph");
 }
 if (!englishAbout.includes("Managing Director Sebastian Godtfredsen holds the Milestone XProtect Certified Design Engineer (XCDE) certification.")) {
@@ -696,7 +696,7 @@ if (!englishPrivacy.includes("The site uses Cloudflare Web Analytics, which does
 if (englishPrivacy.includes("no analytics tool")) fail("English privacy page still says the site has no analytics");
 const englishContact = await readFile(path.join(dist, "en", "contact", "index.html"), "utf8");
 if (!englishContact.includes("Contact Operiq")) fail("English contact headline is missing");
-if (!englishContact.includes("Are you planning a new video surveillance system, an upgrade or a property operations project?")) {
+if (!englishContact.includes("Are you planning a new surveillance system, an upgrade or a property operations project?")) {
   fail("English contact page is missing the approved subtitle");
 }
 if ((englishContact.match(/class="pv-form"/g) || []).length !== 1) fail("English contact page must show the shared form once");
