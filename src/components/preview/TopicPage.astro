@@ -22,6 +22,7 @@ const pageId: Record<Props["topic"], PageId> = {
 const columns = "columns" in page ? page.columns : undefined;
 const overview = "overview" in page ? page.overview : undefined;
 const example = "example" in page ? page.example : undefined;
+const project = "project" in page ? page.project : undefined;
 ---
 
 <Base title={page.title} description={page.description} path={pathFor(locale, pageId[topic])} locale={locale} bare>
@@ -55,7 +56,11 @@ const example = "example" in page ? page.example : undefined;
       }
       {example && <p>{example}</p>}
       <p class="pv-topic-act"><a class="pv-btn" href="#kontakt">{page.cta}</a></p>
-      <p><a class="pv-textlink" href={pathFor(locale, "secureHome")}>{copy.backToSecure}</a></p>
+      <p>
+        <a class="pv-textlink" href={project ? project.href : pathFor(locale, "secureHome")}>
+          {project ? project.label : copy.backToSecure}
+        </a>
+      </p>
     </article>
     <SiteEnd locale={locale} />
   </div>

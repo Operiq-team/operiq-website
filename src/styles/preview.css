@@ -484,6 +484,9 @@ figcaption.pv-ref-credit {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
+.pv-ref-credit a[rel="license"] {
+  white-space: nowrap;
+}
 @media (min-width: 821px) {
   .pv-ref-lead:has(img) {
     display: grid;

@@ -48,7 +48,6 @@ const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
       <article class="pv-ref pv-ref-lead" id="kirkeristen">
         <div class="pv-ref-text">
           <h3>{copy.kirkTitle}</h3>
-          <p class="pv-ref-kicker">{copy.kirkKicker}</p>
           <p class="pv-ref-client">{copy.kirkClient}</p>
           <div class="pv-ref-body">
             {copy.kirkParas.map((para) => <p>{para}</p>)}
@@ -88,7 +87,7 @@ const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
             loading="lazy"
             decoding="async"
           />
-          <figcaption class="pv-ref-credit">{locale === "en" ? <>Original photo by <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitally edited. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></> : <>Originalfoto av <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitalt bearbeidet. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></>}</figcaption>
+          <figcaption class="pv-ref-credit">{locale === "en" ? <>Original photo by <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Cropped and colour tones adjusted. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></> : <>Originalfoto av <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Beskåret og fargetoner justert. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></>}</figcaption>
         </figure>
       </article>
     </section>

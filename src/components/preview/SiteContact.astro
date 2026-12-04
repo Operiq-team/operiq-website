@@ -8,9 +8,11 @@ import { resolveTurnstileSiteKey } from "../../lib/turnstile-site-key.js";
 
 interface Props {
   locale?: Locale;
+  /** Contact pages keep the address in the footer, not under the form. */
+  details?: boolean;
 }
 
-const { locale = "nb" } = Astro.props;
+const { locale = "nb", details = true } = Astro.props;
 const copy = preview(locale);
 const turnstileSiteKey = resolveTurnstileSiteKey();
 ---
@@ -65,7 +67,13 @@ const turnstileSiteKey = resolveTurnstileSiteKey();
   <button class="pv-btn" type="submit">{copy.formSend}</button>
   <p class="pv-form-status" role="status"></p>
 </form>
-<p class="pv-mail">
-  <EmailAddress />
-</p>
-<p class="pv-address" translate="no">{businessAddressLine()}</p>
+{
+  details && (
+    <>
+      <p class="pv-mail">
+        <EmailAddress />
+      </p>
+      <p class="pv-address" translate="no">{businessAddressLine()}</p>
+    </>
+  )
+}
