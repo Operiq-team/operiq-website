@@ -117,20 +117,28 @@ function current(href: string) {
     for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")) retarget(link);
   }
 
-  let langBoxes: Array<{ link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
+  let barBoxes: Array<{ index: number; link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
 
-  function rememberLangBoxes() {
-    const next = [...document.querySelectorAll<HTMLAnchorElement>(".lang-switch a")].map((link) => {
+  function barAnchors() {
+    return [...document.querySelectorAll<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a")];
+  }
+
+  function rememberBar() {
+    const links = barAnchors();
+    const next = links.map((link, index) => {
       const rect = link.getBoundingClientRect();
-      return { link, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      return { index, link, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
     });
-    if (next.length === 0 || next.some((box) => box.right - box.left < 2)) return;
-    langBoxes = next;
+    if (next.length === 0 || next.some((box) => box.right - box.left < 2 || box.bottom - box.top < 2)) return;
+    barBoxes = next;
   }
 
   /** During a page fade the real links are not hit targets. The bar does not move, so the last box still matches. */
-  function langLinkAt(x: number, y: number) {
-    return langBoxes.find((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)?.link;
+  function barLinkAt(x: number, y: number) {
+    const box = barBoxes.find((item) => x >= item.left && x <= item.right && y >= item.top && y <= item.bottom);
+    if (!box) return;
+    if (box.link.isConnected) return box.link;
+    return barAnchors()[box.index];
   }
 
   let scrollFrame = 0;
@@ -189,7 +197,7 @@ function current(href: string) {
 
   if (!bound.__operiqLangBound) {
     bound.__operiqLangBound = true;
-    document.addEventListener("pointerdown", rememberLangBoxes, true);
+    document.addEventListener("pointerdown", rememberBar, true);
     window.addEventListener("wheel", cancelScroll, { passive: true });
     window.addEventListener("touchstart", cancelScroll, { passive: true });
     document.addEventListener(
@@ -232,24 +240,45 @@ function current(href: string) {
       "click",
       (event) => {
         const target = event.target;
-        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".lang-switch a") : null;
-        const link = direct || (document.documentElement.dataset.vt ? langLinkAt(event.clientX, event.clientY) : undefined);
+        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a") : null;
+        const link = direct || (document.documentElement.dataset.vt ? barLinkAt(event.clientX, event.clientY) : undefined);
         if (!link) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        retarget(link);
+        if (link.closest(".lang-switch")) {
+          retarget(link);
+          event.preventDefault();
+          event.stopPropagation();
+          navigate(link.href);
+          return;
+        }
+        if (direct) return;
+        let url: URL;
+        try {
+          url = new URL(link.href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin) return;
         event.preventDefault();
         event.stopPropagation();
-        navigate(link.href);
+        const same = url.pathname.replace(/\/+$/, "") === location.pathname.replace(/\/+$/, "");
+        if (same && url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)))) {
+          scrollToHash(url.hash);
+          return;
+        }
+        navigate(url.href);
       },
       true,
     );
     document.addEventListener("astro:page-load", () => {
       syncLangLinks();
       syncBar();
+      rememberBar();
     });
     document.addEventListener("astro:after-swap", () => {
       syncLangLinks();
       syncBar();
+      rememberBar();
     });
     window.addEventListener("hashchange", syncLangLinks);
     let frame = 0;
@@ -273,5 +302,5 @@ function current(href: string) {
   }
   syncLangLinks();
   syncBar();
-  rememberLangBoxes();
+  rememberBar();
 </script>
