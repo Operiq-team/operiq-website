@@ -1,5 +1,9 @@
 # Old addresses that are not pages on the new site.
 # /kontakt/ still exists. Trailing-slash addresses are handled by Pages.
+# The printed sign uses both the slash and slashless camera-info address.
+
+/kamera-info /kamera-info/ 301
+/en/camera-notice /en/camera-notice/ 301
 
 /kameraovervaking /secure/ 301
 /kameraovervaking/ /secure/ 301

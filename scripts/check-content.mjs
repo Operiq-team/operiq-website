@@ -82,6 +82,15 @@ for (const file of files) {
       "",
     );
   }
+  if (rel === path.join("kamera-info", "index.html") || rel === path.join("en", "camera-notice", "index.html")) {
+    scanned = scanned.replaceAll("Fauna Kirkeristen AS", "");
+  }
+  const emails = html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
+  const signPage = rel === path.join("kamera-info", "index.html") || rel === path.join("en", "camera-notice", "index.html");
+  for (const email of emails) {
+    const allowed = email === "post@operiq.no" || (signPage && email === "kirkeristen@operiq.no");
+    if (!allowed) fail(`${rel} has an unexpected email ${email}`);
+  }
   for (const pattern of forbidden) {
     if (pattern.test(scanned)) fail(`${rel} matches ${pattern}`);
   }
@@ -229,13 +238,14 @@ if (/\/img\/preview\/sebastian/.test(home)) fail("Home still shows the portrait"
 const butikk = await readFile(path.join(dist, "butikk/index.html"), "utf8");
 const about = await readFile(path.join(dist, "om-oss/index.html"), "utf8");
 if (!about.includes('class="pv-form"') || about.includes('name="direction"')) fail("About page form should keep the shared fields and drop the service choice");
-const signEarly = await readFile(path.join(dist, "kamera-info/index.html"), "utf8");
 for (const [name, html] of [
   ["Butikk", butikk],
   ["About", about],
-  ["Sign", signEarly],
 ]) {
   if (/kirkeristen|hegdehaug/i.test(html)) fail(`${name} names a reference outside the approved pages`);
+}
+if (/kirkeristen@/i.test(butikk) || /kirkeristen@/i.test(about)) {
+  fail("Kirkeristen mailbox appears outside the camera sign");
 }
 
 if (!about.includes("Sebastian Godtfredsen")) fail("About page is missing the founder");
@@ -290,29 +300,74 @@ if (!privacy.includes("Nettstedet bruker Cloudflare Web Analytics, som ikke bruk
 if (privacy.includes("ingen analyseverktøy")) fail("Privacy page still says the site has no analytics");
 
 const sign = await readFile(path.join(dist, "kamera-info/index.html"), "utf8");
-if (!sign.includes("ikke behandlingsansvarlig") && !sign.includes("Operiq er leverandør")) {
-  fail("Sign page must say Operiq is the supplier, not the controller");
-}
-if (!sign.includes("Den behandlingsansvarlige for eiendommen bestemmer formålet med overvåkningen, hvor lenge opptak lagres, og hvem som får tilgang.")) {
+if (!sign.includes("<h1>Informasjon om kameraovervåking</h1>")) fail("Sign page is missing the heading");
+if (!sign.includes("Kirkeristen, Oslo")) fail("Sign page is missing the property line");
+if (!sign.includes("Behandlingsansvarlig for kameraovervåkingen er Fauna Kirkeristen AS. Henvendelser til adressen under går til den behandlingsansvarlige.")) {
   fail("Sign page is missing the controller sentence");
 }
-if (sign.includes("Det er denne parten som bestemmer")) fail("Sign page still has the old controller sentence");
-if (!sign.includes("Har du spørsmål om et kameraopptak?")) fail("Sign page is missing the new heading");
-if (!sign.includes("Se etter navn og kontaktinformasjon på kameraskiltet ved eiendommen. Send spørsmål om opptak til den som står oppført som behandlingsansvarlig. Trenger du hjelp til å finne riktig kontakt, kan du skrive til")) {
-  fail("Sign page is missing the new introduction");
+if (!sign.includes(">Personvernkontakt<")) fail("Sign page is missing the privacy-contact heading");
+if (!sign.includes('href="mailto:kirkeristen@operiq.no"') || !sign.includes(">kirkeristen@operiq.no<")) {
+  fail("Sign page is missing the plain Kirkeristen mailbox");
 }
-if (!sign.includes('href="mailto:post@operiq.no"')) fail("Sign page is missing the enquiry mailto");
+if (!sign.includes("<h2>Dine rettigheter</h2>") || !sign.includes("Du har rett til innsyn i personopplysninger om deg selv. Du kan også be om sletting og protestere mot behandlingen.")) {
+  fail("Sign page is missing the access sentence");
+}
+if (!sign.includes("Kameraovervåkingen skal sikre bygningene og fellesarealene og bidra til å forebygge og oppklare hærverk, innbrudd og andre straffbare forhold.")) {
+  fail("Sign page is missing the purpose");
+}
+if (!sign.includes("Behandlingen bygger på Fauna Kirkeristen AS sin berettigede interesse i å sikre eiendommen, jf. personvernforordningen artikkel 6 nr. 1 bokstav f.")) {
+  fail("Sign page is missing the legal basis");
+}
+if (!sign.includes("Opptak slettes automatisk etter 7 dager. Opptak av en hendelse kan tas vare på i inntil 30 dager hvis det er sannsynlig at det skal utleveres til politiet.")) {
+  fail("Sign page is missing the retention text");
+}
+if (!sign.includes("Opptak utleveres bare til politiet i forbindelse med anmeldelse eller etterforskning.")) {
+  fail("Sign page is missing the recipients text");
+}
+if (!sign.includes('href="https://www.datatilsynet.no/"')) fail("Sign page is missing the Datatilsynet link");
+const signOrder = ["Formål", "Behandlingsgrunnlag", "Lagring og sletting", "Mottakere", "Dine rettigheter", "Klage"];
+if (signOrder.some((heading, index) => sign.indexOf(`>${heading}<`) === -1 || (index > 0 && sign.indexOf(`>${heading}<`) < sign.indexOf(`>${signOrder[index - 1]}<`)))) {
+  fail("Sign page privacy sections are out of order");
+}
+if (sign.includes("Velg eiendom") || sign.includes("<select")) fail("Sign page still offers a property chooser");
+if (sign.includes("Se etter navn og kontaktinformasjon på kameraskiltet") || sign.includes("Ønsker du innsyn i opptak der du selv er med")) {
+  fail("Sign page still tells visitors to use the sign or to give a time");
+}
+if (!sign.includes('href="mailto:post@operiq.no"')) fail("Sign page footer is missing post@operiq.no");
 if ((sign.match(/class="pv-form"/g) || []).length !== 0) fail("Sign page still has the sales form");
 if (!sign.includes('href="/kontakt/"')) fail("Sign menu does not link to the contact page");
-if (sign.includes("Finner du ikke behandlingsansvarlig, skriv til")) {
-  fail("Sign page repeats the introduction");
-}
 const englishSign = await readFile(path.join(dist, "en", "camera-notice", "index.html"), "utf8");
-if (!englishSign.includes("The data controller for the property determines the purpose of the surveillance, how long recordings are kept and who has access to them.")) {
+if (!englishSign.includes("<h1>Information about camera surveillance</h1>")) fail("English camera notice is missing the heading");
+if (!englishSign.includes("Kirkeristen, Oslo")) fail("English camera notice is missing the property line");
+if (!englishSign.includes("The controller for the camera surveillance is Fauna Kirkeristen AS. Enquiries to the address below go to the controller.")) {
   fail("English camera notice is missing the controller sentence");
 }
-if (englishSign.includes("That party decides why filming takes place")) {
-  fail("English camera notice still has the old controller sentence");
+if (!englishSign.includes(">Privacy contact<")) fail("English camera notice is missing the privacy-contact heading");
+if (!englishSign.includes('href="mailto:kirkeristen@operiq.no"') || !englishSign.includes(">kirkeristen@operiq.no<")) {
+  fail("English camera notice is missing the plain Kirkeristen mailbox");
+}
+if (!englishSign.includes("<h2>Your rights</h2>") || !englishSign.includes("You have the right to access your personal data. You can also ask for erasure and object to the processing.")) {
+  fail("English camera notice is missing the access sentence");
+}
+if (!englishSign.includes("The camera surveillance protects the buildings and common areas and helps prevent and investigate vandalism, burglary and other criminal offences.")) {
+  fail("English camera notice is missing the purpose");
+}
+if (!englishSign.includes("The processing is based on Fauna Kirkeristen AS&#39;s legitimate interest in protecting the property, under Article 6(1)(f) of the General Data Protection Regulation.")) {
+  fail("English camera notice is missing the legal basis");
+}
+if (!englishSign.includes("Recordings are deleted automatically after 7 days. Recordings of an incident may be kept for up to 30 days if they are likely to be handed over to the police.")) {
+  fail("English camera notice is missing the retention text");
+}
+if (!englishSign.includes("Recordings are only handed over to the police in connection with a report or investigation.")) {
+  fail("English camera notice is missing the recipients text");
+}
+if (!englishSign.includes('href="https://www.datatilsynet.no/en/"')) fail("English camera notice is missing the Datatilsynet link");
+const englishOrder = ["Purpose", "Legal basis", "Storage and deletion", "Recipients", "Your rights", "Complaints"];
+if (englishOrder.some((heading, index) => englishSign.indexOf(`>${heading}<`) === -1 || (index > 0 && englishSign.indexOf(`>${heading}<`) < englishSign.indexOf(`>${englishOrder[index - 1]}<`)))) {
+  fail("English camera notice privacy sections are out of order");
+}
+if (englishSign.includes("Do you want access to footage that includes you") || englishSign.includes("Check the surveillance sign")) {
+  fail("English camera notice still has the old access or sign text");
 }
 
 const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
@@ -334,7 +389,7 @@ if (/X-Robots-Tag:\s*noindex/i.test(catchAll)) {
 }
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
-for (const route of ["https://operiq.no/", "https://operiq.no/secure/", "https://operiq.no/en/secure/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
+for (const route of ["https://operiq.no/", "https://operiq.no/secure/", "https://operiq.no/en/secure/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/camera-notice/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
   if (!sitemap.includes(route)) fail(`Sitemap is missing ${route}`);
 }
 if (sitemap.includes("kameraovervaking") || sitemap.includes("camera-surveillance")) {
@@ -352,6 +407,8 @@ for (const rule of [
   "/en/camera-surveillance /en/secure/ 301",
   "/en/camera-surveillance/ /en/secure/ 301",
   "/en/camera-surveillance/index.html /en/secure/ 301",
+  "/kamera-info /kamera-info/ 301",
+  "/en/camera-notice /en/camera-notice/ 301",
 ]) {
   if (!redirects.includes(rule)) fail(`Redirect is missing ${rule}`);
 }
