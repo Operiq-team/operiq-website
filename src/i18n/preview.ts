@@ -5,45 +5,41 @@ export function preview(locale: Locale) {
   const en = locale === "en";
   return {
     homeTitle: en
-      ? "Operiq – Surveillance systems for commercial properties and retail chains"
-      : "Operiq – Kameraanlegg for næringsbygg og butikkjeder",
-    homeTabTitle: en ? "Operiq – Surveillance systems" : "Operiq – Overvåkingssystemer",
+      ? "Operiq – Surveillance systems"
+      : "Operiq – Kameraovervåking for virksomheter",
+    homeTabTitle: en ? "Operiq – Surveillance systems" : "Operiq – Kameraovervåking for virksomheter",
     homeDescription: en
-      ? "Design, installation and ongoing support for surveillance systems at commercial properties, shopping centres and retail chains."
-      : "Prosjektering, installasjon og drift av kameraanlegg for næringsbygg, kjøpesentre og butikkjeder.",
-    homeH: en
-      ? "Surveillance systems for commercial properties and retail chains"
-      : "Kameraanlegg for næringseiendom og butikkjeder",
+      ? "Operiq designs, installs and operates surveillance systems for businesses and public sector organisations. Our work ranges from individual installations to complex projects across multiple sites."
+      : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
+    homeH: en ? "Surveillance systems" : "Kameraovervåking for virksomheter",
     homeLead: en
-      ? "We design, install and support surveillance systems for individual properties and entire portfolios. We select equipment from a range of manufacturers based on what the footage needs to show, which existing components can be retained and the cost of owning and operating the system."
-      : "Vi prosjekterer, installerer og følger opp kameraanlegg for én eiendom eller en hel portefølje. Vi velger utstyr fra flere produsenter ut fra hva opptakene skal dokumentere, hva som kan brukes videre, og hva anlegget vil koste å eie og drifte.",
-    fieldSecureHeading: en ? "Surveillance systems" : "Kameraanlegg",
+      ? "Operiq designs, installs and operates surveillance systems for businesses and public sector organisations. Our work ranges from individual installations to complex projects across multiple sites."
+      : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
+    fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
-      ? "Design, installation and ongoing support for commercial properties, shopping centres and retail chains."
-      : "Prosjektering, installasjon og drift for næringsbygg, kjøpesentre og butikkjeder.",
+      ? "Design, installation and operation for businesses and public sector organisations."
+      : "Prosjektering, installasjon og drift for private og offentlige virksomheter.",
     fieldProjectsHeading: en ? "Selected projects" : "Referanseprosjekter",
     fieldProjectsText: en
       ? "Explore two surveillance projects in Oslo."
       : "Se hvordan vi har løst konkrete oppdrag i Oslo.",
     tenderLink: en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler",
-    menuSecure: en ? "Surveillance systems" : "Kameraanlegg",
+    menuSecure: en ? "Surveillance systems" : "Kameraovervåking",
     menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
     menuToggle: en ? "Menu" : "Meny",
 
     secureTitle: en
       ? "Surveillance system design and delivery – Operiq"
-      : "Prosjektering og levering av kameraanlegg – Operiq",
+      : "Systemer for kameraovervåking – Operiq",
     secureDescription: en
-      ? "Operiq designs and delivers surveillance systems for individual properties, shopping centres and organisations with multiple sites."
-      : "Operiq leverer kameraanlegg for enkelteiendommer, kjøpesentre og virksomheter med flere lokasjoner.",
-    secureHeading: en ? "Surveillance system design and delivery" : "Prosjektering og levering av kameraanlegg",
+      ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."
+      : "Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr? Det er utgangspunktet når vi prosjekterer et kamerasystem. Vi velger kameraer, nettverk og programvare fra flere produsenter og vurderer både investeringen og hva systemet vil koste å drifte.",
+    secureHeading: en ? "Surveillance system design and delivery" : "Systemer for kameraovervåking",
     secureLead: en
-      ? "Operiq designs and delivers surveillance systems for individual properties, shopping centres and organisations with multiple sites. We assess what the footage needs to show, which parts of the existing system can be retained and the cost of ownership over time."
-      : "Operiq leverer kameraanlegg for enkelteiendommer, kjøpesentre og virksomheter med flere lokasjoner. Vi vurderer hva opptakene skal dokumentere, hvilke deler av dagens anlegg som kan brukes videre, og hva løsningen vil koste å eie og drifte.",
-    secureSeg: en
-      ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
-      : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
+      ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."
+      : "Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr? Det er utgangspunktet når vi prosjekterer et kamerasystem. Vi velger kameraer, nettverk og programvare fra flere produsenter og vurderer både investeringen og hva systemet vil koste å drifte.",
+    secureSeg: en ? "" : "",
     secureCta: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     viewProjects: en ? "View selected projects" : "Se referanseprosjekter",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
@@ -53,38 +49,38 @@ export function preview(locale: Locale) {
     services: en
       ? [
           [
-            "Site surveys and system design",
-            "We select cameras, network equipment and software from a range of manufacturers to meet each project’s requirements. During the site survey we record what the footage needs to show. You receive a camera layout and the reasoning for placement, network and storage.",
+            "Site survey and design",
+            "During the site survey we record the areas the cameras need to cover, the lighting and the infrastructure on site. You receive a camera layout with the reasoning for placement, network and storage.",
           ],
           [
             "Installation and handover",
-            "A dedicated project manager is your point of contact from the initial site survey through to handover. We coordinate the installation, test that the cameras, network, recording equipment and video management software work together, and provide the documentation your team needs to operate the system.",
+            "One project manager follows the delivery from the site survey through to handover. We coordinate the installation, test that the cameras, recording and software work together, and hand over the documentation your team needs to operate the system.",
           ],
           [
             "Upgrades and expansion",
-            "If you operate several stores or properties, we can set a common standard for the surveillance systems and adapt each installation to the site. Service and maintenance can be covered by one agreement.",
+            "We assess which parts of the existing system can be retained and what should be upgraded. For organisations with several sites, we can prepare a common standard and plan the work in stages.",
           ],
           [
-            "Service and maintenance",
-            "With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked. Together, we agree on which parts of the system we will check, how often and how we will handle faults.",
+            "Operation and maintenance",
+            "Operiq can look after the surveillance system after handover. We agree which parts of the system we will operate, how often it will be checked, and how faults will be followed up.",
           ],
         ]
       : [
           [
             "Befaring og prosjektering",
-            "Vi velger kameraer, nettverk og programvare fra flere produsenter ut fra prosjektets krav. På befaringen kartlegger vi hva opptakene skal dokumentere. Dere får en kameraplan og en begrunnelse for plassering, nettverk og lagring.",
+            "På befaringen kartlegger vi områdene kameraene skal dekke, lysforholdene og infrastrukturen på stedet. Dere får en kameraplan med begrunnelse for plassering, nettverk og lagring.",
           ],
           [
             "Installasjon og overlevering",
-            "Dere har én prosjektleder å forholde dere til fra befaring til overlevering. Vi koordinerer installasjonen, tester at kameraer, nettverk, opptak og videohåndtering fungerer sammen, og leverer dokumentasjonen dere trenger for å drifte anlegget.",
+            "Én prosjektleder følger leveransen fra befaring til overlevering. Vi koordinerer installasjonen, tester at kameraer, opptak og programvare fungerer sammen, og overleverer dokumentasjonen dere trenger i driften.",
           ],
           [
             "Oppgradering og utvidelse",
-            "Har dere flere butikker eller eiendommer, kan vi utarbeide en felles standard for kameraanleggene og tilpasse hvert anlegg til stedet. Service og vedlikehold kan samles i én avtale.",
+            "Vi vurderer hvilke deler av det eksisterende systemet som kan brukes videre, og hva som bør oppgraderes. For virksomheter med flere lokasjoner kan vi utarbeide en felles standard og planlegge gjennomføringen i etapper.",
           ],
           [
-            "Service og vedlikehold",
-            "Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres. Sammen avtaler vi hvilke deler av anlegget vi skal følge opp, hvor ofte vi skal kontrollere dem, og hvordan vi håndterer feil.",
+            "Drift og vedlikehold",
+            "Operiq kan følge opp kamerasystemet etter overlevering. Vi avtaler hvilke deler av systemet vi skal drifte, hvor ofte det skal kontrolleres, og hvordan feil skal følges opp.",
           ],
         ],
     secureCaps: en
@@ -92,23 +88,23 @@ export function preview(locale: Locale) {
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirkTitle: "Kirkeristen, Oslo",
-    kirkKicker: en ? "Surveillance system and fibre infrastructure" : "Kameraanlegg og fiberinfrastruktur",
+    kirkKicker: en ? "Camera surveillance and fibre infrastructure" : "Kameraovervåking og fiberinfrastruktur",
     kirk: en
       ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre because of the long cable runs. The network is planned so that the property owner can later use it for access control and network services for tenants."
-      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene. Nettet er planlagt slik at gårdeieren senere kan bruke det til adgangskontroll og nettverkstjenester for leietakerne.",
+      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kamerasystemet på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene. Nettet er planlagt slik at gårdeieren senere kan bruke det til adgangskontroll og nettverkstjenester for leietakerne.",
     kirkAlt: en
       ? "A white dome security camera on a light wall."
       : "Et hvitt kuppelkamera på en lys vegg.",
     kirkCaption: en ? "Illustrative photo" : "Illustrasjonsfoto",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
-    hegdeKicker: en ? "Surveillance system for a housing cooperative with commercial premises" : "Kameraanlegg for borettslag med næringslokaler",
+    hegdeKicker: en ? "Camera surveillance in a housing cooperative with commercial premises" : "Kameraovervåking i borettslag med næringslokaler",
     hegde: en
-      ? "Operiq supplied a complete surveillance system with recording and storage for a large housing cooperative with homes and commercial premises. Coverage includes the car park, waste rooms, basement and communal stairwells."
-      : "Operiq leverte et komplett kameraanlegg med opptak og lagring til et større borettslag med boliger og næringslokaler. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.",
+      ? "Operiq supplied a complete surveillance system with recording and storage for the housing cooperative at Hegdehaugsveien 36. Coverage includes the car park, waste rooms, basement and communal stairwells."
+      : "Operiq leverte et komplett kamerasystem med opptak og lagring til borettslaget i Hegdehaugsveien 36. Systemet dekker blant annet parkeringshuset, avfallsrom, kjeller og oppganger.",
     cred: en
       ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
-    sectorsLabel: en ? "Applications" : "Bruksområder",
+    sectorsLabel: en ? "Example applications" : "Eksempler på bruksområder",
     sectors: en
       ? [
           ["Retail chains", "retail"],
@@ -122,12 +118,12 @@ export function preview(locale: Locale) {
           ["Kjøpesentre og næringsbygg", "commercial"],
           ["Eiendomsporteføljer", "portfolio"],
           ["Lager og logistikk", "warehouse"],
-          ["Eksisterende kameraanlegg", "existing"],
+          ["Eksisterende kamerasystemer", "existing"],
         ],
-    secureContactH: en ? "Planning a project or inviting tenders?" : "Har dere et prosjekt eller en tilbudsforespørsel?",
+    secureContactH: en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler",
     secureContactLead: en
-      ? "Get in touch at the planning stage or invite us to tender. Please include the properties involved, your intended timetable and any submission deadline."
-      : "Ta kontakt tidlig i planleggingen, eller inviter oss til å gi tilbud. Oppgi gjerne hvilke eiendommer det gjelder, ønsket fremdrift og eventuell tilbudsfrist.",
+      ? "Tell us what the system needs to cover, where the work will take place and any deadline for submitting a proposal."
+      : "Beskriv gjerne hva systemet skal dekke, hvor prosjektet skal gjennomføres, og eventuell tilbudsfrist.",
 
     propertyTitle: en
       ? "Technical operations and project coordination for commercial property – Operiq Property"
@@ -192,12 +188,12 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About Operiq" : "Om Operiq",
     aboutDescription: en
-      ? "Operiq combines system design and project management for surveillance systems, from requirements to handover."
-      : "Operiq kombinerer teknisk prosjektering og prosjektledelse i leveranser av kameraanlegg, fra kravavklaring til overlevering.",
+      ? "Operiq brings together surveillance system design and project management. We design cameras, networks, storage and software to work together and manage delivery from initial requirements through to handover."
+      : "Operiq kombinerer teknisk prosjektering og prosjektledelse innen kameraovervåking. Vi planlegger kameraer, nettverk, lagring og programvare som ett system og følger leveransen fra kravavklaring til overlevering.",
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
-      ? "Operiq combines system design and project management in the delivery of surveillance systems. We treat cameras, networks, storage and video management as one system and follow the work from the requirements through to handover. Experience from technical property operations informs how the systems are used, maintained and developed further."
-      : "Operiq kombinerer teknisk prosjektering og prosjektledelse i leveranser av kameraanlegg. Vi ser kameraer, nettverk, lagring og videohåndtering i sammenheng og følger opp gjennomføringen fra kravavklaring til overlevering. Erfaring fra teknisk eiendomsdrift gir oss innsikt i hvordan anleggene skal brukes, vedlikeholdes og videreutvikles.",
+      ? "Operiq brings together surveillance system design and project management. We design cameras, networks, storage and software to work together and manage delivery from initial requirements through to handover. Our experience in property operations informs how we plan for day-to-day use and maintenance."
+      : "Operiq kombinerer teknisk prosjektering og prosjektledelse innen kameraovervåking. Vi planlegger kameraer, nettverk, lagring og programvare som ett system og følger leveransen fra kravavklaring til overlevering. Erfaring fra teknisk eiendomsdrift gir oss et praktisk perspektiv på hvordan systemene skal brukes og vedlikeholdes.",
     aboutDriftLink: en ? "Operiq Property: technical operations and project coordination" : "Operiq Drift: teknisk drift og prosjektoppfølging",
     aboutName: "Sebastian Godtfredsen",
     aboutRole: en ? "Managing Director" : "Daglig leder",
@@ -206,48 +202,48 @@ export function preview(locale: Locale) {
       ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner."
       : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
     touch: en ? "Contact us" : "Ta kontakt",
-    backToSecure: en ? "Surveillance system design and delivery" : "Prosjektering og levering av kameraanlegg",
+    backToSecure: en ? "Surveillance system design and delivery" : "Systemer for kameraovervåking",
     topics: {
       retail: {
-        title: en ? "Surveillance systems for retail chains – Operiq" : "Kameraanlegg for butikkjeder – Operiq",
+        title: en ? "Surveillance systems for retail chains – Operiq" : "Kameraovervåking for butikkjeder – Operiq",
         description: en
-          ? "A common standard for the chain, with coverage and installation adapted to each shop. Rollout can proceed in stages."
-          : "En felles standard for kjeden, med dekning og installasjon tilpasset hver butikk. Utrullingen kan skje etappevis.",
-        heading: en ? "Surveillance systems for retail chains" : "Kameraanlegg for butikkjeder",
+          ? "A retail chain can use a common standard for surveillance even when the shops differ in size and layout. We plan the rollout in stages, with one project manager for the chain."
+          : "En butikkjede kan ha en felles standard for kameraovervåking selv om butikkene har ulik størrelse og planløsning. Vi planlegger utrullingen i etapper, med én prosjektleder for kjeden.",
+        heading: en ? "Surveillance systems for retail chains" : "Kameraovervåking for butikkjeder",
         lead: en
-          ? "We design a common standard for the chain and adapt coverage and installation to each shop. Rollout can proceed in stages, with one project manager."
-          : "Vi prosjekterer en felles standard for kjeden og tilpasser dekning og installasjon til hver butikk. Utrullingen kan skje etappevis, med én prosjektleder.",
+          ? "A retail chain can use a common standard for surveillance even when the shops differ in size and layout. We plan the rollout in stages, with one project manager for the chain."
+          : "En butikkjede kan ha en felles standard for kameraovervåking selv om butikkene har ulik størrelse og planløsning. Vi planlegger utrullingen i etapper, med én prosjektleder for kjeden.",
         columns: en
           ? [
-              ["Common to the chain", "Equipment principles, network and documentation."],
-              ["Adapted to each shop", "Camera placement and coverage at entrances, on the sales floor and in goods receiving areas."],
+              ["Common to the chain", "Which equipment the shops will use, how it connects to the network, and how the installations are documented."],
+              ["Adapted to each shop", "We adapt camera placement and coverage to entrances, the sales floor and goods receiving areas."],
             ]
           : [
-              ["Felles for kjeden", "Utstyrsprinsipper, nettverk og dokumentasjon."],
-              ["Tilpasses hver butikk", "Kameraplassering og dekning ved innganger, på salgsflaten og i varemottaket."],
+              ["Felles for kjeden", "Hvilket utstyr butikkene skal bruke, hvordan det kobles til nettverket, og hvordan installasjonene dokumenteres."],
+              ["Tilpasses hver butikk", "Vi tilpasser kameraplassering og dekning til innganger, salgsflate og varemottak."],
             ],
         cta: en ? "Discuss a retail rollout" : "Diskuter et prosjekt for kjeden",
       },
       centres: {
-        title: en ? "Surveillance systems for shopping centres and commercial properties – Operiq" : "Kameraanlegg for kjøpesentre og næringsbygg – Operiq",
+        title: en ? "Surveillance systems for shopping centres and commercial properties – Operiq" : "Kameraovervåking for kjøpesentre og næringsbygg – Operiq",
         description: en
-          ? "Coverage for entrances, shared areas, parking and deliveries, planned with the property owner or centre management."
-          : "Dekning for innganger, fellesarealer, parkering og varemottak, avklart med gårdeier eller senterledelse.",
-        heading: en ? "Surveillance systems for shopping centres and commercial properties" : "Kameraanlegg for kjøpesentre og næringsbygg",
+          ? "With the property owner or centre management, we agree what the footage needs to show at entrances, in shared areas, in parking areas and at loading bays. We plan the installation around opening hours and activity in the building."
+          : "Sammen med gårdeier eller senterledelse avklarer vi hva opptakene skal dokumentere ved innganger, i fellesarealer, på parkeringsområder og ved varemottak. Vi planlegger installasjonen rundt åpningstider og aktivitet i bygget.",
+        heading: en ? "Surveillance systems for shopping centres and commercial properties" : "Kameraovervåking for kjøpesentre og næringsbygg",
         lead: en
-          ? "We design coverage for entrances, shared areas, parking and deliveries. With the property owner or centre management, we agree which areas the system should cover and how the installation can proceed while the property remains in use."
-          : "Vi prosjekterer dekning for innganger, fellesarealer, parkering og varemottak. Sammen med gårdeier eller senterledelse avklarer vi hvilke områder anlegget skal dekke, og hvordan installasjonen kan gjennomføres mens eiendommen er i bruk.",
+          ? "With the property owner or centre management, we agree what the footage needs to show at entrances, in shared areas, in parking areas and at loading bays. We plan the installation around opening hours and activity in the building."
+          : "Sammen med gårdeier eller senterledelse avklarer vi hva opptakene skal dokumentere ved innganger, i fellesarealer, på parkeringsområder og ved varemottak. Vi planlegger installasjonen rundt åpningstider og aktivitet i bygget.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       portfolio: {
-        title: en ? "A common standard for surveillance across your property portfolio – Operiq" : "En felles standard for porteføljens kameraanlegg – Operiq",
+        title: en ? "A common standard for surveillance across your property portfolio – Operiq" : "En felles standard for kameraovervåking – Operiq",
         description: en
-          ? "A survey of the differences between properties, and common principles for equipment, network and documentation."
-          : "En kartlegging av forskjellene mellom eiendommene, og felles prinsipper for utstyr, nettverk og dokumentasjon.",
-        heading: en ? "A common standard for surveillance across your property portfolio" : "En felles standard for porteføljens kameraanlegg",
+          ? "We survey the surveillance systems across the properties and prepare a common standard for equipment, network and documentation. This gives the property owner a basis for prioritising investment and planning upgrades over several years."
+          : "Vi kartlegger kamerasystemene på tvers av eiendommene og utarbeider en felles standard for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere investeringene og planlegge oppgraderinger over flere år.",
+        heading: en ? "A common standard for surveillance across your property portfolio" : "En felles standard for kameraovervåking",
         lead: en
-          ? "We survey the differences between the properties and prepare common principles for equipment, network and documentation. This gives the property owner a basis for setting priorities and carrying out upgrades over several years."
-          : "Vi kartlegger forskjellene mellom eiendommene og utarbeider felles prinsipper for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere tiltak og gjennomføre oppgraderinger over flere år.",
+          ? "We survey the surveillance systems across the properties and prepare a common standard for equipment, network and documentation. This gives the property owner a basis for prioritising investment and planning upgrades over several years."
+          : "Vi kartlegger kamerasystemene på tvers av eiendommene og utarbeider en felles standard for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere investeringene og planlegge oppgraderinger over flere år.",
         overview: en
           ? [
               ["Keep", "Equipment that meets current needs and works with the rest of the system."],
@@ -262,28 +258,25 @@ export function preview(locale: Locale) {
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       warehouse: {
-        title: en ? "Surveillance systems for warehouses and logistics facilities – Operiq" : "Kameraanlegg for lager og logistikk – Operiq",
+        title: en ? "Surveillance systems for warehouses and logistics facilities – Operiq" : "Kameraovervåking for lager og logistikk – Operiq",
         description: en
-          ? "At gates, docks and deliveries, distance, light and goods flow decide what the footage can show."
-          : "Ved porter, ramper og varemottak avgjør avstand, lysforhold og vareflyt hvilke detaljer opptakene kan vise.",
-        heading: en ? "Surveillance systems for warehouses and logistics facilities" : "Kameraanlegg for lager og logistikk",
+          ? "At gates, loading bays and goods receiving areas, distance, light and the flow of goods decide which details the footage can show. We assess conditions in daylight and at night when we choose camera placement and optics."
+          : "Ved porter, lasteramper og varemottak avgjør avstand, lysforhold og vareflyt hvilke detaljer opptakene kan vise. Vi vurderer forholdene både på dagtid og om natten når vi velger kameraplassering og optikk.",
+        heading: en ? "Surveillance systems for warehouses and logistics facilities" : "Kameraovervåking for lager og logistikk",
         lead: en
-          ? "At gates, docks and deliveries, distance, light and the flow of goods decide which details the footage can show. We use these conditions to choose camera placement, optics and the network."
-          : "Ved porter, ramper og varemottak avgjør avstand, lysforhold og vareflyt hvilke detaljer opptakene kan vise. Vi bruker disse forholdene til å velge kameraplassering, optikk og nettverksløsning.",
-        example: en
-          ? "At a gate or dock we look at the distance to vehicles and goods, the light in the evening and at night, and which events the recordings need to show."
-          : "Ved port eller rampe ser vi på avstand til kjøretøy og varer, lyset om kveld og natt, og hvilke hendelser opptakene skal vise.",
+          ? "At gates, loading bays and goods receiving areas, distance, light and the flow of goods decide which details the footage can show. We assess conditions in daylight and at night when we choose camera placement and optics."
+          : "Ved porter, lasteramper og varemottak avgjør avstand, lysforhold og vareflyt hvilke detaljer opptakene kan vise. Vi vurderer forholdene både på dagtid og om natten når vi velger kameraplassering og optikk.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       existing: {
-        title: en ? "Assessment and modernisation of existing surveillance systems – Operiq" : "Tilstandsvurdering og modernisering av kameraanlegg – Operiq",
+        title: en ? "Assessment and upgrade of existing surveillance systems – Operiq" : "Vurdering og oppgradering av eksisterende kamerasystemer – Operiq",
         description: en
-          ? "A survey of image quality, coverage, recording, network and current agreements, with a recommendation on what to keep, upgrade or replace."
-          : "En kartlegging av bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler, med en anbefaling om hva som bør beholdes, oppgraderes eller erstattes.",
-        heading: en ? "Assessment and modernisation of existing surveillance systems" : "Tilstandsvurdering og modernisering av kameraanlegg",
+          ? "We assess image quality, coverage, recording, the network and current agreements. You receive a reasoned recommendation on what can be retained, where an upgrade will do the most good, and what should be replaced."
+          : "Vi vurderer bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler. Dere får en begrunnet anbefaling om hva som kan brukes videre, hvor en oppgradering gir størst nytte, og hva som bør erstattes.",
+        heading: en ? "Assessment and upgrade of existing surveillance systems" : "Vurdering og oppgradering av eksisterende kamerasystemer",
         lead: en
-          ? "We survey image quality, coverage, recording, the network and current agreements. You receive a reasoned recommendation on which parts of the system should be kept, upgraded or replaced."
-          : "Vi kartlegger bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler. Dere får en begrunnet anbefaling om hvilke deler av anlegget som bør beholdes, oppgraderes eller erstattes.",
+          ? "We assess image quality, coverage, recording, the network and current agreements. You receive a reasoned recommendation on what can be retained, where an upgrade will do the most good, and what should be replaced."
+          : "Vi vurderer bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler. Dere får en begrunnet anbefaling om hva som kan brukes videre, hvor en oppgradering gir størst nytte, og hva som bør erstattes.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
     },
