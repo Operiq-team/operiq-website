@@ -67,7 +67,13 @@ const bands = [
     <section class="pv-refs">
       <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
       <article class="pv-ref pv-ref-lead" id="kirkeristen">
-        <h3>{copy.kirkTitle}</h3>
+        <div class="pv-ref-text">
+          <h3>{copy.kirkTitle}</h3>
+          <div class="pv-ref-copy">
+            <p class="pv-ref-kicker">{copy.kirkKicker}</p>
+            <p>{copy.kirk}</p>
+          </div>
+        </div>
         <figure class="pv-ref-photo">
           <!-- TODO: Foto: Fredrik Hansson. Do not render the credit until permission is confirmed. -->
           <img
@@ -81,10 +87,6 @@ const bands = [
             decoding="async"
           />
         </figure>
-        <div class="pv-ref-copy">
-          <p class="pv-ref-kicker">{copy.kirkKicker}</p>
-          <p>{copy.kirk}</p>
-        </div>
       </article>
       <article class="pv-ref" id="hegdehaugsveien">
         <h3>{copy.hegdeTitle}</h3>
