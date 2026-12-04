@@ -518,7 +518,7 @@ if (!englishSecure.includes("Fauna Kirkeristen AS commissioned Operiq to design 
 if (!englishSecure.includes("We chose fibre because of the long distances between connection points.")) {
   fail("English secure page is missing the Kirkeristen fibre sentence");
 }
-if (!englishSecure.includes("Operiq is also responsible for operating and maintaining the surveillance system.")) {
+if (!englishSecure.includes("Operiq is responsible for the ongoing operation and management of the video surveillance system at Kirkeristen.")) {
   fail("English secure page is missing the Kirkeristen operations sentence");
 }
 if (!englishSecure.includes('id="hegdehaugsveien"')) fail("English secure page is missing the Hegdehaugsveien anchor");
@@ -528,7 +528,7 @@ if (!englishSecure.includes("Operiq can look after the surveillance system after
 if (!englishSecure.includes("We start with what the footage needs to show and which parts of your existing system can be retained.")) {
   fail("English secure page is missing the new introduction");
 }
-if (!englishSecure.includes("Operiq supplied a complete surveillance system with recording and storage for the housing cooperative at Hegdehaugsveien 36.")) {
+if (!englishSecure.includes("Operiq removed the existing surveillance system and installed a new one with video recording and storage.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
 }
 if (!englishSecure.includes("A single project manager oversees the work from the initial site survey through to handover.")) {
@@ -554,7 +554,7 @@ if (!norwegianSecure.includes("Fauna Kirkeristen AS ga Operiq oppdraget med å p
 if (!norwegianSecure.includes("Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene.")) {
   fail("Secure page is missing the Kirkeristen fibre sentence");
 }
-if (!norwegianSecure.includes("Operiq har også ansvar for drift og oppfølging av kamerasystemet.")) {
+if (!norwegianSecure.includes("Operiq har løpende ansvar for drift og oppfølging av kameraovervåkingen på Kirkeristen.")) {
   fail("Secure page is missing the Kirkeristen operations sentence");
 }
 if (!norwegianSecure.includes('id="hegdehaugsveien"')) fail("Secure page is missing the Hegdehaugsveien anchor");
@@ -564,7 +564,7 @@ if (!norwegianSecure.includes("Operiq kan følge opp kamerasystemet etter overle
 if (!norwegianSecure.includes("Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr?")) {
   fail("Secure page is missing the new introduction");
 }
-if (!norwegianSecure.includes("Operiq leverte et komplett kamerasystem med opptak og lagring til borettslaget i Hegdehaugsveien 36.")) {
+if (!norwegianSecure.includes("Operiq demonterte det eksisterende kamerasystemet og erstattet det med et nytt system for kameraovervåking, opptak og lagring.")) {
   fail("Secure page is missing the Hegdehaugsveien sentence");
 }
 if (!norwegianSecure.includes("Én prosjektleder følger leveransen fra befaring til overlevering.")) {

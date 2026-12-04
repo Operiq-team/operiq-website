@@ -89,10 +89,27 @@ const bands = [
           />
         </figure>
       </article>
-      <article class="pv-ref" id="hegdehaugsveien">
-        <h3>{copy.hegdeTitle}</h3>
-        <p class="pv-ref-kicker">{copy.hegdeKicker}</p>
-        <p>{copy.hegde}</p>
+      <article class="pv-ref pv-ref-lead" id="hegdehaugsveien">
+        <div class="pv-ref-text">
+          <h3>{copy.hegdeTitle}</h3>
+          <p class="pv-ref-kicker">{copy.hegdeKicker}</p>
+          <div class="pv-ref-body">
+            {copy.hegdeParas.map((para) => <p>{para}</p>)}
+          </div>
+        </div>
+        <figure class="pv-ref-photo">
+          <!-- Operiq's own photograph of Hegdehaugsveien 36, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
+          <img
+            src="/img/hegdehaugsveien-36-1448.webp"
+            srcset="/img/hegdehaugsveien-36-480.webp 480w, /img/hegdehaugsveien-36-800.webp 800w, /img/hegdehaugsveien-36-1200.webp 1200w, /img/hegdehaugsveien-36-1448.webp 1448w"
+            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
+            width="1448"
+            height="1086"
+            alt={copy.hegdeAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </article>
     </section>
 

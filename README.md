@@ -18,12 +18,13 @@ Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre t
 
 Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke.
 
-Kirkeristen-kortet bruker Operiqs eget nattfoto av eiendommen, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`. Originalen er 1448×1086 og allerede 4:3, så hele bildet vises uten beskjæring, mørklegging, fargetoning eller bildetekst. Det er et eiendomsfoto og trenger ingen fotokreditering. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
+Kirkeristen-kortet bruker Operiqs eget nattfoto, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`. Hegdehaugsveien 36 bruker Operiqs eget foto, `public/img/hegdehaugsveien-36-{480,800,1200,1448}.webp`. Begge originalene er 1448×1086 og allerede 4:3, så hele bildet vises uten beskjæring, mørklegging, fargetoning eller bildetekst. De er eiendomsfoto og trenger ingen fotokreditering. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
 
 | Fil | Fotograf | Kilde |
 | --- | --- | --- |
 | hero-kamera-fasade | Giant Asparagus | https://www.pexels.com/photo/outdoor-surveillance-camera-on-building-wall-37591149/ |
 | kirkeristen-natt | Operiq | Eget bearbeidet nattfoto av Kirkeristen. Ingen kreditering. |
+| hegdehaugsveien-36 | Operiq | Eget bearbeidet foto av Hegdehaugsveien 36. Ingen kreditering. |
 | kamera-bygningshjorne | Giant Asparagus | https://www.pexels.com/photo/modern-security-cameras-on-urban-building-corner-37591159/ |
 | naeringsbygg-fasade | Atlantic Ambience | https://www.pexels.com/photo/exterior-design-of-a-commercial-building-12955940/ |
 | bygg-hjorne-lys | Adrien Olichon | https://www.pexels.com/photo/low-angle-shot-of-a-building-perspective-with-white-and-black-exterior-3137040/ |

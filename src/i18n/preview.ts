@@ -94,21 +94,30 @@ export function preview(locale: Locale) {
       ? [
           "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. Over the coming years, the historic property will be refurbished to accommodate restaurants, retail outlets and other tenants.",
           "Fauna Kirkeristen AS commissioned Operiq to design and deliver the property's video surveillance system and data network. The scope includes fibre links, an internal network and wireless connectivity. We chose fibre because of the long distances between connection points. It also gives the owner the option to use the network for access control and tenant connectivity as the property develops.",
-          "Operiq is also responsible for operating and maintaining the surveillance system.",
+          "Operiq is responsible for the ongoing operation and management of the video surveillance system at Kirkeristen.",
         ]
       : [
           "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum. De kommende årene skal det historiske anlegget rehabiliteres og gi plass til restauranter, utsalgssteder og andre leietakere.",
           "Fauna Kirkeristen AS ga Operiq oppdraget med å prosjektere og levere kameraovervåking og datanett for eiendommen. Leveransen omfatter fiber, internt nettverk og trådløst nett. Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene. Det gir også eieren mulighet til å bruke nettet til adgangskontroll og nettverkstjenester for leietakerne etter hvert som eiendommen utvikles.",
-          "Operiq har også ansvar for drift og oppfølging av kamerasystemet.",
+          "Operiq har løpende ansvar for drift og oppfølging av kameraovervåkingen på Kirkeristen.",
         ],
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
       : "Kirkeristens opplyste teglfasade og buede inngangsparti i Oslo.",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
-    hegdeKicker: en ? "Camera surveillance in a housing cooperative with commercial premises" : "Kameraovervåking i borettslag med næringslokaler",
-    hegde: en
-      ? "Operiq supplied a complete surveillance system with recording and storage for the housing cooperative at Hegdehaugsveien 36. Coverage includes the car park, waste rooms, basement and communal stairwells."
-      : "Operiq leverte et komplett kamerasystem med opptak og lagring til borettslaget i Hegdehaugsveien 36. Systemet dekker blant annet parkeringshuset, avfallsrom, kjeller og oppganger.",
+    hegdeKicker: en ? "Surveillance system replacement and expansion" : "Utskifting og utvidelse av kamerasystemet",
+    hegdeParas: en
+      ? [
+          "Hegdehaugsveien 36 is a large housing cooperative with commercial premises at street level. Operiq removed the existing surveillance system and installed a new one with video recording and storage.",
+          "The upgrade extended coverage across the property. The system now covers areas including the car park, waste rooms, basement and communal stairwells. Operiq is responsible for ongoing maintenance.",
+        ]
+      : [
+          "Hegdehaugsveien 36 er et større borettslag med næringslokaler på gateplan. Operiq demonterte det eksisterende kamerasystemet og erstattet det med et nytt system for kameraovervåking, opptak og lagring.",
+          "Som del av oppgraderingen utvidet vi dekningen. Systemet dekker i dag blant annet parkeringshuset, avfallsrom, kjeller og oppganger. Operiq har ansvar for løpende vedlikehold.",
+        ],
+    hegdeAlt: en
+      ? "Hegdehaugsveien 36 with flats above illuminated commercial premises at street level."
+      : "Hegdehaugsveien 36 med boliger over opplyste næringslokaler på gateplan.",
     cred: en
       ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
