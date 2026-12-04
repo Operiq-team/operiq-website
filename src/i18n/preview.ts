@@ -219,11 +219,11 @@ export function preview(locale: Locale) {
         columns: en
           ? [
               ["Common to the chain", "Equipment principles, network and documentation."],
-              ["Adapted to each shop", "Entrances, sales floor, goods receiving and installation."],
+              ["Adapted to each shop", "Camera placement and coverage at entrances, on the sales floor and in goods receiving areas."],
             ]
           : [
               ["Felles for kjeden", "Utstyrsprinsipper, nettverk og dokumentasjon."],
-              ["Tilpasses hver butikk", "Innganger, salgsflate, varemottak og installasjon."],
+              ["Tilpasses hver butikk", "Kameraplassering og dekning ved innganger, på salgsflaten og i varemottaket."],
             ],
         cta: en ? "Discuss a retail rollout" : "Diskuter et prosjekt for kjeden",
       },
@@ -249,18 +249,15 @@ export function preview(locale: Locale) {
           : "Vi kartlegger forskjellene mellom eiendommene og utarbeider felles prinsipper for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere tiltak og gjennomføre oppgraderinger over flere år.",
         overview: en
           ? [
-              ["Keep", "What can be kept."],
-              ["Upgrade", "What should be upgraded."],
-              ["Replace", "What should be replaced."],
+              ["Keep", "Equipment that meets current needs and works with the rest of the system."],
+              ["Upgrade", "Systems where targeted upgrades can improve coverage or increase storage capacity."],
+              ["Replace", "Equipment that no longer meets requirements or would cost more to retain than to replace."],
             ]
           : [
-              ["Beholde", "Det som kan beholdes."],
-              ["Oppgradere", "Det som bør oppgraderes."],
-              ["Erstatte", "Det som bør erstattes."],
+              ["Beholde", "Utstyr som dekker behovet og kan brukes videre med resten av anlegget."],
+              ["Oppgradere", "Anlegg der målrettede tiltak kan gi bedre dekning eller økt lagringskapasitet."],
+              ["Erstatte", "Utstyr som ikke lenger oppfyller kravene, eller som koster mer å videreføre enn å erstatte."],
             ],
-        example: en
-          ? "Example: the survey shows which properties have similar systems, and where documentation or the network differs."
-          : "Eksempel: kartleggingen viser hvilke eiendommer som har like anlegg, og hvor dokumentasjon eller nettverk skiller seg.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       warehouse: {
