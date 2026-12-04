@@ -108,7 +108,7 @@ for (const file of files) {
   if (!noindex && !html.includes('<link rel="canonical" href="https://operiq.no')) {
     fail(`${rel} is missing a canonical URL`);
   }
-  const shareImage = "https://operiq.no/og/operiq-share-2026-12.png";
+  const shareImage = "https://operiq.no/og/operiq-share-2026-12b.png";
   if (!html.includes('property="og:title"') || !html.includes(`property="og:image" content="${shareImage}"`)) {
     fail(`${rel} is missing the Operiq share image`);
   }
