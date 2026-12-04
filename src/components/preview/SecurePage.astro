@@ -77,7 +77,7 @@ const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
           </div>
         </div>
         <figure class="pv-ref-photo">
-          <!-- Operiq's own photograph of Hegdehaugsveien 36, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
+          <!-- Operiq's edited photograph of Hegdehaugsveien 36, 1448×1086, already 4:3. Full frame, no crop. Credit sits under the image. -->
           <img
             src="/img/hegdehaugsveien-36-1448.webp"
             srcset="/img/hegdehaugsveien-36-480.webp 480w, /img/hegdehaugsveien-36-800.webp 800w, /img/hegdehaugsveien-36-1200.webp 1200w, /img/hegdehaugsveien-36-1448.webp 1448w"
@@ -88,6 +88,7 @@ const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
             loading="lazy"
             decoding="async"
           />
+          <figcaption class="pv-ref-credit">{locale === "en" ? <>Original photo by <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitally edited. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></> : <>Originalfoto av <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Digitalt bearbeidet. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></>}</figcaption>
         </figure>
       </article>
     </section>

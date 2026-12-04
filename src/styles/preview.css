@@ -469,6 +469,21 @@
   font-size: 0.82rem;
   line-height: 1.4;
 }
+figcaption.pv-ref-credit {
+  margin: 8px 0 0;
+  color: #9aa3ab;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pv-ref-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
 @media (min-width: 821px) {
   .pv-ref-lead:has(img) {
     display: grid;
