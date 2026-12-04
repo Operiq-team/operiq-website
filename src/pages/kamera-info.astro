@@ -11,15 +11,18 @@ const description = en
   ? "Information about camera surveillance at Kirkeristen, Oslo. The controller is Fauna Kirkeristen AS."
   : "Informasjon om kameraovervåking på Kirkeristen i Oslo. Behandlingsansvarlig er Fauna Kirkeristen AS.";
 const contactHeading = en ? "Privacy contact" : "Personvernkontakt";
-const rightsHeading = en ? "Your rights" : "Dine rettigheter";
-const rights = en
-  ? "You have the right to access your personal data."
-  : "Du har rett til innsyn i personopplysninger om deg selv.";
+const lang = en ? "en" : "nb";
 
 function controllerText(controller: string) {
   return en
     ? `The controller for the camera surveillance is ${controller}. Enquiries to the address below go to the controller.`
     : `Behandlingsansvarlig for kameraovervåkingen er ${controller}. Henvendelser til adressen under går til den behandlingsansvarlige.`;
+}
+
+function withLink(body: string, label: string) {
+  const at = body.indexOf(label);
+  if (at < 0) return { before: body, label: "", after: "" };
+  return { before: body.slice(0, at), label, after: body.slice(at + label.length) };
 }
 ---
 
@@ -27,15 +30,7 @@ function controllerText(controller: string) {
   <article class="pv pv-notice">
     <h1>{title}</h1>
     {
-      cameraProperties.map((property) => {
-        const published = [
-          property.privacy.purpose,
-          property.privacy.legalBasis,
-          property.privacy.retention,
-          property.privacy.recipients,
-          property.privacy.complaint,
-        ].filter((item): item is string => Boolean(item));
-        return (
+      cameraProperties.map((property) => (
           <section class="pv-notice-property" data-property={property.slug}>
             <p class="pv-notice-place">{property.name}, {property.location}</p>
             <p>{controllerText(property.controller)}</p>
@@ -45,16 +40,26 @@ function controllerText(controller: string) {
               <a class="pv-notice-mail" href={`mailto:${property.contactEmail}`} translate="no">{property.contactEmail}</a>
               <!--/email_off-->
             </p>
-            {published.length > 0 && (
-              <div class="pv-notice-privacy">
-                {published.map((item) => <p>{item}</p>)}
-              </div>
-            )}
-            <h2>{rightsHeading}</h2>
-            <p>{rights}</p>
+            {property.privacy.map((section) => {
+              const text = section.body[lang];
+              const linked = section.link ? withLink(text, section.link.label) : null;
+              return (
+                <div>
+                  <h2>{section.heading[lang]}</h2>
+                  <p>
+                    {linked?.label ? (
+                      <>
+                        {linked.before}
+                        <a href={section.link?.href[lang]}>{linked.label}</a>
+                        {linked.after}
+                      </>
+                    ) : text}
+                  </p>
+                </div>
+              );
+            })}
           </section>
-        );
-      })
+        ))
     }
   </article>
 </Base>

@@ -309,8 +309,25 @@ if (!sign.includes(">Personvernkontakt<")) fail("Sign page is missing the privac
 if (!sign.includes('href="mailto:kirkeristen@operiq.no"') || !sign.includes(">kirkeristen@operiq.no<")) {
   fail("Sign page is missing the plain Kirkeristen mailbox");
 }
-if (!sign.includes("<h2>Dine rettigheter</h2>") || !sign.includes("Du har rett til innsyn i personopplysninger om deg selv.")) {
+if (!sign.includes("<h2>Dine rettigheter</h2>") || !sign.includes("Du har rett til innsyn i personopplysninger om deg selv. Du kan også be om sletting og protestere mot behandlingen.")) {
   fail("Sign page is missing the access sentence");
+}
+if (!sign.includes("Kameraovervåkingen skal sikre bygningene og fellesarealene og bidra til å forebygge og oppklare hærverk, innbrudd og andre straffbare forhold.")) {
+  fail("Sign page is missing the purpose");
+}
+if (!sign.includes("Behandlingen bygger på Fauna Kirkeristen AS sin berettigede interesse i å sikre eiendommen, jf. personvernforordningen artikkel 6 nr. 1 bokstav f.")) {
+  fail("Sign page is missing the legal basis");
+}
+if (!sign.includes("Opptak slettes automatisk etter 7 dager. Opptak av en hendelse kan tas vare på i inntil 30 dager hvis det er sannsynlig at det skal utleveres til politiet.")) {
+  fail("Sign page is missing the retention text");
+}
+if (!sign.includes("Opptak utleveres bare til politiet i forbindelse med anmeldelse eller etterforskning.")) {
+  fail("Sign page is missing the recipients text");
+}
+if (!sign.includes('href="https://www.datatilsynet.no/"')) fail("Sign page is missing the Datatilsynet link");
+const signOrder = ["Formål", "Behandlingsgrunnlag", "Lagring og sletting", "Mottakere", "Dine rettigheter", "Klage"];
+if (signOrder.some((heading, index) => sign.indexOf(`>${heading}<`) === -1 || (index > 0 && sign.indexOf(`>${heading}<`) < sign.indexOf(`>${signOrder[index - 1]}<`)))) {
+  fail("Sign page privacy sections are out of order");
 }
 if (sign.includes("Velg eiendom") || sign.includes("<select")) fail("Sign page still offers a property chooser");
 if (sign.includes("Se etter navn og kontaktinformasjon på kameraskiltet") || sign.includes("Ønsker du innsyn i opptak der du selv er med")) {
@@ -329,8 +346,25 @@ if (!englishSign.includes(">Privacy contact<")) fail("English camera notice is m
 if (!englishSign.includes('href="mailto:kirkeristen@operiq.no"') || !englishSign.includes(">kirkeristen@operiq.no<")) {
   fail("English camera notice is missing the plain Kirkeristen mailbox");
 }
-if (!englishSign.includes("<h2>Your rights</h2>") || !englishSign.includes("You have the right to access your personal data.")) {
+if (!englishSign.includes("<h2>Your rights</h2>") || !englishSign.includes("You have the right to access your personal data. You can also ask for erasure and object to the processing.")) {
   fail("English camera notice is missing the access sentence");
+}
+if (!englishSign.includes("The camera surveillance protects the buildings and common areas and helps prevent and investigate vandalism, burglary and other criminal offences.")) {
+  fail("English camera notice is missing the purpose");
+}
+if (!englishSign.includes("The processing is based on Fauna Kirkeristen AS&#39;s legitimate interest in protecting the property, under Article 6(1)(f) of the General Data Protection Regulation.")) {
+  fail("English camera notice is missing the legal basis");
+}
+if (!englishSign.includes("Recordings are deleted automatically after 7 days. Recordings of an incident may be kept for up to 30 days if they are likely to be handed over to the police.")) {
+  fail("English camera notice is missing the retention text");
+}
+if (!englishSign.includes("Recordings are only handed over to the police in connection with a report or investigation.")) {
+  fail("English camera notice is missing the recipients text");
+}
+if (!englishSign.includes('href="https://www.datatilsynet.no/en/"')) fail("English camera notice is missing the Datatilsynet link");
+const englishOrder = ["Purpose", "Legal basis", "Storage and deletion", "Recipients", "Your rights", "Complaints"];
+if (englishOrder.some((heading, index) => englishSign.indexOf(`>${heading}<`) === -1 || (index > 0 && englishSign.indexOf(`>${heading}<`) < englishSign.indexOf(`>${englishOrder[index - 1]}<`)))) {
+  fail("English camera notice privacy sections are out of order");
 }
 if (englishSign.includes("Do you want access to footage that includes you") || englishSign.includes("Check the surveillance sign")) {
   fail("English camera notice still has the old access or sign text");
