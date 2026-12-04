@@ -16,11 +16,14 @@ Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre t
 
 ## Fotokreditering
 
-Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke. Kirkeristen-kortet bruker et nøytralt kamera mot himmel, ikke et bilde fra stedet.
+Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke.
+
+Kirkeristen-bildet ligger i repoet som `public/img/kirkeristen-buegang-{480,800,1200,1600}.webp`, men vises ikke før Fredrik Hansson har godkjent det. Kortet bruker midlertidig `facade-camera-placeholder`. Det er et Pexels-foto av Francesco Ungaro, senterbeskåret til 4:3 og mørknet. Det er ikke et Operiq-anlegg og ikke Kirkeristen. Lisens: [Pexels License](https://www.pexels.com/license/) (gratis kommersiell bruk, kreditering ikke påkrevd). For å sette Kirkeristen tilbake: pek `src` og `srcset` i `src/components/preview/SecurePage.astro` på `/img/kirkeristen-buegang-{480,800,1200,1600}.webp`, og sett `kirkAlt` i `src/i18n/preview.ts` tilbake til setningene om buegangen. Ikke vis «Foto: Fredrik Hansson» før tillatelsen er bekreftet.
 
 | Fil | Fotograf | Kilde |
 | --- | --- | --- |
 | hero-kamera-fasade | Giant Asparagus | https://www.pexels.com/photo/outdoor-surveillance-camera-on-building-wall-37591149/ |
+| facade-camera-placeholder | Francesco Ungaro | https://www.pexels.com/photo/modern-office-building-facade-with-security-cameras-28493328/ |
 | kamera-bygningshjorne | Giant Asparagus | https://www.pexels.com/photo/modern-security-cameras-on-urban-building-corner-37591159/ |
 | naeringsbygg-fasade | Atlantic Ambience | https://www.pexels.com/photo/exterior-design-of-a-commercial-building-12955940/ |
 | bygg-hjorne-lys | Adrien Olichon | https://www.pexels.com/photo/low-angle-shot-of-a-building-perspective-with-white-and-black-exterior-3137040/ |
