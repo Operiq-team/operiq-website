@@ -528,13 +528,15 @@ const pageEnquiry = {
   company: "Nord Drift",
   email: "ada@example.com",
   message: "Vi trenger hjelp med bygget.",
-  direction: "secure",
   website: "",
 };
 
-test("the page form rejects a missing direction", () => {
-  const parsed = readEnquiry({ ...pageEnquiry, direction: "" });
-  assert.equal(parsed.ok, false);
+test("the page form does not require a service choice", () => {
+  const parsed = readEnquiry({ ...pageEnquiry, direction: "secure" });
+  assert.equal(parsed.ok, true);
+  assert.equal(Object.hasOwn(parsed.value, "direction"), false);
+  const body = decodeURIComponent(buildEnquiryMailto(parsed.value));
+  assert.equal(/Retning|Direction|Kameraanlegg|Eiendomsdrift/.test(body), false);
 });
 
 test("the page form treats the honeypot as sent and does not email", async () => {
@@ -567,7 +569,9 @@ test("the page form returns a mailto link when email delivery is not configured"
   assert.equal(body.delivered, false);
   assert.match(body.mailto, /^mailto:post@operiq\.no\?/);
   assert.equal(body.mailto.includes("Ada"), true);
-  assert.match(decodeURIComponent(body.mailto), /Kameraanlegg/);
+  const decoded = decodeURIComponent(body.mailto);
+  assert.match(decoded, /Vi trenger hjelp med bygget/);
+  assert.equal(/Retning|Direction|Kameraanlegg|Eiendomsdrift/.test(decoded), false);
 });
 
 test("a browser form post redirects back to the page", async () => {
@@ -609,7 +613,7 @@ test("the page form sends to the configured recipient", async () => {
     request: new Request("https://operiq.no/api/site-contact", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(pageEnquiry),
+      body: JSON.stringify({ ...pageEnquiry, direction: "secure" }),
     }),
     env: {
       RESEND_API_KEY: "k",
@@ -626,5 +630,7 @@ test("the page form sends to the configured recipient", async () => {
   assert.deepEqual(sent.to, ["sebastian@operiq.no"]);
   assert.deepEqual(sent.reply_to, ["ada@example.com"]);
   assert.equal(sent.headers["Reply-To"], "ada@example.com");
+  assert.equal(sent.subject, "Kontakt Operiq");
+  assert.equal(sent.text, "Navn: Ada Nord\nFirma: Nord Drift\nE-post: ada@example.com\n\nVi trenger hjelp med bygget.");
   assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:post@operiq\.no\?/);
 });

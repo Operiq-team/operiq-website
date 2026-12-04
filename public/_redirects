@@ -1,6 +1,13 @@
 # Old addresses that are not pages on the new site.
 # /kontakt/ still exists. Trailing-slash addresses are handled by Pages.
 
+/kameraovervaking /secure/ 301
+/kameraovervaking/ /secure/ 301
+/kameraovervaking/index.html /secure/ 301
+/en/camera-surveillance /en/secure/ 301
+/en/camera-surveillance/ /en/secure/ 301
+/en/camera-surveillance/index.html /en/secure/ 301
+
 /losning     /secure/ 301
 /losning/    /secure/ 301
 /løsning     /secure/ 301

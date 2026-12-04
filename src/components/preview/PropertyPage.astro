@@ -49,6 +49,6 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
       {bands.map((name, index) => <Band name={name} caption={copy.propertyCaps[index]} />)}
     </section>
 
-    <SiteEnd locale={locale} heading={copy.propertyContactH} lead={copy.propertyContactLead} direction="drift" />
+    <SiteEnd locale={locale} heading={copy.propertyContactH} lead={copy.propertyContactLead} />
   </div>
 </Base>

@@ -38,12 +38,17 @@ function current(href: string) {
   }
   {
     !landing && (
-      <nav class="menu-links" aria-label={t.navAria}>
+      <nav class="menu-links" id="site-menu" aria-label={t.navAria}>
         <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
         <a href={projectsHref}>{copy.menuProjects}</a>
         <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
         <a href={contactHref}>{copy.contactWord}</a>
       </nav>
+    )
+  }
+  {
+    !landing && (
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{copy.menuToggle}</button>
     )
   }
   <nav class="lang-switch" aria-label={t.langLabel}>
@@ -69,7 +74,7 @@ function current(href: string) {
   import { navigate } from "astro:transitions/client";
   import { pageIdFromPath, pathFor, type Locale } from "../../i18n/routes";
 
-  const bound = window as Window & { __operiqLangBound?: boolean };
+  const bound = window as Window & { __operiqLangBound?: boolean; __operiqMenuBound?: boolean };
 
   function targetLocale(link: HTMLAnchorElement): Locale {
     return link.getAttribute("lang") === "en" ? "en" : "nb";
@@ -86,8 +91,12 @@ function current(href: string) {
       return top <= line && top > -el.getBoundingClientRect().height;
     };
     let hash = "";
-    if (reading("referanser") || reading("projects")) hash = locale === "en" ? "#projects" : "#referanser";
-    if (reading("kirkeristen")) hash = "#kirkeristen";
+    const refs = reading("referanser") || reading("projects");
+    const kirk = reading("kirkeristen");
+    const refTop = document.getElementById("referanser")?.getBoundingClientRect().top ?? 9999;
+    const kirkTop = document.getElementById("kirkeristen")?.getBoundingClientRect().top ?? 9999;
+    if (kirk && !(refs && refTop > -40 && refTop < kirkTop)) hash = "#kirkeristen";
+    else if (refs) hash = locale === "en" ? "#projects" : "#referanser";
     const contact = document.getElementById("kontakt");
     if (contact?.querySelector("form, h1") && reading("kontakt")) hash = "#kontakt";
     return hash;
@@ -120,16 +129,22 @@ function current(href: string) {
   let barBoxes: Array<{ index: number; link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
 
   function barAnchors() {
-    return [...document.querySelectorAll<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a")];
+    return [...document.querySelectorAll<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a, .pv-hero-copy a.pv-btn")];
+  }
+
+  function visibleAnchors() {
+    return barAnchors().filter((link) => {
+      const rect = link.getBoundingClientRect();
+      return rect.width >= 2 && rect.height >= 2;
+    });
   }
 
   function rememberBar() {
-    const links = barAnchors();
-    const next = links.map((link, index) => {
+    const next = visibleAnchors().map((link, index) => {
       const rect = link.getBoundingClientRect();
       return { index, link, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
     });
-    if (next.length === 0 || next.some((box) => box.right - box.left < 2 || box.bottom - box.top < 2)) return;
+    if (next.length === 0) return;
     barBoxes = next;
   }
 
@@ -138,7 +153,7 @@ function current(href: string) {
     const box = barBoxes.find((item) => x >= item.left && x <= item.right && y >= item.top && y <= item.bottom);
     if (!box) return;
     if (box.link.isConnected) return box.link;
-    return barAnchors()[box.index];
+    return visibleAnchors()[box.index];
   }
 
   let scrollFrame = 0;
@@ -240,10 +255,11 @@ function current(href: string) {
       "click",
       (event) => {
         const target = event.target;
-        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a") : null;
+        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a, .pv-hero-copy a.pv-btn") : null;
         const link = direct || (document.documentElement.dataset.vt ? barLinkAt(event.clientX, event.clientY) : undefined);
         if (!link) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        if (link.closest(".menu-links")) closeMenu();
         if (link.closest(".lang-switch")) {
           retarget(link);
           event.preventDefault();
@@ -300,6 +316,32 @@ function current(href: string) {
     );
     window.addEventListener("scrollend", syncAddressHash);
   }
+  function closeMenu() {
+    const header = document.querySelector(".site-header");
+    const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+    header?.classList.remove("is-menu-open");
+    button?.setAttribute("aria-expanded", "false");
+  }
+
+  function bindMenu() {
+    const header = document.querySelector(".site-header");
+    const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+    if (!header || !button || button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => {
+      const open = header.classList.toggle("is-menu-open");
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  if (!bound.__operiqMenuBound) {
+    bound.__operiqMenuBound = true;
+    document.addEventListener("astro:page-load", () => {
+      closeMenu();
+      bindMenu();
+    });
+  }
+  bindMenu();
   syncLangLinks();
   syncBar();
   rememberBar();

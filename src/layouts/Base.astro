@@ -289,15 +289,9 @@ const jsonLd = JSON.stringify({
         const en = form.dataset.locale === "en";
         const requiredMsg = en ? "Fill in this field." : "Fyll ut dette feltet.";
         const emailMsg = en ? "Enter a valid email address." : "Skriv inn en gyldig e-postadresse.";
-        const choiceMsg = en ? "Choose Video surveillance or Property operations." : "Velg Kameraanlegg eller Eiendomsdrift.";
         for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
-          if (field.type === "hidden" || field.name === "website") continue;
+          if (field.type === "hidden" || field.name === "website" || field.type === "radio") continue;
           field.setCustomValidity("");
-          if (field.type === "radio") {
-            const chosen = form.querySelector(`input[name="${field.name}"]:checked`);
-            if (field.required && !chosen) field.setCustomValidity(choiceMsg);
-            continue;
-          }
           if (field.required && !field.value.trim()) {
             field.setCustomValidity(requiredMsg);
             continue;
@@ -332,7 +326,6 @@ const jsonLd = JSON.stringify({
           company: String(data.company || ""),
           email: String(data.email || ""),
           message: String(data.message || ""),
-          direction: String(data.direction || ""),
           website: String(data.website || ""),
         };
         if (fields.website.trim()) {

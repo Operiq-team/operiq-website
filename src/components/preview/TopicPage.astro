@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteEnd from "./SiteEnd.astro";
+import { pathFor, type Locale, type PageId } from "../../i18n";
+import { preview } from "../../i18n/preview";
+
+interface Props {
+  locale?: Locale;
+  topic: "retail" | "centres" | "portfolio" | "warehouse" | "existing";
+}
+
+const { locale = "nb", topic } = Astro.props;
+const copy = preview(locale);
+const page = copy.topics[topic];
+const pageId: Record<Props["topic"], PageId> = {
+  retail: "retail",
+  centres: "commercial",
+  portfolio: "portfolio",
+  warehouse: "warehouse",
+  existing: "existing",
+};
+---
+
+<Base title={page.title} description={page.description} path={pathFor(locale, pageId[topic])} locale={locale} bare>
+  <div class="pv">
+    <article class="pv-topic">
+      <h1>{page.heading}</h1>
+      <p class="pv-lead">{page.lead}</p>
+      {page.body.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="pv-topic-act"><a class="pv-btn" href={pathFor(locale, "contact")}>{page.cta}</a></p>
+      <p><a class="pv-textlink" href={pathFor(locale, "secureHome")}>{copy.backToSecure}</a></p>
+    </article>
+    <SiteEnd locale={locale} />
+  </div>
+</Base>

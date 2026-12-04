@@ -8,7 +8,7 @@
  * mailto link and nothing is sent from the server.
  */
 
-import { buildEnquiryMailto, enquiryDirectionLabel, enquiryRecipient, readEnquiry, replyToAddress } from "../../src/lib/site-contact.js";
+import { buildEnquiryMailto, enquiryRecipient, readEnquiry, replyToAddress } from "../../src/lib/site-contact.js";
 import { parseAddress } from "../../src/lib/mailer.js";
 
 function json(body, status) {
@@ -88,12 +88,10 @@ export async function onRequestPost(context) {
   }
 
   const en = parsed.value.locale === "en";
-  const direction = enquiryDirectionLabel(parsed.value.direction, parsed.value.locale);
   const text = [
     `${en ? "Name" : "Navn"}: ${parsed.value.name}`,
     `${en ? "Company" : "Firma"}: ${parsed.value.company}`,
     `${en ? "Email" : "E-post"}: ${parsed.value.email}`,
-    `${en ? "Direction" : "Retning"}: ${direction}`,
     "",
     parsed.value.message,
   ].join("\n");

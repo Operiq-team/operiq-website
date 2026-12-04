@@ -8,21 +8,25 @@ import EmailAddress from "../../components/EmailAddress.astro";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const en = locale === "en";
-const title = en ? "Contact Operiq" : "Kontakt Operiq";
+const heading = en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler";
+const title = `${heading} – Operiq`;
 const description = en
-  ? "Are you planning a new surveillance system, an upgrade or a property operations project? Email post@operiq.no. Karl Johans gate 11, 0154 Oslo."
-  : "Planlegger dere et nytt kameraanlegg, en oppgradering eller et prosjekt innen eiendomsdrift? E-post post@operiq.no. Karl Johans gate 11, 0154 Oslo.";
+  ? "Contact Operiq about new surveillance systems, upgrades or multi-site rollouts. Email post@operiq.no."
+  : "Forespørsler om nye kameraanlegg, modernisering og utrulling. E-post post@operiq.no.";
 const before = en
-  ? "Are you planning a new surveillance system, an upgrade or a property operations project? Tell us about the property and what you need. You can send invitations to tender and tender documents directly to"
-  : "Planlegger dere et nytt kameraanlegg, en oppgradering eller et prosjekt innen eiendomsdrift? Fortell kort om eiendommen og hva dere trenger hjelp til. Anbudsinnbydelser og konkurransegrunnlag kan sendes direkte til";
+  ? "Contact Operiq about new surveillance systems, upgrades or multi-site rollouts. Private and public sector organisations can reach us at"
+  : "Vi tar imot forespørsler om nye kameraanlegg, modernisering og utrulling på tvers av flere eiendommer. Private og offentlige oppdragsgivere kan kontakte Operiq på";
+const after = en
+  ? "For a published tender, please include the tender reference and a link to the procurement documents."
+  : "Gjelder det en kunngjort konkurranse, oppgi gjerne konkurransereferanse og lenke til konkurransegrunnlaget.";
 ---
 
 <Base title={title} description={description} path={pathFor(locale, "contact")} locale={locale} bare>
   <div class="pv">
     <section class="pv-contact-page" id="kontakt">
-      <h1>{title}</h1>
+      <h1>{heading}</h1>
       <p>
-        {before} <EmailAddress />.
+        {before} <EmailAddress />. {after}
       </p>
       <SiteContact locale={locale} />
     </section>
