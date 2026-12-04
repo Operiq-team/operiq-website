@@ -82,8 +82,13 @@ for (const file of files) {
       "",
     );
   }
-  if (rel === path.join("kamera-info", "index.html") || rel === path.join("en", "camera-notice", "index.html")) {
-    scanned = scanned.replaceAll("Fauna Kirkeristen AS", "");
+  if (
+    rel === path.join("kamera-info", "index.html") ||
+    rel === path.join("en", "camera-notice", "index.html") ||
+    rel === path.join("secure", "index.html") ||
+    rel === path.join("en", "secure", "index.html")
+  ) {
+    scanned = scanned.replaceAll("Fauna Kirkeristen AS", "").replaceAll("Fauna Eiendom", "");
   }
   const emails = html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
   const signPage = rel === path.join("kamera-info", "index.html") || rel === path.join("en", "camera-notice", "index.html");
@@ -507,11 +512,14 @@ if (!englishSecure.includes('href="/en/contact/"')) {
   fail("English secure page tender link is wrong");
 }
 if (!englishSecure.includes('href="#projects"')) fail("English secure page project link does not go to the references");
-if (!englishSecure.includes("Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen.")) {
-  fail("English secure page is missing the Kirkeristen sentence");
+if (!englishSecure.includes("Fauna Kirkeristen AS commissioned Operiq to design and deliver the property&#39;s video surveillance system and data network.")) {
+  fail("English secure page is missing the Kirkeristen commission sentence");
 }
-if (!englishSecure.includes("We chose fibre to cover the long cable runs and allow the network to support access control and network services for tenants in the future.")) {
+if (!englishSecure.includes("We chose fibre because of the long distances between connection points.")) {
   fail("English secure page is missing the Kirkeristen fibre sentence");
+}
+if (!englishSecure.includes("Operiq is also responsible for operating and maintaining the surveillance system.")) {
+  fail("English secure page is missing the Kirkeristen operations sentence");
 }
 if (!englishSecure.includes('id="hegdehaugsveien"')) fail("English secure page is missing the Hegdehaugsveien anchor");
 if (!englishSecure.includes("Operiq can look after the surveillance system after handover.")) {
@@ -540,11 +548,14 @@ if (!norwegianSecure.includes(">Inviter oss til å gi tilbud<")) fail("Secure pa
 if (!norwegianSecure.includes('href="/kontakt/"')) {
   fail("Secure page tender link is wrong");
 }
-if (!norwegianSecure.includes("Operiq har ansvar for prosjektering, installasjon og løpende drift av kamerasystemet på Kirkeristen.")) {
-  fail("Secure page is missing the Kirkeristen sentence");
+if (!norwegianSecure.includes("Fauna Kirkeristen AS ga Operiq oppdraget med å prosjektere og levere kameraovervåking og datanett for eiendommen.")) {
+  fail("Secure page is missing the Kirkeristen commission sentence");
 }
-if (!norwegianSecure.includes("Vi valgte fiber på grunn av de lange kabelstrekkene og for å legge til rette for fremtidig adgangskontroll og nettverkstjenester for leietakerne.")) {
+if (!norwegianSecure.includes("Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene.")) {
   fail("Secure page is missing the Kirkeristen fibre sentence");
+}
+if (!norwegianSecure.includes("Operiq har også ansvar for drift og oppfølging av kamerasystemet.")) {
+  fail("Secure page is missing the Kirkeristen operations sentence");
 }
 if (!norwegianSecure.includes('id="hegdehaugsveien"')) fail("Secure page is missing the Hegdehaugsveien anchor");
 if (!norwegianSecure.includes("Operiq kan følge opp kamerasystemet etter overlevering.")) {
@@ -621,10 +632,7 @@ for (const [name, html] of [
   ["English property", englishProperty],
 ]) {
   if (/Nkom/i.test(html)) fail(`${name} mentions Nkom`);
-  const statusScan = name === "Secure"
-    ? html.replaceAll("Vi valgte fiber på grunn av de lange kabelstrekkene og for å legge til rette for fremtidig adgangskontroll og nettverkstjenester for leietakerne.", "")
-    : html;
-  if (/\b(ferdig|i bruk|planlagt)\b/i.test(statusScan)) fail(`${name} uses a status word`);
+  if (/\b(ferdig|i bruk|planlagt)\b/i.test(html)) fail(`${name} uses a status word`);
   if (/\d+\s*kamera/i.test(html)) fail(`${name} states a camera count`);
   if (/\/img\/preview\/sebastian/.test(html)) fail(`${name} still shows the portrait`);
   if (name !== "Home" && name !== "English home" && !html.includes('href="/om-oss/"') && !html.includes('href="/en/about/"')) {

@@ -88,14 +88,22 @@ export function preview(locale: Locale) {
       : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirkTitle: "Kirkeristen, Oslo",
-    kirkKicker: en ? "Camera surveillance and fibre infrastructure" : "Kameraovervåking og fiberinfrastruktur",
-    kirk: en
-      ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre to cover the long cable runs and allow the network to support access control and network services for tenants in the future."
-      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kamerasystemet på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene og for å legge til rette for fremtidig adgangskontroll og nettverkstjenester for leietakerne.",
+    kirkKicker: en ? "Video surveillance and network infrastructure" : "Kameraovervåking og digital infrastruktur",
+    kirkClient: en ? "Client: Fauna Kirkeristen AS" : "Oppdragsgiver: Fauna Kirkeristen AS",
+    kirkParas: en
+      ? [
+          "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. Over the coming years, the historic property will be refurbished to accommodate restaurants, retail outlets and other tenants.",
+          "Fauna Kirkeristen AS commissioned Operiq to design and deliver the property's video surveillance system and data network. The scope includes fibre links, an internal network and wireless connectivity. We chose fibre because of the long distances between connection points. It also gives the owner the option to use the network for access control and tenant connectivity as the property develops.",
+          "Operiq is also responsible for operating and maintaining the surveillance system.",
+        ]
+      : [
+          "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum. De kommende årene skal det historiske anlegget rehabiliteres og gi plass til restauranter, utsalgssteder og andre leietakere.",
+          "Fauna Kirkeristen AS ga Operiq oppdraget med å prosjektere og levere kameraovervåking og datanett for eiendommen. Leveransen omfatter fiber, internt nettverk og trådløst nett. Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene. Det gir også eieren mulighet til å bruke nettet til adgangskontroll og nettverkstjenester for leietakerne etter hvert som eiendommen utvikles.",
+          "Operiq har også ansvar for drift og oppfølging av kamerasystemet.",
+        ],
     kirkAlt: en
-      ? "A white dome security camera on a light wall."
-      : "Et hvitt kuppelkamera på en lys vegg.",
-    kirkCaption: en ? "Illustrative photo" : "Illustrasjonsfoto",
+      ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
+      : "Kirkeristens opplyste teglfasade og buede inngangsparti i Oslo.",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
     hegdeKicker: en ? "Camera surveillance in a housing cooperative with commercial premises" : "Kameraovervåking i borettslag med næringslokaler",
     hegde: en

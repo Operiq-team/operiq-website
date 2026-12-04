@@ -18,12 +18,12 @@ Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre t
 
 Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke.
 
-Kirkeristen-bildet ligger i repoet som `public/img/kirkeristen-buegang-{480,800,1200,1600}.webp`, men vises ikke før Fredrik Hansson har godkjent det. Kortet bruker midlertidig `dome-camera`. Det er et Unsplash-foto av Bernard Hermant. Kilden er 6000×4000 (3:2). Utsnittet er 4:3, sentrert på kuppelen: venstre 2137, topp 1739, bredde 1728, høyde 1296, uten mørklegging eller fargetoning. Det er merket «Illustrasjonsfoto» / «Illustrative photo». Det er ikke et Operiq-anlegg og ikke Kirkeristen. Lisens: [Unsplash License](https://unsplash.com/license/) (gratis kommersiell bruk, kreditering ikke påkrevd). For å sette Kirkeristen tilbake: pek `src` og `srcset` i `src/components/preview/SecurePage.astro` på `/img/kirkeristen-buegang-{480,800,1200,1600}.webp`, fjern bildeteksten, og sett `kirkAlt` i `src/i18n/preview.ts` tilbake til setningene om buegangen. Ikke vis «Foto: Fredrik Hansson» før tillatelsen er bekreftet.
+Kirkeristen-kortet bruker Operiqs eget nattfoto av eiendommen, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`. Originalen er 1448×1086 og allerede 4:3, så hele bildet vises uten beskjæring, mørklegging, fargetoning eller bildetekst. Det er et eiendomsfoto og trenger ingen fotokreditering. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
 
 | Fil | Fotograf | Kilde |
 | --- | --- | --- |
 | hero-kamera-fasade | Giant Asparagus | https://www.pexels.com/photo/outdoor-surveillance-camera-on-building-wall-37591149/ |
-| dome-camera | Bernard Hermant | https://unsplash.com/photos/white-and-black-dome-security-camera-Xm3SPoOvNXs |
+| kirkeristen-natt | Operiq | Eget bearbeidet nattfoto av Kirkeristen. Ingen kreditering. |
 | kamera-bygningshjorne | Giant Asparagus | https://www.pexels.com/photo/modern-security-cameras-on-urban-building-corner-37591159/ |
 | naeringsbygg-fasade | Atlantic Ambience | https://www.pexels.com/photo/exterior-design-of-a-commercial-building-12955940/ |
 | bygg-hjorne-lys | Adrien Olichon | https://www.pexels.com/photo/low-angle-shot-of-a-building-perspective-with-white-and-black-exterior-3137040/ |
