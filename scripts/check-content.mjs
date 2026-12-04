@@ -421,7 +421,7 @@ if (!englishHome.includes('class="lang-switch"')) fail("English home is missing 
 if (!englishHome.includes("System design and installation for commercial properties and retail chains.")) {
   fail("English home is missing the camera line");
 }
-if (!englishHome.includes("Explore examples of our video surveillance work.")) {
+if (!englishHome.includes("See how we designed each system.")) {
   fail("English home is missing the projects line");
 }
 if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Selected projects<")) {
@@ -551,8 +551,8 @@ function menuOrder(html, items) {
 }
 if (!menuOrder(norwegianSecure, ["Kameraanlegg", "Referanser", "Om oss", "Kontakt"])) fail("Secure menu order is wrong");
 if (!menuOrder(norwegianProperty, ["Kameraanlegg", "Referanser", "Om oss", "Kontakt"])) fail("Drift menu order is wrong");
-if (!menuOrder(englishSecure, ["Video surveillance", "Projects", "About", "Contact"])) fail("English secure menu order is wrong");
-if (!menuOrder(englishProperty, ["Video surveillance", "Projects", "About", "Contact"])) fail("English property menu order is wrong");
+if (!menuOrder(englishSecure, ["Surveillance systems", "Projects", "About", "Contact"])) fail("English secure menu order is wrong");
+if (!menuOrder(englishProperty, ["Surveillance systems", "Projects", "About", "Contact"])) fail("English property menu order is wrong");
 if (!norwegianSecure.includes('href="/secure/#referanser"') || !norwegianSecure.includes('id="referanser"') || !norwegianSecure.includes('id="projects"')) {
   fail("Secure page is missing the reference anchors");
 }

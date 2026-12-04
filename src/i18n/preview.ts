@@ -9,7 +9,7 @@ export function preview(locale: Locale) {
       : "Operiq – Kameraanlegg for næringsbygg og butikkjeder",
     homeTabTitle: en ? "Operiq – Surveillance systems" : "Operiq – Overvåkingssystemer",
     homeDescription: en
-      ? "System design and installation for commercial properties and retail chains. Explore examples of our video surveillance work."
+      ? "System design and installation for commercial properties and retail chains. See how we designed each system."
       : "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder. Se et utvalg av våre kameraprosjekter.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraanlegg",
     fieldSecureHeadingNext: en ? "Kameraanlegg" : "Surveillance systems",
@@ -19,9 +19,9 @@ export function preview(locale: Locale) {
     fieldProjectsHeading: en ? "Selected projects" : "Referanseprosjekter",
     fieldProjectsHeadingNext: en ? "Referanseprosjekter" : "Selected projects",
     fieldProjectsText: en
-      ? "Explore examples of our video surveillance work."
+      ? "See how we designed each system."
       : "Se et utvalg av våre kameraprosjekter.",
-    menuSecure: en ? "Video surveillance" : "Kameraanlegg",
+    menuSecure: en ? "Surveillance systems" : "Kameraanlegg",
     menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
 
