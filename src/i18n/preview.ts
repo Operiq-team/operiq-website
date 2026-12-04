@@ -98,6 +98,7 @@ export function preview(locale: Locale) {
     cred: en
       ? "Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+    sectorsLabel: en ? "Applications" : "Bruksområder",
     sectors: en
       ? [
           ["Retail chains", "retail"],
@@ -135,9 +136,6 @@ export function preview(locale: Locale) {
     formCompany: en ? "Organisation" : "Virksomhet",
     formEmail: en ? "Email" : "E-post",
     formMessage: en ? "Message" : "Melding",
-    formDirection: en ? "This concerns" : "Dette gjelder",
-    formDrift: en ? "Property operations" : "Eiendomsdrift",
-    formSecure: en ? "Surveillance systems" : "Kameraanlegg",
     formSend: en ? "Send enquiry" : "Send forespørsel",
     formOk: en
       ? "Thank you for your enquiry. We have received your message."

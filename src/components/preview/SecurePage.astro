@@ -49,10 +49,13 @@ const bands = [
       ))}
     </section>
 
-    <nav class="pv-sectors" aria-label={copy.refs}>
-      {copy.sectors.map(([label, id]) => (
-        <a href={pathFor(locale, id as PageId)}>{label}</a>
-      ))}
+    <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
+      <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
+      <div class="pv-sector-links">
+        {copy.sectors.map(([label, id]) => (
+          <a href={pathFor(locale, id as PageId)}>{label}</a>
+        ))}
+      </div>
     </nav>
 
     <section class="pv-refs">
@@ -79,6 +82,6 @@ const bands = [
       <p>{copy.cred}</p>
     </section>
 
-    <SiteEnd locale={locale} heading={copy.secureContactH} lead={copy.secureContactLead} mail direction="secure" />
+    <SiteEnd locale={locale} heading={copy.secureContactH} lead={copy.secureContactLead} mail />
   </div>
 </Base>

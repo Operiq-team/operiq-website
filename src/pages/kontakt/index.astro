@@ -8,7 +8,8 @@ import EmailAddress from "../../components/EmailAddress.astro";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const en = locale === "en";
-const title = en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler";
+const heading = en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler";
+const title = `${heading} – Operiq`;
 const description = en
   ? "Contact Operiq about new surveillance systems, upgrades or multi-site rollouts. Email post@operiq.no."
   : "Forespørsler om nye kameraanlegg, modernisering og utrulling. E-post post@operiq.no.";
@@ -23,7 +24,7 @@ const after = en
 <Base title={title} description={description} path={pathFor(locale, "contact")} locale={locale} bare>
   <div class="pv">
     <section class="pv-contact-page" id="kontakt">
-      <h1>{title}</h1>
+      <h1>{heading}</h1>
       <p>
         {before} <EmailAddress />. {after}
       </p>

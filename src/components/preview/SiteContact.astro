@@ -6,10 +6,9 @@ import { businessAddressLine } from "../../site";
 
 interface Props {
   locale?: Locale;
-  direction?: "secure" | "drift";
 }
 
-const { locale = "nb", direction } = Astro.props;
+const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
 ---
 
@@ -48,25 +47,6 @@ const copy = preview(locale);
     {copy.formMessage}
     <textarea name="message" rows="4" required></textarea>
   </label>
-  {
-    direction ? (
-      <input type="hidden" name="direction" value={direction} />
-    ) : (
-      <fieldset class="pv-segment">
-        <legend>{copy.formDirection}</legend>
-        <div class="pv-segment-row">
-          <label class="pv-segment-opt">
-            <input type="radio" name="direction" value="secure" required />
-            <span>{copy.formSecure}</span>
-          </label>
-          <label class="pv-segment-opt">
-            <input type="radio" name="direction" value="drift" />
-            <span>{copy.formDrift}</span>
-          </label>
-        </div>
-      </fieldset>
-    )
-  }
   <button class="pv-btn" type="submit">{copy.formSend}</button>
   <p class="pv-form-status" role="status"></p>
 </form>

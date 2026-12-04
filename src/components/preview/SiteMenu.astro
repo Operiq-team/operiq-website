@@ -129,7 +129,7 @@ function current(href: string) {
   let barBoxes: Array<{ index: number; link: HTMLAnchorElement; left: number; right: number; top: number; bottom: number }> = [];
 
   function barAnchors() {
-    return [...document.querySelectorAll<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a")];
+    return [...document.querySelectorAll<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a, .pv-hero-copy a.pv-btn")];
   }
 
   function visibleAnchors() {
@@ -255,7 +255,7 @@ function current(href: string) {
       "click",
       (event) => {
         const target = event.target;
-        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a") : null;
+        const direct = target instanceof Element ? target.closest<HTMLAnchorElement>(".menu-logo, .menu-links a, .lang-switch a, .pv-hero-copy a.pv-btn") : null;
         const link = direct || (document.documentElement.dataset.vt ? barLinkAt(event.clientX, event.clientY) : undefined);
         if (!link) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
