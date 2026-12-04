@@ -54,7 +54,7 @@ export function preview(locale: Locale) {
           ],
           [
             "Installation and handover",
-            "One project manager follows the delivery from the site survey through to handover. We coordinate the installation, test that the cameras, recording and software work together, and hand over the documentation your team needs to operate the system.",
+            "A single project manager oversees the work from the initial site survey through to handover. We coordinate the installation, test that the cameras, recording and software work together, and hand over the documentation your team needs to operate the system.",
           ],
           [
             "Upgrades and expansion",
@@ -90,8 +90,8 @@ export function preview(locale: Locale) {
     kirkTitle: "Kirkeristen, Oslo",
     kirkKicker: en ? "Camera surveillance and fibre infrastructure" : "Kameraovervåking og fiberinfrastruktur",
     kirk: en
-      ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre because of the long cable runs. The network is planned so that the property owner can later use it for access control and network services for tenants."
-      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kamerasystemet på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene. Nettet er planlagt slik at gårdeieren senere kan bruke det til adgangskontroll og nettverkstjenester for leietakerne.",
+      ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre to cover the long cable runs and allow the network to support access control and network services for tenants in the future."
+      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kamerasystemet på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene og for å legge til rette for fremtidig adgangskontroll og nettverkstjenester for leietakerne.",
     kirkAlt: en
       ? "A white dome security camera on a light wall."
       : "Et hvitt kuppelkamera på en lys vegg.",
@@ -188,11 +188,11 @@ export function preview(locale: Locale) {
     aboutMenu: en ? "About" : "Om oss",
     aboutTitle: en ? "About Operiq" : "Om Operiq",
     aboutDescription: en
-      ? "Operiq brings together surveillance system design and project management. We design cameras, networks, storage and software to work together and manage delivery from initial requirements through to handover."
+      ? "Operiq brings together surveillance system design and project management. We design the system so that cameras, network infrastructure, storage and software work together. We manage the project from initial requirements through to handover."
       : "Operiq kombinerer teknisk prosjektering og prosjektledelse innen kameraovervåking. Vi planlegger kameraer, nettverk, lagring og programvare som ett system og følger leveransen fra kravavklaring til overlevering.",
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
-      ? "Operiq brings together surveillance system design and project management. We design cameras, networks, storage and software to work together and manage delivery from initial requirements through to handover. Our experience in property operations informs how we plan for day-to-day use and maintenance."
+      ? "Operiq brings together surveillance system design and project management. We design the system so that cameras, network infrastructure, storage and software work together. We manage the project from initial requirements through to handover. Our experience in property operations informs how we plan for day-to-day use and maintenance."
       : "Operiq kombinerer teknisk prosjektering og prosjektledelse innen kameraovervåking. Vi planlegger kameraer, nettverk, lagring og programvare som ett system og følger leveransen fra kravavklaring til overlevering. Erfaring fra teknisk eiendomsdrift gir oss et praktisk perspektiv på hvordan systemene skal brukes og vedlikeholdes.",
     aboutDriftLink: en ? "Operiq Property: technical operations and project coordination" : "Operiq Drift: teknisk drift og prosjektoppfølging",
     aboutName: "Sebastian Godtfredsen",
