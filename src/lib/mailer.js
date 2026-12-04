@@ -19,12 +19,18 @@ export function parseAddress(value) {
   return raw.replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 }
 
-export function mailConfig(env) {
+export function mailTransport(env) {
   const apiKey = String(env?.RESEND_API_KEY || "").trim();
-  const to = parseAddress(env?.CONTACT_TO);
   const from = parseAddress(env?.CONTACT_FROM);
-  if (!apiKey || !to || !from) return null;
-  return { apiKey, to, from };
+  if (!apiKey || !from) return null;
+  return { apiKey, from };
+}
+
+export function mailConfig(env) {
+  const transport = mailTransport(env);
+  const to = parseAddress(env?.CONTACT_TO);
+  if (!transport || !to) return null;
+  return { ...transport, to };
 }
 
 export function inquiryText(inquiry, locale = "nb") {
@@ -44,8 +50,9 @@ export function inquiryText(inquiry, locale = "nb") {
   ].join("\n");
 }
 
-export async function sendEnquiry({ config, inquiry, locale, fetchImpl = globalThis.fetch }) {
-  const subject = inquirySubject(inquiry, locale);
+export async function sendEnquiry({ config, inquiry, locale, to, subjectPrefix = "", fetchImpl = globalThis.fetch }) {
+  const recipient = String(to || config.to || "").trim();
+  const subject = `${subjectPrefix}${inquirySubject(inquiry, locale)}`;
   const response = await fetchImpl("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -54,7 +61,7 @@ export async function sendEnquiry({ config, inquiry, locale, fetchImpl = globalT
     },
     body: JSON.stringify({
       from: config.from,
-      to: [config.to],
+      to: [recipient],
       reply_to: inquiry.email,
       subject,
       text: inquiryText(inquiry, locale),

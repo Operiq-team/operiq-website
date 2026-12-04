@@ -11,7 +11,7 @@
 import { submissionIsTooFast } from "../../src/lib/form-stamp.js";
 import { buildEnquiryMailto, enquiryRecipient, readEnquiry, replyToAddress } from "../../src/lib/site-contact.js";
 import { parseAddress } from "../../src/lib/mailer.js";
-import { requestHostname, turnstileMailMode, verifyTurnstile } from "../../src/lib/turnstile.js";
+import { formDeliveryPlan, PREVIEW_TEST_SUBJECT_PREFIX, requestHostname, verifyTurnstile } from "../../src/lib/turnstile.js";
 
 function json(body, status) {
   return new Response(JSON.stringify(body), {
@@ -95,8 +95,8 @@ export async function onRequestPost(context) {
   const en = parsed.value.locale === "en";
   const host = requestHostname(request);
   const secret = String(env?.TURNSTILE_SECRET_KEY || "").trim();
-  const mailMode = turnstileMailMode(secret, host);
-  if (mailMode === "refuse") {
+  const plan = formDeliveryPlan({ secret, requestHost: host, env });
+  if (plan.mode === "refuse") {
     return formPost
       ? redirect(payload.next, "0")
       : json({ ok: false, delivered: false, error: turnstileMessage(en) }, 403);
@@ -129,16 +129,17 @@ export async function onRequestPost(context) {
       : json({ ok: false, delivered: false, error: turnstileMessage(en) }, 403);
   }
 
-  if (mailMode === "simulate") {
+  if (plan.mode === "simulate") {
     return formPost ? redirect(payload.next, "1") : json({ ok: true, delivered: true, simulated: true }, 200);
   }
 
-  const recipient = enquiryRecipient(env);
+  const preview = plan.mode === "preview-test";
+  const recipient = preview ? plan.to : enquiryRecipient(env);
   const mailto = buildEnquiryMailto(parsed.value);
   const apiKey = String(env?.RESEND_API_KEY || "").trim();
   const from = parseAddress(env?.CONTACT_FROM);
-  const recipientConfigured = String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
-  if (!apiKey || !from || !recipientConfigured) {
+  const recipientConfigured = preview || String(env?.CONTACT_TO || env?.SITE_CONTACT_TO || "").trim();
+  if (!apiKey || !from || !recipientConfigured || !recipient) {
     return formPost
       ? redirect(payload.next, "0")
       : json({ ok: false, delivered: false, error: deliveryMessage(en), mailto }, 503);
@@ -156,7 +157,7 @@ export async function onRequestPost(context) {
   const message = {
     from,
     to: [recipient],
-    subject: en ? "Contact Operiq" : "Kontakt Operiq",
+    subject: `${preview ? PREVIEW_TEST_SUBJECT_PREFIX : ""}${en ? "Contact Operiq" : "Kontakt Operiq"}`,
     text,
   };
   if (replyTo) {

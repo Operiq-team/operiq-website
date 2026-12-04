@@ -500,7 +500,7 @@ export const en = {
     howH: "How the form is sent",
     how1: "The form sends name, company, email and message to post@operiq.no. The email is sent with Resend. The website does not keep a copy of the form. If sending fails, the page shows an error and the text you wrote stays in the form so you can try again.",
     how2: "You can also write directly to post@operiq.no.",
-    turnstile: "To limit automated spam, the form uses Cloudflare Turnstile, an invisible security check. Cloudflare processes technical signals, including the IP address, to tell people from automated submissions. Details are in",
+    turnstile: "To limit automated spam, the form uses Cloudflare Turnstile, a security check. Cloudflare processes technical signals, including the IP address, to tell people from automated submissions. Details are in",
     turnstileLink: "Cloudflare’s privacy addendum",
     whoRecH: "Who receives the details",
     whoRec: "Email to post@operiq.no is stored in the company’s email system and read by the people who handle enquiries at Operiq. We do not sell the details and we do not use them for a newsletter.",

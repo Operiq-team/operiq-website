@@ -498,7 +498,7 @@ export const no = {
     howH: "Slik sendes skjemaet",
     how1: "Skjemaet sender navn, firma, e-post og melding til post@operiq.no. E-posten sendes med Resend. Nettstedet tar ikke vare på en kopi av skjemaet. Hvis sendingen ikke går gjennom, viser siden en feilmelding, og teksten du har skrevet blir stående så du kan prøve igjen.",
     how2: "Du kan også skrive direkte til post@operiq.no.",
-    turnstile: "For å begrense automatisert søppelpost bruker skjemaet Cloudflare Turnstile, en usynlig sikkerhetssjekk. Cloudflare behandler tekniske signaler, blant annet IP-adresse, for å skille mennesker fra automatiserte innsendinger. Nærmere informasjon står i",
+    turnstile: "For å begrense automatisert søppelpost bruker skjemaet Cloudflare Turnstile, en sikkerhetssjekk. Cloudflare behandler tekniske signaler, blant annet IP-adresse, for å skille mennesker fra automatiserte innsendinger. Nærmere informasjon står i",
     turnstileLink: "Cloudflares personverntillegg",
     whoRecH: "Hvem som mottar opplysningene",
     whoRec: "E-post til post@operiq.no lagres i virksomhetens e-postsystem og leses av dem som behandler henvendelser hos Operiq. Vi selger ikke opplysningene og bruker dem ikke til et nyhetsbrev.",

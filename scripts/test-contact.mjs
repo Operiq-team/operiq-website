@@ -9,7 +9,8 @@ import { isMeasuredSubmission, thanksPathFor } from "../src/lib/form-success.js"
 import { buildMailto, parseInquiry } from "../src/lib/inquiry.js";
 import { mailConfig, sendEnquiry } from "../src/lib/mailer.js";
 import { createRateLimiter } from "../src/lib/rate-limit.js";
-import { TURNSTILE_VERIFY_URL, turnstileHostnameAllowed, turnstileHostsMatch, verifyTurnstile } from "../src/lib/turnstile.js";
+import { PRODUCTION_TURNSTILE_SITE_KEY, resolveTurnstileSiteKey } from "../src/lib/turnstile-site-key.js";
+import { PREVIEW_TEST_SUBJECT_PREFIX, TURNSTILE_VERIFY_URL, turnstileHostAccepted, verifyTurnstile } from "../src/lib/turnstile.js";
 
 function mailtoSubject(href) {
   return new URLSearchParams(href.slice(href.indexOf("?") + 1)).get("subject");
@@ -319,7 +320,7 @@ test("an old signed stamp is authoritative and a fast client clock does not drop
       now,
       ip: "203.0.113.9",
       url: "https://cursor-contact-turnstile-9f4e.operiq-website.pages.dev/api/contact",
-      env: { ...ready, TURNSTILE_SECRET_KEY: STAMP_SECRET },
+      env: { ...ready, TURNSTILE_SECRET_KEY: STAMP_SECRET, CONTACT_TEST_RECIPIENT: "operiq@mail.grokbot.com" },
       turnstileFetch: async (url, init) => {
         calls.push({ url, body: init.body });
         return passedTurnstile("cursor-contact-turnstile-9f4e.operiq-website.pages.dev");
@@ -341,8 +342,10 @@ test("an old signed stamp is authoritative and a fast client clock does not drop
   assert.equal(params.get("response"), "widget-token");
   assert.equal(params.get("remoteip"), "203.0.113.9");
   const sent = JSON.parse(calls[1].body);
+  assert.deepEqual(sent.to, ["operiq@mail.grokbot.com"]);
   assert.equal(sent.reply_to, "ada@example.com");
-  assert.equal(sent.subject, "Forespørsel til Operiq – Nytt anlegg");
+  assert.equal(sent.subject, `${PREVIEW_TEST_SUBJECT_PREFIX}Forespørsel til Operiq – Nytt anlegg`);
+  assert.equal(sent.to.includes("post@operiq.no"), false);
 });
 
 test("a failed siteverify sends no email", async () => {
@@ -408,6 +411,7 @@ test("verifyTurnstile posts the token and omits a missing remote ip", async () =
   const ok = await verifyTurnstile({
     token: "widget-token",
     secret: STAMP_SECRET,
+    expectedHostname: "operiq.no",
     fetchImpl: async (url, init) => {
       seen = { url, redirect: init.redirect, params: new URLSearchParams(init.body) };
       return passedTurnstile();
@@ -443,17 +447,23 @@ test("verifyTurnstile posts the token and omits a missing remote ip", async () =
   assert.equal(dummy.ok, true);
 });
 
-test("turnstile hostnames are limited to the site and its pages previews", () => {
-  assert.equal(turnstileHostnameAllowed("operiq.no"), true);
-  assert.equal(turnstileHostnameAllowed("www.operiq.no"), true);
-  assert.equal(turnstileHostnameAllowed("operiq-website.pages.dev"), true);
-  assert.equal(turnstileHostnameAllowed("cursor-contact-turnstile-9f4e.operiq-website.pages.dev"), true);
-  assert.equal(turnstileHostnameAllowed("localhost"), true);
-  assert.equal(turnstileHostnameAllowed("evil.example"), false);
-  assert.equal(turnstileHostnameAllowed("notoperiq-website.pages.dev"), false);
-  assert.equal(turnstileHostnameAllowed("operiq.no.evil.example"), false);
-  assert.equal(turnstileHostsMatch("www.operiq.no", "operiq.no"), true);
-  assert.equal(turnstileHostsMatch("preview.operiq-website.pages.dev", "operiq.no"), false);
+test("the site key comes from the build environment", () => {
+  assert.equal(resolveTurnstileSiteKey({}), PRODUCTION_TURNSTILE_SITE_KEY);
+  assert.equal(resolveTurnstileSiteKey({ CF_PAGES: "1", CF_PAGES_BRANCH: "main" }), PRODUCTION_TURNSTILE_SITE_KEY);
+  assert.equal(resolveTurnstileSiteKey({ CF_PAGES: "1", CF_PAGES_BRANCH: "cursor/kirkeristen-night-9449" }), "");
+  assert.equal(resolveTurnstileSiteKey({ PUBLIC_TURNSTILE_SITE_KEY: "0xPREVIEW", CF_PAGES: "1", CF_PAGES_BRANCH: "preview" }), "0xPREVIEW");
+});
+
+test("turnstile hostnames stay inside the environment that received the form", () => {
+  assert.equal(turnstileHostAccepted("operiq.no", "www.operiq.no"), true);
+  assert.equal(turnstileHostAccepted("www.operiq.no", "operiq.no"), true);
+  assert.equal(turnstileHostAccepted("d63ec280.operiq-website.pages.dev", "d63ec280.operiq-website.pages.dev"), true);
+  assert.equal(turnstileHostAccepted("d63ec280.operiq-website.pages.dev", "operiq.no"), false);
+  assert.equal(turnstileHostAccepted("operiq.no", "d63ec280.operiq-website.pages.dev"), false);
+  assert.equal(turnstileHostAccepted("other.operiq-website.pages.dev", "d63ec280.operiq-website.pages.dev"), false);
+  assert.equal(turnstileHostAccepted("localhost", "localhost"), false);
+  assert.equal(turnstileHostAccepted("evil.example", "operiq.no"), false);
+  assert.equal(turnstileHostAccepted("operiq.no.evil.example", "operiq.no"), false);
 });
 
 test("stamps round-trip and a forged stamp does not count as time served", async () => {
@@ -851,5 +861,116 @@ test("a dummy Turnstile secret simulates preview mail and is refused in producti
     },
   });
   assert.equal(failed.status, 403);
+  assert.equal(calls, 0);
+});
+
+test("a preview with a real secret mails only the test recipient", async () => {
+  let calls = 0;
+  let sent;
+  const response = await siteContactPost({
+    request: new Request("https://472065e0.operiq-website.pages.dev/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, "cf-turnstile-response": "widget-token" }),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      CONTACT_TO: "post@operiq.no",
+      CONTACT_TEST_RECIPIENT: "operiq@mail.grokbot.com",
+      TURNSTILE_SECRET_KEY: STAMP_SECRET,
+    },
+    turnstileFetch: pageTurnstile("472065e0.operiq-website.pages.dev"),
+    fetchImpl: async (_url, init) => {
+      calls += 1;
+      sent = JSON.parse(init.body);
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).delivered, true);
+  assert.equal(calls, 1);
+  assert.deepEqual(sent.to, ["operiq@mail.grokbot.com"]);
+  assert.equal(sent.subject, `${PREVIEW_TEST_SUBJECT_PREFIX}Kontakt Operiq`);
+  assert.equal(JSON.stringify(sent).includes("post@operiq.no"), false);
+});
+
+test("a preview without a test recipient simulates and does not mail", async () => {
+  for (const recipient of [undefined, "post@operiq.no"]) {
+    let calls = 0;
+    const response = await siteContactPost({
+      request: new Request("https://472065e0.operiq-website.pages.dev/api/site-contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...pageEnquiry, "cf-turnstile-response": "widget-token" }),
+      }),
+      env: {
+        RESEND_API_KEY: "k",
+        CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+        CONTACT_TO: "post@operiq.no",
+        CONTACT_TEST_RECIPIENT: recipient,
+        TURNSTILE_SECRET_KEY: STAMP_SECRET,
+      },
+      turnstileFetch: pageTurnstile("472065e0.operiq-website.pages.dev"),
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response("{}", { status: 200 });
+      },
+    });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.simulated, true);
+    assert.equal(calls, 0);
+  }
+});
+
+test("production ignores the preview test recipient", async () => {
+  let sent;
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, "cf-turnstile-response": "widget-token" }),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      CONTACT_TO: "post@operiq.no",
+      CONTACT_TEST_RECIPIENT: "operiq@mail.grokbot.com",
+      TURNSTILE_SECRET_KEY: STAMP_SECRET,
+    },
+    turnstileFetch: pageTurnstile("operiq.no"),
+    fetchImpl: async (_url, init) => {
+      sent = JSON.parse(init.body);
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(sent.to, ["post@operiq.no"]);
+  assert.equal(sent.subject, "Kontakt Operiq");
+});
+
+test("a production token is rejected on a preview host", async () => {
+  let calls = 0;
+  const response = await siteContactPost({
+    request: new Request("https://472065e0.operiq-website.pages.dev/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, "cf-turnstile-response": "widget-token" }),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      CONTACT_TO: "post@operiq.no",
+      CONTACT_TEST_RECIPIENT: "operiq@mail.grokbot.com",
+      TURNSTILE_SECRET_KEY: STAMP_SECRET,
+    },
+    turnstileFetch: pageTurnstile("operiq.no"),
+    fetchImpl: async () => {
+      calls += 1;
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 403);
   assert.equal(calls, 0);
 });

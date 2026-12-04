@@ -296,9 +296,10 @@ if (!privacy.includes("behandlingsansvarlig")) fail("Privacy page is missing con
 if (!privacy.includes("Forretningsadresse: Karl Johans gate 11, 0154 Oslo. Postadresse: Langelandveien 9, 3420 Lierskogen.")) {
   fail("Privacy page is missing the business and postal addresses");
 }
-if (!privacy.includes("Cloudflare Turnstile") || !privacy.includes("IP-adresse")) {
+if (!privacy.includes("Cloudflare Turnstile") || !privacy.includes("IP-adresse") || !privacy.includes("en sikkerhetssjekk")) {
   fail("Privacy page is missing the Turnstile sentence");
 }
+if (privacy.includes("usynlig")) fail("Privacy page still calls Turnstile invisible");
 if (!privacy.includes("E-posten sendes med Resend.")) fail("Privacy page is missing the Resend sentence");
 if (privacy.includes("Kameraanlegg eller Eiendomsdrift") || privacy.includes("Dette gjelder")) fail("Privacy page still mentions the service choice");
 if (!privacy.includes("Skjemaet sender navn, firma, e-post og melding til post@operiq.no.")) fail("Privacy page is missing the shortened form sentence");
@@ -766,9 +767,10 @@ if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. 
 if (!englishPrivacy.includes("https://www.datatilsynet.no/en/")) {
   fail("English privacy page should link to the English Datatilsynet page");
 }
-if (!englishPrivacy.includes("Cloudflare Turnstile") || !englishPrivacy.includes("IP address")) {
+if (!englishPrivacy.includes("Cloudflare Turnstile") || !englishPrivacy.includes("IP address") || !englishPrivacy.includes("a security check")) {
   fail("English privacy page is missing the Turnstile sentence");
 }
+if (englishPrivacy.includes("invisible")) fail("English privacy page still calls Turnstile invisible");
 if (!englishPrivacy.includes("The email is sent with Resend.")) fail("English privacy page is missing the Resend sentence");
 if (englishPrivacy.includes("Video surveillance or Property operations") || englishPrivacy.includes("This concerns")) fail("English privacy page still mentions the service choice");
 if (!englishPrivacy.includes("The form sends name, company, email and message to post@operiq.no.")) fail("English privacy page is missing the shortened form sentence");
@@ -833,9 +835,10 @@ for (const file of files) {
   const forms = html.match(/class="pv-form"/g)?.length ?? 0;
   const widgets = html.match(/class="cf-turnstile"/g)?.length ?? 0;
   if (forms !== 1 || widgets !== 1) fail(`${rel} should have one form and one Turnstile widget`);
-  if (!html.includes('data-theme="dark"') || !html.includes('data-action="contact"')) {
-    fail(`${rel} Turnstile widget is missing the dark theme or contact action`);
+  if (!html.includes('data-theme="dark"') || !html.includes('data-action="contact"') || !html.includes('data-appearance="interaction-only"')) {
+    fail(`${rel} Turnstile widget is missing the dark theme, contact action, or interaction-only appearance`);
   }
+  if (!/data-sitekey="[^"]+"/.test(html)) fail(`${rel} Turnstile widget is missing its site key`);
   const language = rel.split(path.sep).includes("en") ? "en" : "no";
   if (!html.includes(`data-language="${language}"`)) fail(`${rel} Turnstile language should be ${language}`);
 }

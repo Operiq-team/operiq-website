@@ -2,8 +2,9 @@
 import type { Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import EmailAddress from "../EmailAddress.astro";
-import { businessAddressLine, site } from "../../site";
+import { businessAddressLine } from "../../site";
 import { TURNSTILE_ACTION } from "../../lib/turnstile.js";
+import { resolveTurnstileSiteKey } from "../../lib/turnstile-site-key.js";
 
 interface Props {
   locale?: Locale;
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
+const turnstileSiteKey = resolveTurnstileSiteKey();
 ---
 
 <form
@@ -52,9 +54,10 @@ const copy = preview(locale);
   <input type="hidden" name="formStamp" value="" />
   <div
     class="cf-turnstile"
-    data-sitekey={site.turnstileSiteKey}
+    data-sitekey={turnstileSiteKey}
     data-action={TURNSTILE_ACTION}
     data-theme="dark"
+    data-appearance="interaction-only"
     data-language={locale === "en" ? "en" : "no"}
     data-response-field-name="cf-turnstile-response"
     data-refresh-expired="auto"

@@ -365,6 +365,7 @@ const jsonLd = JSON.stringify({
             widget.dataset.widgetId = api.render(widget, {
               sitekey: widget.dataset.sitekey,
               theme: "dark",
+              appearance: widget.dataset.appearance || "interaction-only",
               language: widget.dataset.language || "no",
               action: widget.dataset.action || "contact",
               "response-field-name": "cf-turnstile-response",
