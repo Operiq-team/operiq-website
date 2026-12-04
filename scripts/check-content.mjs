@@ -224,8 +224,8 @@ if (!home.includes(">Kameraovervåking<") || !home.includes(">Se referanseprosje
   fail("Home is missing the menu or the projects button");
 }
 const homeProjects = home.indexOf(">Se referanseprosjekter<");
-const homeTender = home.indexOf(">Prosjekt- og anbudsforespørsler<");
-if (homeProjects < 0 || homeTender < 0 || homeTender > homeProjects) fail("Home actions are in the wrong order");
+const homeContact = home.indexOf(">Kontakt oss<");
+if (homeProjects < 0 || homeContact < 0 || homeContact > homeProjects) fail("Home actions are in the wrong order");
 if (!home.includes('class="lang-switch"')) fail("Home is missing the language switch");
 if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
 if (!home.includes("post@operiq.no")) fail("Home is missing the enquiry address");
@@ -264,15 +264,15 @@ if (!home.includes("Karl Johans gate 11, Oslo. Leverer i hele landet.")) {
 if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address");
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
-if (!contact.includes("Prosjekt- og anbudsforespørsler")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("Kontakt oss om et nytt kamerasystem, oppgradering av et eksisterende system eller et prosjekt som omfatter flere lokasjoner.")) {
+if (!contact.includes("<h1>Kontakt Operiq</h1>")) fail("Contact page is missing the inquiry heading");
+if (!contact.includes("Kontakt oss om et nytt kamerasystem, en oppgradering eller et prosjekt på tvers av flere lokasjoner. Send en forespørsel via skjemaet eller skriv til ")) {
   fail("Contact page is missing the approved subtitle");
 }
+if (/konkurranse|anbud/i.test(contact)) fail("Contact page still mentions a tender");
 if ((contact.match(/class="pv-form"/g) || []).length !== 1) fail("Contact page must show the shared form once");
-if (!contact.includes("<title>Prosjekt- og anbudsforespørsler – Operiq</title>")) fail("Contact page title is missing the Operiq suffix");
-if (!contact.includes('property="og:title" content="Prosjekt- og anbudsforespørsler – Operiq"')) fail("Contact page og:title is missing the Operiq suffix");
-if (!contact.includes('name="twitter:title" content="Prosjekt- og anbudsforespørsler – Operiq"')) fail("Contact page twitter:title is missing the Operiq suffix");
-if (!contact.includes("<h1>Prosjekt- og anbudsforespørsler</h1>")) fail("Contact page heading should stay without the Operiq suffix");
+if (!contact.includes("<title>Kontakt Operiq – Operiq</title>")) fail("Contact page title is missing the Operiq suffix");
+if (!contact.includes('property="og:title" content="Kontakt Operiq – Operiq"')) fail("Contact page og:title is missing the Operiq suffix");
+if (!contact.includes('name="twitter:title" content="Kontakt Operiq – Operiq"')) fail("Contact page twitter:title is missing the Operiq suffix");
 if (contact.includes("Dette gjelder") || contact.includes('name="direction"')) fail("Contact page still asks which service the enquiry concerns");
 if (!contact.includes('href="mailto:post@operiq.no"')) fail("Contact page is missing the enquiry mailto");
 if (!contact.includes("Karl Johans gate 11, 0154 Oslo")) fail("Contact page is missing the business address");
@@ -485,8 +485,8 @@ if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">V
   fail("English home is missing the menu or the projects button");
 }
 const englishProjects = englishHome.indexOf(">View selected projects<");
-const englishTender = englishHome.indexOf(">Project and tender enquiries<");
-if (englishProjects < 0 || englishTender < 0 || englishTender > englishProjects) {
+const englishContactCta = englishHome.indexOf(">Contact us<");
+if (englishProjects < 0 || englishContactCta < 0 || englishContactCta > englishProjects) {
   fail("English home actions are in the wrong order");
 }
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
@@ -522,7 +522,7 @@ if (!englishSecure.includes("Surveillance system design and delivery")) {
 if (!englishSecure.includes("During the site survey we record the areas the cameras need to cover, the lighting and the infrastructure on site.")) {
   fail("English secure page is missing the survey paragraph");
 }
-if (!englishSecure.includes(">Invite us to tender<")) fail("English secure page is missing the tender button");
+if (!englishSecure.includes(">Contact us<")) fail("English secure page is missing the contact button");
 if (!englishSecure.includes('href="/en/contact/"')) {
   fail("English secure page tender link is wrong");
 }
@@ -579,7 +579,7 @@ for (const marker of secureOrder) {
   if (at < 0 || at < secureAt) fail("Secure page sections are out of order");
   secureAt = at;
 }
-if (!norwegianSecure.includes(">Inviter oss til å gi tilbud<")) fail("Secure page is missing the tender button");
+if (!norwegianSecure.includes(">Kontakt oss<")) fail("Secure page is missing the contact button");
 if (!norwegianSecure.includes('href="/kontakt/"')) {
   fail("Secure page tender link is wrong");
 }
@@ -809,15 +809,15 @@ if (!englishPrivacy.includes("The site uses Cloudflare Web Analytics, which does
 }
 if (englishPrivacy.includes("no analytics tool")) fail("English privacy page still says the site has no analytics");
 const englishContact = await readFile(path.join(dist, "en", "contact", "index.html"), "utf8");
-if (!englishContact.includes("Project and tender enquiries")) fail("English contact headline is missing");
-if (!englishContact.includes("Contact us about a new surveillance system, an upgrade or a project across multiple sites.")) {
+if (!englishContact.includes("<h1>Contact Operiq</h1>")) fail("English contact headline is missing");
+if (!englishContact.includes("Contact us about a new surveillance system, an upgrade or a project across multiple sites. Use the form below or email ")) {
   fail("English contact page is missing the approved subtitle");
 }
+if (/tender|procurement documents/i.test(englishContact)) fail("English contact page still mentions a tender");
 if ((englishContact.match(/class="pv-form"/g) || []).length !== 1) fail("English contact page must show the shared form once");
-if (!englishContact.includes("<title>Project and tender enquiries – Operiq</title>")) fail("English contact page title is missing the Operiq suffix");
-if (!englishContact.includes('property="og:title" content="Project and tender enquiries – Operiq"')) fail("English contact page og:title is missing the Operiq suffix");
-if (!englishContact.includes('name="twitter:title" content="Project and tender enquiries – Operiq"')) fail("English contact page twitter:title is missing the Operiq suffix");
-if (!englishContact.includes("<h1>Project and tender enquiries</h1>")) fail("English contact heading should stay without the Operiq suffix");
+if (!englishContact.includes("<title>Contact Operiq – Operiq</title>")) fail("English contact page title is missing the Operiq suffix");
+if (!englishContact.includes('property="og:title" content="Contact Operiq – Operiq"')) fail("English contact page og:title is missing the Operiq suffix");
+if (!englishContact.includes('name="twitter:title" content="Contact Operiq – Operiq"')) fail("English contact page twitter:title is missing the Operiq suffix");
 if (englishContact.includes("This concerns") || englishContact.includes('name="direction"')) fail("English contact page still asks which service the enquiry concerns");
 if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");
 if (!englishContact.includes("Karl Johans gate 11, 0154 Oslo")) fail("English contact page is missing the business address");

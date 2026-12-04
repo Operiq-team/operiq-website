@@ -23,7 +23,7 @@ export function preview(locale: Locale) {
     fieldProjectsText: en
       ? "Explore two surveillance projects in Oslo."
       : "Se hvordan vi har løst konkrete oppdrag i Oslo.",
-    tenderLink: en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler",
+    tenderLink: en ? "Contact us" : "Kontakt oss",
     menuSecure: en ? "Surveillance systems" : "Kameraovervåking",
     menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
@@ -40,7 +40,7 @@ export function preview(locale: Locale) {
       ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."
       : "Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr? Det er utgangspunktet når vi prosjekterer et kamerasystem. Vi velger kameraer, nettverk og programvare fra flere produsenter og vurderer både investeringen og hva systemet vil koste å drifte.",
     secureSeg: en ? "" : "",
-    secureCta: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
+    secureCta: en ? "Contact us" : "Kontakt oss",
     viewProjects: en ? "View selected projects" : "Se referanseprosjekter",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     tenderHref: en

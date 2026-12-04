@@ -8,17 +8,14 @@ import EmailAddress from "../../components/EmailAddress.astro";
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const en = locale === "en";
-const heading = en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler";
+const heading = en ? "Contact Operiq" : "Kontakt Operiq";
 const title = `${heading} – Operiq`;
 const description = en
-  ? "Contact us about a new surveillance system, an upgrade or a project across multiple sites. You can also invite Operiq to tender."
-  : "Kontakt oss om et nytt kamerasystem, oppgradering av et eksisterende system eller et prosjekt som omfatter flere lokasjoner.";
+  ? "Contact us about a new surveillance system, an upgrade or a project across multiple sites. Use the form below or email post@operiq.no."
+  : "Kontakt oss om et nytt kamerasystem, en oppgradering eller et prosjekt på tvers av flere lokasjoner. Send en forespørsel via skjemaet eller skriv til post@operiq.no.";
 const before = en
-  ? "Contact us about a new surveillance system, an upgrade or a project across multiple sites. You can also invite Operiq to tender:"
-  : "Kontakt oss om et nytt kamerasystem, oppgradering av et eksisterende system eller et prosjekt som omfatter flere lokasjoner. Dere kan også invitere Operiq til å gi tilbud:";
-const after = en
-  ? "For published tenders, please include the reference and a link to the procurement documents."
-  : "For kunngjorte konkurranser, oppgi gjerne konkurransereferanse og lenke til konkurransegrunnlaget.";
+  ? "Contact us about a new surveillance system, an upgrade or a project across multiple sites. Use the form below or email "
+  : "Kontakt oss om et nytt kamerasystem, en oppgradering eller et prosjekt på tvers av flere lokasjoner. Send en forespørsel via skjemaet eller skriv til ";
 ---
 
 <Base title={title} description={description} path={pathFor(locale, "contact")} locale={locale} bare>
@@ -26,7 +23,7 @@ const after = en
     <section class="pv-contact-page" id="kontakt">
       <h1>{heading}</h1>
       <p>
-        {before} <EmailAddress />. {after}
+        {before}<EmailAddress />.
       </p>
       <SiteContact locale={locale} details={false} />
     </section>
