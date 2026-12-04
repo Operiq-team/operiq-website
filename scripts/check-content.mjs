@@ -25,8 +25,6 @@ const referenceFacts = [
   "Kirkeristen, Oslo sentrum",
   "Illustrasjonsfoto",
   "Hegdehaugsveien 36",
-  "Kameraanlegg i næringsbygg, Oslo",
-  "Ferdigstilt",
   "Prosjekterfaring",
   "26 kameraer, ny fiberinfrastruktur og eget nettverk",
   "Under installasjon, planlagt ferdig desember 2026",
@@ -249,8 +247,11 @@ if (!secure.includes("PoE")) fail("Kamera page is missing PoE");
 if (!secure.includes("Porter åpnes ikke mot internett som utgangspunkt.")) {
   fail("Kamera page is missing the closed-network principle");
 }
-if (!secure.includes("3 års garanti på kameraer, i henhold til leveransevilkårene.")) {
-  fail("Kamera page must limit the 3-year warranty to cameras");
+if (/3 års garanti|fastpris|fast pris/i.test(secure)) {
+  fail("Kamera page still promises a fixed price or a three-year warranty");
+}
+if (!secure.includes("Vi tilpasser tilbudet til prosjektets omfang. Tilbudet beskriver hva som inngår, hvordan arbeidet prises, og hvilke garantier som eventuelt gjelder.")) {
+  fail("Kamera page is missing the proposal wording");
 }
 if (/garanti på (anlegget|installasjonen|kabling|øvrig utstyr)|livstidsgaranti|full garanti/i.test(secure)) {
   fail("Kamera page extends the warranty beyond the cameras");
@@ -263,17 +264,32 @@ for (const [name, html] of [
     if (!html.includes(fact)) fail(`${name} is missing reference fact: ${fact}`);
   }
   const hegde = html.match(/id="ref-hegdehaugsveien"[\s\S]*?<\/article>/)?.[0] ?? "";
-  const text = hegde.replace(/<[^>]+>/g, " ").replaceAll("36", "").replaceAll("2026", "");
-  if (/\d/.test(text)) fail(`${name} puts a number other than the address or 2026 on Hegdehaugsveien`);
-  const years = hegde.match(/2026/g) || [];
-  if (years.length !== 1) fail(`${name} mentions 2026 ${years.length} times on Hegdehaugsveien`);
-  if (!hegde.includes("Operiq prosjekterte og installerte et nytt kameraanlegg i bygget.")) {
+  const text = hegde.replace(/<[^>]+>/g, " ").replaceAll("36", "");
+  if (/\d/.test(text)) fail(`${name} puts a number other than the address on Hegdehaugsveien`);
+  if (!hegde.includes("Hegdehaugsveien 36 er et stort borettslag i Oslo med både boliger og næringslokaler. Operiq har levert et komplett kameraanlegg med opptak og lagring. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
     fail(`${name} is missing the Hegdehaugsveien sentence`);
+  }
+  if (!html.includes("Under prosjekteringen avklarer vi om dere trenger fjernvisning, hvem som skal ha tilgang, og hvordan tilgangen skal sikres.")) {
+    fail(`${name} is missing the remote-viewing sentence`);
+  }
+  if (/Fjernvisning følger med|Fjernvisning på mobil/.test(html)) {
+    fail(`${name} still has a conflicting remote-viewing claim`);
   }
   const kirk = html.match(/id="ref-kirkeristen"[\s\S]*?<\/section>/)?.[0] ?? "";
   if (/Ferdigstilt|Operiq-kunde|Sebastian Godtfredsen/.test(kirk)) {
     fail(`${name} presents Kirkeristen as a finished customer job or names the founder on the card`);
   }
+}
+
+const englishCamera = await readFile(path.join(dist, "en", "camera-surveillance", "index.html"), "utf8");
+if (!englishCamera.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
+  fail("English camera page is missing the Hegdehaugsveien sentence");
+}
+if (!englishCamera.includes("During system design, we agree whether you need remote viewing, who should have access and how that access will be secured.")) {
+  fail("English camera page is missing the remote-viewing sentence");
+}
+if (/Remote viewing is included|Remote viewing on phone/.test(englishCamera)) {
+  fail("English camera page still has a conflicting remote-viewing claim");
 }
 
 const butikk = await readFile(path.join(dist, "butikk/index.html"), "utf8");
@@ -476,7 +492,7 @@ if (!englishSecure.includes("Camera traffic can be kept separate from other netw
 if (!englishSecure.includes("With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We choose cameras and software from a range of manufacturers based on what you need to capture, what you can reuse and the total cost of ownership. We can also operate and maintain the system after handover.")) {
+if (!englishSecure.includes("Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We select equipment from a range of manufacturers and tailor each system to what you need to see and record. We assess what you can reuse, what new equipment adds and what the system will cost to own and operate. We can also operate and maintain it after handover.")) {
   fail("English secure page is missing the new introduction");
 }
 if (!englishSecure.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
@@ -508,7 +524,7 @@ if (!norwegianSecure.includes("Kameratrafikken kan holdes adskilt fra øvrig net
 if (!norwegianSecure.includes("Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres.")) {
   fail("Secure page is missing the service paragraph");
 }
-if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter ut fra hva dere trenger å dokumentere, hva som kan brukes videre, og hva anlegget vil koste å eie og drifte. Vi kan også ta ansvar for drift og vedlikehold etter overlevering.")) {
+if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter og tilpasser hvert anlegg til det dere trenger å se og dokumentere. Vi vurderer hva dere kan bruke videre, hva nytt utstyr tilfører, og hva anlegget vil koste å eie og drifte. Etter overlevering kan vi også ta ansvar for drift og vedlikehold.")) {
   fail("Secure page is missing the new introduction");
 }
 if (!norwegianSecure.includes("Hegdehaugsveien 36 er et stort borettslag i Oslo med både boliger og næringslokaler. Operiq har levert et komplett kameraanlegg med opptak og lagring. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
@@ -629,7 +645,7 @@ if (!englishAbout.includes("Through Operiq Secure, we take responsibility for th
   fail("English about page is missing the Secure paragraph");
 }
 const englishAboutForm = englishAbout.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
-if (englishAboutForm.indexOf(">Video surveillance<") < 0 || englishAboutForm.indexOf(">Video surveillance<") > englishAboutForm.indexOf(">Property operations<")) {
+if (englishAboutForm.indexOf(">Surveillance systems<") < 0 || englishAboutForm.indexOf(">Surveillance systems<") > englishAboutForm.indexOf(">Property operations<")) {
   fail("English about form should list Video surveillance before Property operations");
 }
 if (!englishAbout.includes("Operiq designs and delivers surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover.")) {
@@ -700,7 +716,7 @@ if (!englishContact.includes("Are you planning a new surveillance system, an upg
   fail("English contact page is missing the approved subtitle");
 }
 if ((englishContact.match(/class="pv-form"/g) || []).length !== 1) fail("English contact page must show the shared form once");
-if (!englishContact.includes(">Video surveillance<") || !englishContact.includes(">Property operations<")) {
+if (!englishContact.includes(">Surveillance systems<") || !englishContact.includes(">Property operations<")) {
   fail("English contact page is missing the category labels");
 }
 if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");

@@ -530,18 +530,20 @@
   .site-header-sub .menu-links { order: 3; }
   .menu-links {
     flex: 1 1 100%;
+    min-width: 0;
     margin-left: 0;
-    justify-content: flex-start;
-    gap: 0.7rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.4rem;
   }
   .site-header-sub .menu-links a,
   .site-header-sub .lang-switch a {
     display: inline-flex;
     align-items: center;
     min-height: 2.25rem;
-    padding-inline: 0.1rem;
+    padding-inline: 0;
   }
-  .menu-links a { font-size: 0.78rem; }
+  .menu-links a { font-size: 0.7rem; }
   .lang-switch { margin-left: auto; font-size: 0.62rem; letter-spacing: 0.08em; }
   .pv-land .lockup { --h: 32px; }
   .ch-heading { font-size: 1.28rem; width: min(16.5rem, 100%); }

@@ -35,8 +35,8 @@ export function preview(locale: Locale) {
       ? ["Surveillance", "systems for", "commercial properties", "and retail chains"]
       : ["Kameraanlegg for", "næringsbygg og", "butikkjeder"],
     secureLead: en
-      ? "Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We choose cameras and software from a range of manufacturers based on what you need to capture, what you can reuse and the total cost of ownership. We can also operate and maintain the system after handover."
-      : "Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter ut fra hva dere trenger å dokumentere, hva som kan brukes videre, og hva anlegget vil koste å eie og drifte. Vi kan også ta ansvar for drift og vedlikehold etter overlevering.",
+      ? "Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We select equipment from a range of manufacturers and tailor each system to what you need to see and record. We assess what you can reuse, what new equipment adds and what the system will cost to own and operate. We can also operate and maintain it after handover."
+      : "Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter og tilpasser hvert anlegg til det dere trenger å se og dokumentere. Vi vurderer hva dere kan bruke videre, hva nytt utstyr tilfører, og hva anlegget vil koste å eie og drifte. Etter overlevering kan vi også ta ansvar for drift og vedlikehold.",
     secureSeg: en
       ? "What do you need the footage to show when you investigate an incident? The answer guides camera placement, image quality, network design and recording capacity. We select equipment from different manufacturers and explain where your investment will make the greatest difference."
       : "Hva skal dere kunne se når en hendelse må undersøkes? Svaret avgjør hvor kameraene bør stå, hvilken bildekvalitet dere trenger, og hvordan nettverk og lagring skal dimensjoneres. Vi velger utstyr på tvers av produsenter og viser hvilke investeringer som gir størst nytte.",
@@ -125,7 +125,7 @@ export function preview(locale: Locale) {
     formMessage: en ? "Message" : "Melding",
     formDirection: en ? "This concerns" : "Dette gjelder",
     formDrift: en ? "Property operations" : "Eiendomsdrift",
-    formSecure: en ? "Video surveillance" : "Kameraanlegg",
+    formSecure: en ? "Surveillance systems" : "Kameraanlegg",
     formSend: en ? "Send enquiry" : "Send forespørsel",
     formOk: en
       ? "Thank you for your enquiry. We have received your message."
