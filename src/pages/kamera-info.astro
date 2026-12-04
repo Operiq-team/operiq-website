@@ -49,9 +49,7 @@ function withLink(body: string, label: string) {
                   <p>
                     {linked?.label ? (
                       <>
-                        {linked.before}
-                        <a href={section.link?.href[lang]}>{linked.label}</a>
-                        {linked.after}
+                        {linked.before}<a href={section.link?.href[lang]}>{linked.label}</a>{linked.after}
                       </>
                     ) : text}
                   </p>
