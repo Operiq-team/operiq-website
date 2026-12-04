@@ -68,9 +68,18 @@ const bands = [
       <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
       <article class="pv-ref pv-ref-lead" id="kirkeristen">
         <h3>{copy.kirkTitle}</h3>
-        <!-- Landscape slot, 3:2 at 2400×1600 WebP. Hidden until an approved illustration is added. -->
         <figure class="pv-ref-photo">
-          <figcaption>{copy.photoCaption}</figcaption>
+          <!-- TODO: Foto: Fredrik Hansson. Do not render the credit until permission is confirmed. -->
+          <img
+            src="/img/kirkeristen-buegang-1600.webp"
+            srcset="/img/kirkeristen-buegang-480.webp 480w, /img/kirkeristen-buegang-800.webp 800w, /img/kirkeristen-buegang-1200.webp 1200w, /img/kirkeristen-buegang-1600.webp 1600w"
+            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
+            width="1600"
+            height="1200"
+            alt={copy.kirkAlt}
+            loading="lazy"
+            decoding="async"
+          />
         </figure>
         <div class="pv-ref-copy">
           <p class="pv-ref-kicker">{copy.kirkKicker}</p>
