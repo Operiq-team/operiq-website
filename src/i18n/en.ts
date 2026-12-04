@@ -16,7 +16,7 @@ export const en = {
   illustrationPhoto: "Illustration photo",
   youGet: "You receive",
   coverageLine: "Delivering throughout Norway",
-  ogAlt: "Operiq – camera surveillance for commercial buildings",
+  ogAlt: "Operiq",
   jsonService: "Camera surveillance for commercial buildings",
   jsonServiceType: "Camera surveillance",
   jsonIdName: "Organisation number",

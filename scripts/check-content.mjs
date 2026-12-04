@@ -108,9 +108,26 @@ for (const file of files) {
   if (!noindex && !html.includes('<link rel="canonical" href="https://operiq.no')) {
     fail(`${rel} is missing a canonical URL`);
   }
-  if (!html.includes('property="og:title"') || !html.includes('property="og:image"')) {
-    fail(`${rel} is missing Open Graph tags`);
+  const shareImage = "https://operiq.no/og/operiq-share-2026-12.png";
+  if (!html.includes('property="og:title"') || !html.includes(`property="og:image" content="${shareImage}"`)) {
+    fail(`${rel} is missing the Operiq share image`);
   }
+  if (!html.includes(`name="twitter:image" content="${shareImage}"`)) {
+    fail(`${rel} is missing the Twitter share image`);
+  }
+  if (!html.includes('property="og:image:width" content="1200"') || !html.includes('property="og:image:height" content="630"')) {
+    fail(`${rel} share image size is wrong`);
+  }
+  if (!html.includes('property="og:image:type" content="image/png"')) {
+    fail(`${rel} is missing the share image type`);
+  }
+  if (!html.includes('name="twitter:card" content="summary_large_image"')) {
+    fail(`${rel} is missing the large Twitter card`);
+  }
+  if (!html.includes('property="og:image:alt" content="Operiq"')) {
+    fail(`${rel} share image alt is wrong`);
+  }
+  if (html.includes("/og.jpg")) fail(`${rel} still points at the old share image`);
   const english = rel === path.join("en", "index.html") || rel.startsWith(`en${path.sep}`);
   if (english) {
     if (!html.includes('lang="en"')) fail(`${rel} is missing lang="en"`);
