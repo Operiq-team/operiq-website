@@ -651,8 +651,13 @@ if (aboutForm.includes("Dette gjelder") || aboutForm.includes('name="direction"'
 if (!aboutForm.includes('name="name"') || !aboutForm.includes('name="company"') || !aboutForm.includes('name="email"') || !aboutForm.includes('name="message"')) {
   fail("About form is missing one of the four fields");
 }
-if (!about.includes("Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).")) {
-  fail("About page is missing the XCDE sentence");
+if (!about.includes(">Sebastian Godtfredsen<")) fail("About page is missing the name");
+if (!about.includes(">Daglig leder<")) fail("About page is missing the role");
+if (!about.includes(">Milestone XProtect Certified Design Engineer (XCDE)<")) {
+  fail("About page is missing the XCDE line");
+}
+if (about.includes("Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).")) {
+  fail("About page still repeats the name in the certification sentence");
 }
 if (/Selskapet ledes av|Kunden eier anlegget|personlig sertifisering/.test(about)) fail("About page still has the old body lines");
 if (/gründer|Founder/i.test(about)) fail("About page still says gründer or Founder");
@@ -677,9 +682,15 @@ if (englishAboutForm.includes("This concerns") || englishAboutForm.includes('nam
 if (!englishAboutForm.includes('name="name"') || !englishAboutForm.includes('name="company"') || !englishAboutForm.includes('name="email"') || !englishAboutForm.includes('name="message"')) {
   fail("English about form is missing one of the four fields");
 }
-if (!englishAbout.includes("Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE).")) {
-  fail("English about page is missing the XCDE sentence");
+if (!englishAbout.includes(">Sebastian Godtfredsen<")) fail("English about page is missing the name");
+if (!englishAbout.includes(">Managing Director<")) fail("English about page is missing the role");
+if (!englishAbout.includes(">Milestone XProtect Certified Design Engineer (XCDE)<")) {
+  fail("English about page is missing the XCDE line");
 }
+if (englishAbout.includes("Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE).")) {
+  fail("English about page still repeats the name in the certification sentence");
+}
+if (/\bCEO\b/.test(englishAbout)) fail("English about page says CEO");
 if (/The company is led by|The customer owns the system|a personal certification/.test(englishAbout)) {
   fail("English about page still has the old body lines");
 }

@@ -199,10 +199,11 @@ export function preview(locale: Locale) {
       : "Operiq kombinerer teknisk prosjektering og prosjektledelse i leveranser av kameraanlegg. Vi ser kameraer, nettverk, lagring og videohåndtering i sammenheng og følger opp gjennomføringen fra kravavklaring til overlevering. Erfaring fra teknisk eiendomsdrift gir oss innsikt i hvordan anleggene skal brukes, vedlikeholdes og videreutvikles.",
     aboutDriftLink: en ? "Operiq Property: technical operations and project coordination" : "Operiq Drift: teknisk drift og prosjektoppfølging",
     aboutName: "Sebastian Godtfredsen",
-    aboutRole: en ? "CEO" : "Daglig leder",
+    aboutRole: en ? "Managing Director" : "Daglig leder",
+    aboutCert: "Milestone XProtect Certified Design Engineer (XCDE)",
     aboutClose: en
-      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
-      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner."
+      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
     touch: en ? "Contact us" : "Ta kontakt",
     backToSecure: en ? "Surveillance system design and delivery" : "Prosjektering og levering av kameraanlegg",
     topics: {

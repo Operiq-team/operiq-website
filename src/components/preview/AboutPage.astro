@@ -10,9 +10,6 @@ interface Props {
 
 const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
-const aboutSentences = copy.aboutClose.split(/(?<=\.)\s+(?=[A-ZÆØÅ])/);
-const aboutPartner = aboutSentences[0];
-const aboutPerson = aboutSentences.slice(1).join(" ");
 ---
 
 <Base title={copy.aboutTitle} description={copy.aboutDescription} path={pathFor(locale, "about")} locale={locale} bare>
@@ -22,7 +19,7 @@ const aboutPerson = aboutSentences.slice(1).join(" ");
       <div class="pv-about-grid">
         <div class="pv-about-copy">
           <p>{copy.aboutIntro}</p>
-          <p>{aboutPartner}</p>
+          <p>{copy.aboutClose}</p>
           <p><a class="pv-textlink" href={pathFor(locale, "property")}>{copy.aboutDriftLink}</a></p>
         </div>
         <div class="pv-about-person">
@@ -41,7 +38,7 @@ const aboutPerson = aboutSentences.slice(1).join(" ");
           </span>
           <p class="pv-about-name">{copy.aboutName}</p>
           <p class="pv-about-role">{copy.aboutRole}</p>
-          <p>{aboutPerson}</p>
+          <p class="pv-about-cert">{copy.aboutCert}</p>
         </div>
       </div>
     </article>

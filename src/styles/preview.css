@@ -212,7 +212,7 @@
   letter-spacing: -0.03em;
   max-width: 22em;
 }
-.pv-intro .pv-lead { margin-top: 1rem; max-width: 40rem; }
+.pv-intro .pv-lead { margin-top: 1rem; max-width: 68ch; }
 .pv-intro .pv-acts { margin-top: 1.5rem; }
 .pv-intro .pv-btn { white-space: normal; text-align: center; }
 .pv-choices {
@@ -329,7 +329,7 @@
 }
 .pv-hero-copy { max-width: 40rem; }
 .pv-hero-copy .pv-lead { margin-top: 1.2rem; }
-.pv-hero-secure .pv-lead { max-width: 35rem; }
+.pv-hero-secure .pv-lead { max-width: 68ch; }
 .pv-hero-copy .pv-acts { margin-top: 1.6rem; }
 @media (min-width: 821px) {
   .pv-hero-secure .pv-hero-copy {
@@ -403,7 +403,7 @@
 }
 .pv-svc h2, .pv-refs h2, .pv-contact h2 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin-bottom: 0.9rem; }
 .pv-svc h2 { margin-bottom: 12px; }
-.pv-svc p { color: #c5ccd2; max-width: 36rem; }
+.pv-svc p { color: #c5ccd2; max-width: 68ch; }
 
 .pv-band {
   display: grid;
@@ -431,10 +431,11 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 2.4rem;
+  gap: 0;
   padding-bottom: var(--section);
 }
-.pv-refs h2 { margin-bottom: 0; }
+.pv-refs h2 { margin-bottom: 1rem; }
+.pv-ref + .pv-ref { margin-top: 2.75rem; }
 .pv-refs h3 { font-size: 1.25rem; margin-bottom: 0.55rem; }
 .pv-ref-lead h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
 .pv-refs p { color: #c5ccd2; max-width: 40rem; }
@@ -498,28 +499,27 @@
 .pv-topic {
   width: min(40rem, calc(100% - 2 * var(--gutter)));
   margin: calc(var(--header) + 2rem) auto 3rem;
-  display: grid;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
 }
+.pv-topic h1 { margin-bottom: 0.65rem; }
 @media (min-width: 821px) {
   .pv-topic {
     width: min(var(--page), calc(100% - 2 * var(--gutter)));
   }
-  .pv-topic h1,
-  .pv-topic p {
-    max-width: 40rem;
-  }
 }
-.pv-topic .pv-lead { margin-top: 0.2rem; max-width: 40rem; }
+.pv-topic .pv-lead,
+.pv-topic > p { margin-top: 0; max-width: 68ch; }
+.pv-topic > p:not(.pv-lead) { margin-top: 1.1rem; }
 .pv-topic h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.12; max-width: 18em; }
-.pv-split, .pv-overview { display: grid; gap: 1.4rem; }
-.pv-split h2, .pv-overview h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
-.pv-split p, .pv-overview p { color: #c5ccd2; }
+.pv-split, .pv-overview { display: grid; gap: 1.4rem; margin-top: 2.5rem; }
+.pv-split h2, .pv-overview h2 { font-size: 1.2rem; margin: 0 0 0.45rem; }
+.pv-split p, .pv-overview p { color: #c5ccd2; max-width: 68ch; }
 @media (min-width: 821px) {
   .pv-split { grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
   .pv-overview { grid-template-columns: 1fr 1fr 1fr; column-gap: 1.6rem; }
 }
-.pv-topic-act { margin-top: 0.6rem; }
+.pv-topic-act { margin-top: 2.2rem; }
 .pv-refs-single { display: block; }
 .pv-refs-single h2 { margin-bottom: 1.6rem; }
 .pv-ref-pending { color: var(--pv-muted); max-width: 28rem; }
@@ -534,7 +534,7 @@
 }
 .pv-contact-page h1 {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
   hyphens: manual;
   overflow-wrap: normal;
   word-break: normal;
@@ -542,7 +542,7 @@
 @media (max-width: 420px) {
   .pv-contact-page h1 { font-size: clamp(1.2rem, 4.55vw, 1.45rem); }
 }
-.pv-contact-page > p { max-width: 40rem; color: #c5ccd2; margin-bottom: 1.6rem; }
+.pv-contact-page > p { max-width: 68ch; color: #c5ccd2; margin-bottom: 1.6rem; }
 .pv-contact-page > p a,
 .pv-mail a {
   color: inherit;
@@ -618,7 +618,7 @@
 .site-footer .pv-form { margin: 0 0 2rem; }
 
 .pv-about-main { margin-top: calc(var(--header) + 1.6rem); margin-bottom: var(--section-sm); }
-.pv-about h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); margin-bottom: 1.6rem; }
+.pv-about h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); margin-bottom: 0.85rem; }
 .pv-about-who { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 2rem; }
 .pv-about-who img { width: 100px; height: auto; border-radius: 4px; }
 .pv-about-name {
@@ -630,8 +630,8 @@
   white-space: nowrap;
 }
 .pv-about-role { color: var(--pv-sand); margin-top: 0.35rem; font-size: 1.05rem; }
-.pv-about-main > p,
-.pv-about-copy p { color: #c5ccd2; margin-top: 1rem; max-width: 38rem; }
+.pv-about-copy p { color: #c5ccd2; margin-top: 1rem; max-width: 68ch; }
+.pv-about-copy p:first-child { margin-top: 0; }
 .pv-about-grid { display: grid; gap: 1.8rem; }
 @media (min-width: 821px) {
   .pv-about-grid {
@@ -646,11 +646,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.45rem;
+  gap: 0.2rem;
   margin-top: 0;
 }
-.pv-about-person p { margin: 0; max-width: 22rem; color: #c5ccd2; }
-.pv-about-person .pv-about-name { margin-top: 0.85rem; }
+.pv-about-person p { margin: 0; max-width: 16rem; color: #c5ccd2; }
+.pv-about-person .pv-about-name { margin-top: 0.75rem; }
+.pv-about-cert { font-size: 0.98rem; line-height: 1.35; }
 .pv-about-portrait { display: block; flex: 0 0 auto; line-height: 0; }
 .pv-about-portrait img {
   width: 200px;
@@ -790,8 +791,7 @@
   .pv-band figure:first-child { grid-column: 1 / -1; }
   .pv-band img { height: 180px; }
   .pv-band figure:first-child img { height: 200px; }
-  .pv-sectors { margin-bottom: 32px; }
-  .pv-refs { gap: 1.8rem; }
+  .pv-sectors { margin-bottom: 2.75rem; }
   .pv-form .pv-btn { justify-self: stretch; }
   .pv-about-who { align-items: flex-start; gap: 1rem; }
   .pv-about-who img { width: 56px; }
