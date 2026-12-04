@@ -260,10 +260,10 @@ export const no = {
     newLink: "Har dere ikke anlegg fra før, be om løsningsforslag",
   },
   warehouse: {
-    title: "Kameraovervåkning for lager og logistikk – Operiq",
-    description: "Videoovervåkning for lager og logistikk: port, varemottak og uteareal. Lokalt opptak og fiber der avstanden krever det. Operiq leverer i hele Norge.",
+    title: "Kameraanlegg for lager og logistikk – Operiq",
+    description: "Kameraanlegg for lager og logistikk: port, varemottak og uteareal. Lokalt opptak og fiber der avstanden krever det. Operiq leverer i hele Norge.",
     kicker: "Lager og logistikk",
-    h: "Kameraovervåkning for lager og logistikk",
+    h: "Kameraanlegg for lager og logistikk",
     lead: "For hall, port, varemottak og uteareal. Anlegget står på eiendommen, med opptak i bygget.",
     alt: "Lagerhall. Illustrasjonsfoto.",
     coverH: "Det som vanligvis skal dekkes",

@@ -262,10 +262,10 @@ export const en = {
     newLink: "If you have no system yet, request a proposed solution",
   },
   warehouse: {
-    title: "Camera surveillance for warehouse and logistics – Operiq",
-    description: "Video surveillance for warehouses and logistics: gate, deliveries and yard. Local recording and fibre where the distance requires it. Operiq delivers throughout Norway.",
+    title: "Surveillance systems for warehouses and logistics facilities – Operiq",
+    description: "Surveillance systems for warehouses and logistics facilities: gate, deliveries and yard. Local recording and fibre where the distance requires it. Operiq delivers throughout Norway.",
     kicker: "Warehouse and logistics",
-    h: "Camera surveillance for warehouse and logistics",
+    h: "Surveillance systems for warehouses and logistics facilities",
     lead: "For the hall, the gate, deliveries and the yard. The system sits on the property, with recordings in the building.",
     alt: "A warehouse hall. Illustration photo.",
     coverH: "What usually needs covering",

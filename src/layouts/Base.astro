@@ -28,7 +28,7 @@ const t = ui(locale);
 const hideFromIndex = noindex || isPagesPreviewBuild();
 const alternates = hreflangSet(pageIdFromPath(path));
 const canonical = locale === "en" ? alternates.en : alternates.nb;
-const ogImage = new URL("/og/operiq-share-2026-12.png", site.url).href;
+const ogImage = new URL("/og/operiq-share-2026-12b.png", site.url).href;
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [

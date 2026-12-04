@@ -117,7 +117,7 @@ export function organizationJsonLd(): Record<string, unknown> {
     url: site.url + "/",
     email: site.email,
     logo: new URL("/brand/logo-white.svg", site.url).href,
-    image: new URL("/og/operiq-share-2026-12.png", site.url).href,
+    image: new URL("/og/operiq-share-2026-12b.png", site.url).href,
     description: site.description,
     areaServed: {
       "@type": "Country",
