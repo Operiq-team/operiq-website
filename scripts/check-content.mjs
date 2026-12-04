@@ -391,8 +391,11 @@ const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"),
 if (englishHome.includes('href="/en/property/"')) fail("English home still links to Property");
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the camera choice");
 if (!englishHome.includes('href="/en/secure/#projects"')) fail("English home is missing the projects choice");
-if (!englishHome.includes("<title>Operiq – Video surveillance systems for commercial properties and retail chains</title>")) {
+if (!englishHome.includes("<title>Operiq – Surveillance systems</title>")) {
   fail("English home title is wrong");
+}
+if (!englishHome.includes('property="og:title" content="Operiq – Video surveillance systems for commercial properties and retail chains"')) {
+  fail("English home Open Graph title changed");
 }
 if (!englishHome.includes('name="twitter:title" content="Operiq – Video surveillance systems for commercial properties and retail chains"')) {
   fail("English home Twitter title is wrong");
@@ -404,7 +407,7 @@ if (!englishHome.includes("System design and installation for commercial propert
 if (!englishHome.includes("Explore examples of our video surveillance work.")) {
   fail("English home is missing the projects line");
 }
-if (!englishHome.includes(">Video surveillance systems<") || !englishHome.includes(">Selected projects<")) {
+if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Selected projects<")) {
   fail("English home is missing the field headings");
 }
 if (englishHome.indexOf('class="ch ch-secure"') > englishHome.indexOf('class="ch ch-drift"')) {
@@ -456,10 +459,10 @@ if (!englishSecure.includes("Camera traffic can be kept separate from other netw
 if (!englishSecure.includes("With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and delivers video surveillance systems for commercial properties, shopping centres and retail chains, including projects with specific security and documentation requirements. We can select cameras and video management software from a range of suppliers. Our recommendations reflect what you need to see and record, which parts of your existing system you can reuse, and what the system will cost to own and operate. Operiq takes responsibility for design and delivery. After handover, we can also manage and maintain the system under a service agreement.")) {
+if (!englishSecure.includes("Operiq designs and delivers video surveillance systems for commercial properties, shopping centres and retail chains. We choose cameras and software from a range of manufacturers based on what you need to capture, what you can reuse and the total cost of ownership. We can also operate and maintain the system after handover.")) {
   fail("English secure page is missing the new introduction");
 }
-if (!englishSecure.includes("Operiq delivered the video surveillance system for the commercial property at Hegdehaugsveien 36 in Oslo.")) {
+if (!englishSecure.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete video surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
 }
 if (!englishSecure.includes("A dedicated project manager is your point of contact from the initial site survey through to handover.")) {
@@ -488,10 +491,10 @@ if (!norwegianSecure.includes("Kameratrafikken kan holdes adskilt fra øvrig net
 if (!norwegianSecure.includes("Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres.")) {
   fail("Secure page is missing the service paragraph");
 }
-if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder, også for prosjekter med særskilte krav til sikkerhet og dokumentasjon. Vi står fritt til å velge kameraer og videoplattform fra flere leverandører. Valget bygger på hva dere trenger å se og dokumentere, hvilket utstyr dere kan bruke videre, og hva anlegget vil koste å eie og drifte. Dere får én leverandør med ansvar for prosjektering og gjennomføring. Etter overlevering kan vi også ta ansvar for drift og vedlikehold etter avtale.")) {
+if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter ut fra hva dere trenger å dokumentere, hva som kan brukes videre, og hva anlegget vil koste å eie og drifte. Vi kan også ta ansvar for drift og vedlikehold etter overlevering.")) {
   fail("Secure page is missing the new introduction");
 }
-if (!norwegianSecure.includes("Operiq leverte kameraanlegg til næringseiendommen i Hegdehaugsveien 36 i Oslo.")) {
+if (!norwegianSecure.includes("Hegdehaugsveien 36 er et stort borettslag i Oslo med både boliger og næringslokaler. Operiq har levert et komplett kameraanlegg med opptak og lagring. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
   fail("Secure page is missing the Hegdehaugsveien sentence");
 }
 if (!norwegianSecure.includes("Dere har én prosjektleder å forholde dere til fra befaring til overlevering.")) {

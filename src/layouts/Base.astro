@@ -9,6 +9,8 @@ import { businessPostalAddress, site } from "../site";
 
 interface Props {
   title: string;
+  /** Browser tab only. Open Graph and Twitter titles stay on `title`. */
+  tabTitle?: string;
   description: string;
   path: string;
   locale?: Locale;
@@ -21,7 +23,7 @@ interface Props {
   preload?: string[];
 }
 
-const { title, description, path, locale = "nb", noindex = false, bare = false, endForm = true, preload = [] } = Astro.props;
+const { title, tabTitle = title, description, path, locale = "nb", noindex = false, bare = false, endForm = true, preload = [] } = Astro.props;
 const t = ui(locale);
 const hideFromIndex = noindex || isPagesPreviewBuild();
 const alternates = hreflangSet(pageIdFromPath(path));
@@ -66,7 +68,7 @@ const jsonLd = JSON.stringify({
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{tabTitle}</title>
     <!--email_off--><meta name="description" content={description} /><!--/email_off-->
     {
       hideFromIndex ? (
