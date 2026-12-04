@@ -97,8 +97,8 @@ export function preview(locale: Locale) {
       ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre because of the long cable runs. The network is planned so that the property owner can later use it for access control and network services for tenants."
       : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene. Nettet er planlagt slik at gårdeieren senere kan bruke det til adgangskontroll og nettverkstjenester for leietakerne.",
     kirkAlt: en
-      ? "A surveillance camera mounted on a building."
-      : "Overvåkingskamera montert på en bygning.",
+      ? "A white dome security camera on a light wall."
+      : "Et hvitt kuppelkamera på en lys vegg.",
     kirkCaption: en ? "Illustrative photo" : "Illustrasjonsfoto",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
     hegdeKicker: en ? "Surveillance system for a housing cooperative with commercial premises" : "Kameraanlegg for borettslag med næringslokaler",
