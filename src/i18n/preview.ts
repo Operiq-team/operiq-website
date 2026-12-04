@@ -23,7 +23,7 @@ export function preview(locale: Locale) {
     fieldProjectsText: en
       ? "Explore two surveillance projects in Oslo."
       : "Se hvordan vi har løst konkrete oppdrag i Oslo.",
-    tenderLink: en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler",
+    tenderLink: en ? "Contact us" : "Kontakt oss",
     menuSecure: en ? "Surveillance systems" : "Kameraovervåking",
     menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
@@ -40,7 +40,7 @@ export function preview(locale: Locale) {
       ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."
       : "Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr? Det er utgangspunktet når vi prosjekterer et kamerasystem. Vi velger kameraer, nettverk og programvare fra flere produsenter og vurderer både investeringen og hva systemet vil koste å drifte.",
     secureSeg: en ? "" : "",
-    secureCta: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
+    secureCta: en ? "Contact us" : "Kontakt oss",
     viewProjects: en ? "View selected projects" : "Se referanseprosjekter",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     tenderHref: en
@@ -90,13 +90,13 @@ export function preview(locale: Locale) {
     kirkParas: en
       ? [
           "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. The historic property will be refurbished over several years to accommodate restaurants, shops and other tenants.",
-          "Operiq designed and installed the surveillance system for Fauna Kirkeristen AS. We continue to operate and manage the system.",
-          "Operiq also delivered the property\u2019s data network, including fibre links and wireless connectivity. We chose fibre for the long distances between connection points. As the property develops, the owner can use this infrastructure for access control and network services for tenants.",
+          "Operiq designed and installed the surveillance system at Kirkeristen and built a fibre network across the property. Fibre was chosen for the long cable runs and provides a foundation for new network services as the property is developed.",
+          "Operiq is responsible for operating the surveillance system and for the continued development of the property\u2019s digital infrastructure.",
         ]
       : [
           "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum. Det historiske anlegget skal rehabiliteres over flere år og få plass til restauranter, utsalgssteder og andre leietakere.",
-          "Operiq prosjekterte og installerte kamerasystemet for Fauna Kirkeristen AS. Vi har løpende ansvar for drift og oppfølging av kameraovervåkingen.",
-          "Operiq leverte også eiendommens datanett, med fiber og trådløst nettverk. Vi valgte fiber for de lange strekkene mellom tilkoblingspunktene. Det gir gårdeieren mulighet til å bruke infrastrukturen til adgangskontroll og nettverkstjenester for leietakerne etter hvert som eiendommen utvikles.",
+          "Operiq har prosjektert og installert kamerasystemet på Kirkeristen og etablert et fibernett på eiendommen. Fiber ble valgt på grunn av de lange kabelstrekkene og gir et grunnlag for nye nettverkstjenester etter hvert som eiendommen utvikles.",
+          "Operiq har ansvar for driften av kamerasystemet og for videreutviklingen av eiendommens digitale infrastruktur.",
         ],
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
@@ -106,11 +106,13 @@ export function preview(locale: Locale) {
     hegdeParas: en
       ? [
           "Hegdehaugsveien 36 is a residential building with commercial premises at street level. Operiq removed the existing surveillance system and installed a new one with video recording and storage.",
-          "The upgrade extended coverage across the property. The system now covers areas including the car park, waste rooms, basement and communal stairwells. Operiq is responsible for ongoing maintenance.",
+          "The upgrade extended coverage across the property. The system now covers areas including the car park, waste rooms, basement and communal stairwells.",
+          "Operiq is responsible for ongoing maintenance of the surveillance system.",
         ]
       : [
           "Hegdehaugsveien 36 er et boligsameie med næringslokaler på gateplan. Operiq demonterte det eksisterende kamerasystemet og erstattet det med et nytt system for kameraovervåking, opptak og lagring.",
-          "Som del av oppgraderingen utvidet vi dekningen. Systemet dekker i dag blant annet parkeringshuset, avfallsrom, kjeller og oppganger. Operiq har ansvar for løpende vedlikehold.",
+          "Som del av oppgraderingen utvidet vi dekningen. Systemet dekker i dag blant annet parkeringshuset, avfallsrom, kjeller og oppganger.",
+          "Operiq har ansvar for løpende vedlikehold av kamerasystemet.",
         ],
     hegdeAlt: en
       ? "Hegdehaugsveien 36 with flats above illuminated commercial premises at street level."
@@ -253,6 +255,9 @@ export function preview(locale: Locale) {
           ? "With the property owner or centre management, we agree what the footage needs to show at entrances, in shared areas, in parking areas and at loading bays. We plan the installation around opening hours and activity in the building."
           : "Sammen med gårdeier eller senterledelse avklarer vi hva opptakene skal dokumentere ved innganger, i fellesarealer, på parkeringsområder og ved varemottak. Vi planlegger installasjonen rundt åpningstider og aktivitet i bygget.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
+        project: en
+          ? { href: "/en/secure/#kirkeristen", label: "View the Kirkeristen project" }
+          : { href: "/secure/#kirkeristen", label: "Se prosjektet på Kirkeristen" },
       },
       portfolio: {
         title: en ? "A common standard for surveillance across your property portfolio – Operiq" : "En felles standard for kameraovervåking – Operiq",
@@ -297,6 +302,9 @@ export function preview(locale: Locale) {
           ? "We assess image quality, coverage, recording, the network and current agreements. You receive a reasoned recommendation on what can be retained, where an upgrade will do the most good, and what should be replaced."
           : "Vi vurderer bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler. Dere får en begrunnet anbefaling om hva som kan brukes videre, hvor en oppgradering gir størst nytte, og hva som bør erstattes.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
+        project: en
+          ? { href: "/en/secure/#hegdehaugsveien", label: "See how we upgraded the system at Hegdehaugsveien 36" }
+          : { href: "/secure/#hegdehaugsveien", label: "Se hvordan vi oppgraderte systemet i Hegdehaugsveien 36" },
       },
     },
   };
