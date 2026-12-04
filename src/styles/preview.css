@@ -408,9 +408,13 @@
 
 .pv-band {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
   padding-bottom: var(--section);
+}
+.pv-band figure {
+  margin: 0;
+  min-width: 0;
 }
 .pv-band img {
   width: 100%;
@@ -441,11 +445,16 @@
 .pv-ref-lead h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
 .pv-refs p { color: #c5ccd2; max-width: 40rem; }
 .pv-refs p + p { margin-top: 0.75rem; }
-.pv-ref-lead { display: flex; flex-direction: column; }
-.pv-ref-lead .pv-ref-text { display: contents; }
-.pv-ref-lead h3 { order: 1; margin-bottom: 8px; }
-.pv-ref-lead .pv-ref-kicker { order: 2; margin: 0 0 6px; }
-.pv-ref-lead .pv-ref-client {
+.pv-ref-lead,
+.pv-ref-follow { display: flex; flex-direction: column; }
+.pv-ref-lead .pv-ref-text,
+.pv-ref-follow .pv-ref-text { display: contents; }
+.pv-ref-lead h3,
+.pv-ref-follow h3 { order: 1; margin-bottom: 8px; }
+.pv-ref-lead .pv-ref-kicker,
+.pv-ref-follow .pv-ref-kicker { order: 2; margin: 0 0 6px; }
+.pv-ref-lead .pv-ref-client,
+.pv-ref-follow .pv-ref-client {
   order: 3;
   margin: 0 0 14px;
   max-width: 68ch;
@@ -453,11 +462,16 @@
   font-size: 0.88em;
   line-height: 1.45;
 }
-.pv-ref-lead .pv-ref-photo { order: 4; margin: 0; }
-.pv-ref-lead .pv-ref-body { order: 5; margin-top: 16px; }
+.pv-ref-lead .pv-ref-photo,
+.pv-ref-follow .pv-ref-photo { order: 4; margin: 0; min-width: 0; }
 .pv-ref-lead .pv-ref-body,
-.pv-ref-lead .pv-ref-body p { max-width: 70ch; }
-.pv-ref-lead .pv-ref-body p + p { margin-top: 0.9rem; }
+.pv-ref-follow .pv-ref-body { order: 5; margin-top: 16px; }
+.pv-ref-lead .pv-ref-body,
+.pv-ref-lead .pv-ref-body p,
+.pv-ref-follow .pv-ref-body,
+.pv-ref-follow .pv-ref-body p { max-width: 70ch; }
+.pv-ref-lead .pv-ref-body p + p,
+.pv-ref-follow .pv-ref-body p + p { margin-top: 0.9rem; }
 .pv-ref-photo img {
   width: 100%;
   height: auto;
@@ -488,22 +502,36 @@ figcaption.pv-ref-credit {
   white-space: nowrap;
 }
 @media (min-width: 821px) {
-  .pv-ref-lead:has(img) {
+  .pv-ref-lead:has(img),
+  .pv-ref-follow:has(img) {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: clamp(1.6rem, 3vw, 3rem);
     align-items: start;
   }
-  .pv-ref-lead:has(img) .pv-ref-text { display: block; grid-column: 2; grid-row: 1; order: 0; }
-  .pv-ref-lead:has(img) .pv-ref-photo { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
-  .pv-ref-lead:has(img) h3 {
-    margin: 0 0 16px;
-    line-height: 1;
+  .pv-ref-lead:has(img) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    column-gap: clamp(1.6rem, 3vw, 3rem);
+  }
+  .pv-ref-follow:has(img) {
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1.42fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2.2rem);
+  }
+  .pv-ref-lead:has(img) .pv-ref-text,
+  .pv-ref-follow:has(img) .pv-ref-text { display: block; grid-column: 2; grid-row: 1; order: 0; }
+  .pv-ref-lead:has(img) .pv-ref-photo,
+  .pv-ref-follow:has(img) .pv-ref-photo { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
+  .pv-ref-lead:has(img) h3,
+  .pv-ref-follow:has(img) h3 {
+    margin: 0 0 6px;
+    line-height: 1.05;
     text-box-trim: trim-start;
     text-box-edge: cap alphabetic;
   }
-  .pv-ref-lead:has(img) .pv-ref-client { margin: 0 0 14px; }
-  .pv-ref-lead:has(img) .pv-ref-body { margin-top: 0; }
+  .pv-ref-lead:has(img) .pv-ref-kicker,
+  .pv-ref-follow:has(img) .pv-ref-kicker { margin: 0 0 8px; }
+  .pv-ref-lead:has(img) .pv-ref-client,
+  .pv-ref-follow:has(img) .pv-ref-client { margin: 0 0 14px; }
+  .pv-ref-lead:has(img) .pv-ref-body,
+  .pv-ref-follow:has(img) .pv-ref-body { margin-top: 0; }
 }
 .pv-sectors {
   width: min(var(--page), calc(100% - 2 * var(--gutter)));
@@ -825,7 +853,7 @@ figcaption.pv-ref-credit {
   .pv-hero-secure h1,
   .pv-hero-drift h1 { max-width: 100%; }
   .pv-svc { grid-template-columns: 1fr; row-gap: 2rem; }
-  .pv-band { grid-template-columns: 1fr 1fr; gap: 0.7rem; padding-left: 0; padding-right: 0; }
+  .pv-band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; padding-left: 0; padding-right: 0; }
   .pv-band figure:first-child { grid-column: 1 / -1; }
   .pv-band img { height: 180px; }
   .pv-band figure:first-child img { height: 200px; }

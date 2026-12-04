@@ -42,6 +42,7 @@ export function preview(locale: Locale) {
     secureSeg: en ? "" : "",
     secureCta: en ? "Contact us" : "Kontakt oss",
     viewProjects: en ? "View selected projects" : "Se referanseprosjekter",
+    homeProject: en ? "View the Kirkeristen project" : "Se prosjektet på Kirkeristen",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     tenderHref: en
       ? "mailto:post@operiq.no?subject=Invitation%20to%20tender"
@@ -85,7 +86,7 @@ export function preview(locale: Locale) {
         ],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirkTitle: "Kirkeristen, Oslo",
-    kirkKicker: en ? "Video surveillance and network infrastructure" : "Kameraovervåking og digital infrastruktur",
+    kirkKicker: en ? "Surveillance systems and digital infrastructure" : "Kameraovervåking og digital infrastruktur",
     kirkClient: en ? "Client: Fauna Kirkeristen AS" : "Oppdragsgiver: Fauna Kirkeristen AS",
     kirkParas: en
       ? [
@@ -136,7 +137,7 @@ export function preview(locale: Locale) {
           ["Lager og logistikk", "warehouse"],
           ["Eksisterende kamerasystemer", "existing"],
         ],
-    secureContactH: en ? "Project and tender enquiries" : "Prosjekt- og anbudsforespørsler",
+    secureContactH: en ? "Contact Operiq" : "Kontakt Operiq",
     secureContactLead: en
       ? "Tell us what the system needs to cover, where the work will take place and any deadline for submitting a proposal."
       : "Beskriv gjerne hva systemet skal dekke, hvor prosjektet skal gjennomføres, og eventuell tilbudsfrist.",
