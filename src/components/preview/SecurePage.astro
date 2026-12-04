@@ -78,17 +78,18 @@ const bands = [
           <!--
             Placeholder until Fredrik Hansson approves the Kirkeristen photo.
             The approved files stay in the repo: public/img/kirkeristen-buegang-{480,800,1200,1600}.webp.
-            To restore them, point src and srcset back at those files and set kirkAlt in src/i18n/preview.ts
-            back to the Kirkeristen walkway sentences. TODO: Foto: Fredrik Hansson. Do not render that credit until permission is confirmed.
+            To restore them, point src and srcset back at those files, remove this caption,
+            and set kirkAlt in src/i18n/preview.ts back to the Kirkeristen walkway sentences.
+            TODO: Foto: Fredrik Hansson. Do not render that credit until permission is confirmed.
             This placeholder is not an Operiq installation and not Kirkeristen.
-            Photo: Francesco Ungaro, Pexels.
-            https://www.pexels.com/photo/modern-office-building-facade-with-security-cameras-28493328/
+            Photo: Giant Asparagus, Pexels.
+            https://www.pexels.com/photo/modern-surveillance-camera-on-urban-building-37591158/
             License: Pexels License, https://www.pexels.com/license/ — free for commercial use, attribution not required.
-            Prepared as a centre 4:3 crop, darkened to sit on the page (brightness 0.78, saturation 0.82), WebP.
+            Original is 5184×3888, already 4:3. The whole frame is kept. No crop, no darkening, no colour filter. WebP.
           -->
           <img
-            src="/img/facade-camera-placeholder-1600.webp"
-            srcset="/img/facade-camera-placeholder-480.webp 480w, /img/facade-camera-placeholder-800.webp 800w, /img/facade-camera-placeholder-1200.webp 1200w, /img/facade-camera-placeholder-1600.webp 1600w"
+            src="/img/urban-camera-1600.webp"
+            srcset="/img/urban-camera-480.webp 480w, /img/urban-camera-800.webp 800w, /img/urban-camera-1200.webp 1200w, /img/urban-camera-1600.webp 1600w"
             sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
             width="1600"
             height="1200"
@@ -96,6 +97,7 @@ const bands = [
             loading="lazy"
             decoding="async"
           />
+          <figcaption>{copy.kirkCaption}</figcaption>
         </figure>
       </article>
       <article class="pv-ref" id="hegdehaugsveien">

@@ -453,6 +453,12 @@
   height: auto;
   display: block;
 }
+.pv-ref-photo figcaption {
+  margin: 8px 0 0;
+  color: var(--pv-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
 @media (min-width: 821px) {
   .pv-ref-lead:has(img) {
     display: grid;
