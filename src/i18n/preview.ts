@@ -11,6 +11,12 @@ export function preview(locale: Locale) {
     homeDescription: en
       ? "Design, installation and ongoing support for surveillance systems at commercial properties, shopping centres and retail chains."
       : "Prosjektering, installasjon og drift av kameraanlegg for næringsbygg, kjøpesentre og butikkjeder.",
+    homeH: en
+      ? "Surveillance systems for commercial properties and retail chains"
+      : "Kameraanlegg for næringseiendom og butikkjeder",
+    homeLead: en
+      ? "We design, install and support surveillance systems for individual properties and entire portfolios. We select equipment from a range of manufacturers based on what the footage needs to show, which existing components can be retained and the cost of owning and operating the system."
+      : "Vi prosjekterer, installerer og følger opp kameraanlegg for én eiendom eller en hel portefølje. Vi velger utstyr fra flere produsenter ut fra hva opptakene skal dokumentere, hva som kan brukes videre, og hva anlegget vil koste å eie og drifte.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraanlegg",
     fieldSecureText: en
       ? "Design, installation and ongoing support for commercial properties, shopping centres and retail chains."
@@ -88,8 +94,12 @@ export function preview(locale: Locale) {
     kirkTitle: "Kirkeristen, Oslo",
     kirkKicker: en ? "Surveillance system and fibre infrastructure" : "Kameraanlegg og fiberinfrastruktur",
     kirk: en
-      ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. The long cable runs made fibre a natural choice. The network is planned so that the property owner can later use the infrastructure for access control and network services for tenants."
-      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen. De lange kabelstrekkene gjorde fiber til et naturlig valg. Nettet er planlagt slik at gårdeieren senere kan bruke infrastrukturen til adgangskontroll og nettverkstjenester for leietakerne.",
+      ? "Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen. We chose fibre because of the long cable runs. The network is planned so that the property owner can later use it for access control and network services for tenants."
+      : "Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen. Vi valgte fiber på grunn av de lange kabelstrekkene. Nettet er planlagt slik at gårdeieren senere kan bruke det til adgangskontroll og nettverkstjenester for leietakerne.",
+    kirkAlt: en
+      ? "A white dome security camera on a light wall."
+      : "Et hvitt kuppelkamera på en lys vegg.",
+    kirkCaption: en ? "Illustrative photo" : "Illustrasjonsfoto",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
     hegdeKicker: en ? "Surveillance system for a housing cooperative with commercial premises" : "Kameraanlegg for borettslag med næringslokaler",
     hegde: en
@@ -189,9 +199,12 @@ export function preview(locale: Locale) {
       ? "Operiq combines system design and project management in the delivery of surveillance systems. We treat cameras, networks, storage and video management as one system and follow the work from the requirements through to handover. Experience from technical property operations informs how the systems are used, maintained and developed further."
       : "Operiq kombinerer teknisk prosjektering og prosjektledelse i leveranser av kameraanlegg. Vi ser kameraer, nettverk, lagring og videohåndtering i sammenheng og følger opp gjennomføringen fra kravavklaring til overlevering. Erfaring fra teknisk eiendomsdrift gir oss innsikt i hvordan anleggene skal brukes, vedlikeholdes og videreutvikles.",
     aboutDriftLink: en ? "Operiq Property: technical operations and project coordination" : "Operiq Drift: teknisk drift og prosjektoppfølging",
+    aboutName: "Sebastian Godtfredsen",
+    aboutRole: en ? "Managing Director" : "Daglig leder",
+    aboutCert: "Milestone XProtect Certified Design Engineer (XCDE)",
     aboutClose: en
-      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
-      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner."
+      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
     touch: en ? "Contact us" : "Ta kontakt",
     backToSecure: en ? "Surveillance system design and delivery" : "Prosjektering og levering av kameraanlegg",
     topics: {
@@ -202,16 +215,16 @@ export function preview(locale: Locale) {
           : "En felles standard for kjeden, med dekning og installasjon tilpasset hver butikk. Utrullingen kan skje etappevis.",
         heading: en ? "Surveillance systems for retail chains" : "Kameraanlegg for butikkjeder",
         lead: en
-          ? "We design a common standard for the chain and adapt coverage and installation to each shop. Rollout can proceed in stages, with one project manager and documentation for each site."
-          : "Vi prosjekterer en felles standard for kjeden og tilpasser dekning og installasjon til hver butikk. Utrullingen kan skje etappevis, med én prosjektleder og dokumentasjon per lokasjon.",
-        body: en
+          ? "We design a common standard for the chain and adapt coverage and installation to each shop. Rollout can proceed in stages, with one project manager."
+          : "Vi prosjekterer en felles standard for kjeden og tilpasser dekning og installasjon til hver butikk. Utrullingen kan skje etappevis, med én prosjektleder.",
+        columns: en
           ? [
-              "The standard covers equipment, network principles and the documents each shop receives. The plan for a shop follows its entrances, sales floor and deliveries.",
-              "One project manager follows the rollout from the first shop through later stages.",
+              ["Common to the chain", "Equipment principles, network and documentation."],
+              ["Adapted to each shop", "Camera placement and coverage at entrances, on the sales floor and in goods receiving areas."],
             ]
           : [
-              "Standarden omfatter utstyr, nettverksprinsipper og dokumentasjonen hver butikk får. Planen for en butikk følger innganger, salgsflate og varemottak.",
-              "Én prosjektleder følger utrullingen fra første butikk og gjennom senere etapper.",
+              ["Felles for kjeden", "Utstyrsprinsipper, nettverk og dokumentasjon."],
+              ["Tilpasses hver butikk", "Kameraplassering og dekning ved innganger, på salgsflaten og i varemottaket."],
             ],
         cta: en ? "Discuss a retail rollout" : "Diskuter et prosjekt for kjeden",
       },
@@ -224,15 +237,6 @@ export function preview(locale: Locale) {
         lead: en
           ? "We design coverage for entrances, shared areas, parking and deliveries. With the property owner or centre management, we agree which areas the system should cover and how the installation can proceed while the property remains in use."
           : "Vi prosjekterer dekning for innganger, fellesarealer, parkering og varemottak. Sammen med gårdeier eller senterledelse avklarer vi hvilke områder anlegget skal dekke, og hvordan installasjonen kan gjennomføres mens eiendommen er i bruk.",
-        body: en
-          ? [
-              "The survey records entrances, shared areas, car parks and delivery points, and which of them the system should cover.",
-              "The installation sequence is agreed so that shops and shared areas can stay in use.",
-            ]
-          : [
-              "Befaringen tar med innganger, fellesarealer, parkering og varemottak, og hvilke av dem anlegget skal dekke.",
-              "Rekkefølgen på installasjonen avtales slik at butikker og fellesarealer kan holdes i bruk.",
-            ],
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       portfolio: {
@@ -244,14 +248,16 @@ export function preview(locale: Locale) {
         lead: en
           ? "We survey the differences between the properties and prepare common principles for equipment, network and documentation. This gives the property owner a basis for setting priorities and carrying out upgrades over several years."
           : "Vi kartlegger forskjellene mellom eiendommene og utarbeider felles prinsipper for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere tiltak og gjennomføre oppgraderinger over flere år.",
-        body: en
+        overview: en
           ? [
-              "The survey shows which properties have similar systems, and where documentation or the network differs.",
-              "The principles are used when the owner decides the order of later upgrades.",
+              ["Keep", "Equipment that meets current needs and works with the rest of the system."],
+              ["Upgrade", "Systems where targeted upgrades can improve coverage or increase storage capacity."],
+              ["Replace", "Equipment that no longer meets requirements or would cost more to retain than to replace."],
             ]
           : [
-              "Kartleggingen viser hvilke eiendommer som har like anlegg, og hvor dokumentasjon eller nettverk skiller seg.",
-              "Prinsippene brukes når gårdeieren skal velge rekkefølge på senere oppgraderinger.",
+              ["Beholde", "Utstyr som dekker behovet og kan brukes videre med resten av anlegget."],
+              ["Oppgradere", "Anlegg der målrettede tiltak kan gi bedre dekning eller økt lagringskapasitet."],
+              ["Erstatte", "Utstyr som ikke lenger oppfyller kravene, eller som koster mer å videreføre enn å erstatte."],
             ],
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
@@ -264,15 +270,9 @@ export function preview(locale: Locale) {
         lead: en
           ? "At gates, docks and deliveries, distance, light and the flow of goods decide which details the footage can show. We use these conditions to choose camera placement, optics and the network."
           : "Ved porter, ramper og varemottak avgjør avstand, lysforhold og vareflyt hvilke detaljer opptakene kan vise. Vi bruker disse forholdene til å velge kameraplassering, optikk og nettverksløsning.",
-        body: en
-          ? [
-              "At a gate or dock we look at the distance to vehicles and goods, the light in the evening and at night, and which events the recordings need to show.",
-              "That decides placement, optics and whether fibre is needed between buildings.",
-            ]
-          : [
-              "Ved port eller rampe ser vi på avstand til kjøretøy og varer, lyset om kveld og natt, og hvilke hendelser opptakene skal vise.",
-              "Det avgjør plassering, optikk og om det trengs fiber mellom bygg.",
-            ],
+        example: en
+          ? "At a gate or dock we look at the distance to vehicles and goods, the light in the evening and at night, and which events the recordings need to show."
+          : "Ved port eller rampe ser vi på avstand til kjøretøy og varer, lyset om kveld og natt, og hvilke hendelser opptakene skal vise.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
       existing: {
@@ -284,15 +284,6 @@ export function preview(locale: Locale) {
         lead: en
           ? "We survey image quality, coverage, recording, the network and current agreements. You receive a reasoned recommendation on which parts of the system should be kept, upgraded or replaced."
           : "Vi kartlegger bildekvalitet, dekning, opptak, nettverk og eksisterende avtaler. Dere får en begrunnet anbefaling om hvilke deler av anlegget som bør beholdes, oppgraderes eller erstattes.",
-        body: en
-          ? [
-              "The review covers the cameras, the recorder, the network and the agreements that apply to the system.",
-              "The recommendation separates what can be kept, what should be upgraded and what should be replaced.",
-            ]
-          : [
-              "Gjennomgangen omfatter kameraene, opptakeren, nettverket og avtalene som gjelder anlegget.",
-              "Anbefalingen skiller mellom det som kan beholdes, det som bør oppgraderes, og det som bør erstattes.",
-            ],
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
       },
     },

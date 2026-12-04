@@ -49,6 +49,12 @@ const bands = [
       ))}
     </section>
 
+    <section class="pv-band">
+      {bands.map((band, index) => (
+        <Band name={band.name} caption={copy.secureCaps[index]} position={band.position || undefined} />
+      ))}
+    </section>
+
     <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
       <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
       <div class="pv-sector-links">
@@ -60,22 +66,46 @@ const bands = [
 
     <section class="pv-refs">
       <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
-      <article id="kirkeristen">
-        <h3>{copy.kirkTitle}</h3>
-        <p class="pv-ref-kicker">{copy.kirkKicker}</p>
-        <p>{copy.kirk}</p>
+      <article class="pv-ref pv-ref-lead" id="kirkeristen">
+        <div class="pv-ref-text">
+          <h3>{copy.kirkTitle}</h3>
+          <div class="pv-ref-copy">
+            <p class="pv-ref-kicker">{copy.kirkKicker}</p>
+            <p>{copy.kirk}</p>
+          </div>
+        </div>
+        <figure class="pv-ref-photo">
+          <!--
+            Placeholder until Fredrik Hansson approves the Kirkeristen photo.
+            The approved files stay in the repo: public/img/kirkeristen-buegang-{480,800,1200,1600}.webp.
+            To restore them, point src and srcset back at those files, remove this caption,
+            and set kirkAlt in src/i18n/preview.ts back to the Kirkeristen walkway sentences.
+            TODO: Foto: Fredrik Hansson. Do not render that credit until permission is confirmed.
+            This placeholder is not an Operiq installation and not Kirkeristen.
+            Photo: Bernard Hermant, Unsplash.
+            https://unsplash.com/photos/white-and-black-dome-security-camera-Xm3SPoOvNXs
+            License: Unsplash License, https://unsplash.com/license/ — free for commercial use, attribution not required.
+            Source file is 6000×4000 (3:2). Crop, from that file: left 2137, top 1739, width 1728, height 1296.
+            That is a 4:3 frame centred on the dome. No darkening, no colour filter. WebP.
+          -->
+          <img
+            src="/img/dome-camera-1600.webp"
+            srcset="/img/dome-camera-480.webp 480w, /img/dome-camera-800.webp 800w, /img/dome-camera-1200.webp 1200w, /img/dome-camera-1600.webp 1600w"
+            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
+            width="1600"
+            height="1200"
+            alt={copy.kirkAlt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{copy.kirkCaption}</figcaption>
+        </figure>
       </article>
-      <article>
+      <article class="pv-ref" id="hegdehaugsveien">
         <h3>{copy.hegdeTitle}</h3>
         <p class="pv-ref-kicker">{copy.hegdeKicker}</p>
         <p>{copy.hegde}</p>
       </article>
-    </section>
-
-    <section class="pv-band">
-      {bands.map((band, index) => (
-        <Band name={band.name} caption={copy.secureCaps[index]} position={band.position || undefined} />
-      ))}
     </section>
 
     <section class="pv-cred">
