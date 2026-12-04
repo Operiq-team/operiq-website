@@ -277,8 +277,11 @@ if (contact.includes("Dette gjelder") || contact.includes('name="direction"')) f
 if (!contact.includes('href="mailto:post@operiq.no"')) fail("Contact page is missing the enquiry mailto");
 if (!contact.includes("Karl Johans gate 11, 0154 Oslo")) fail("Contact page is missing the business address");
 if (!contact.includes("927 212 056")) fail("Contact page is missing the organisation number");
-if (contact.includes("turnstile") || contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
-  fail("Contact page still shows Turnstile or the phone number");
+if (contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
+  fail("Contact page still shows the phone number");
+}
+if (!contact.includes('class="cf-turnstile"') || !contact.includes("data-theme=\"dark\"")) {
+  fail("Contact page is missing the Turnstile widget");
 }
 const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf8");
 if (building.includes("Riktig dekning starter med hele eiendommen.")) {
@@ -293,7 +296,9 @@ if (!privacy.includes("behandlingsansvarlig")) fail("Privacy page is missing con
 if (!privacy.includes("Forretningsadresse: Karl Johans gate 11, 0154 Oslo. Postadresse: Langelandveien 9, 3420 Lierskogen.")) {
   fail("Privacy page is missing the business and postal addresses");
 }
-if (privacy.includes("Turnstile") || privacy.includes("turnstile")) fail("Privacy page still claims Turnstile");
+if (!privacy.includes("Cloudflare Turnstile") || !privacy.includes("IP-adresse")) {
+  fail("Privacy page is missing the Turnstile sentence");
+}
 if (!privacy.includes("E-posten sendes med Resend.")) fail("Privacy page is missing the Resend sentence");
 if (privacy.includes("Kameraanlegg eller Eiendomsdrift") || privacy.includes("Dette gjelder")) fail("Privacy page still mentions the service choice");
 if (!privacy.includes("Skjemaet sender navn, firma, e-post og melding til post@operiq.no.")) fail("Privacy page is missing the shortened form sentence");
@@ -512,15 +517,25 @@ if (!englishSecure.includes('href="/en/contact/"')) {
   fail("English secure page tender link is wrong");
 }
 if (!englishSecure.includes('href="#projects"')) fail("English secure page project link does not go to the references");
-if (!englishSecure.includes("Fauna Kirkeristen AS commissioned Operiq to design and deliver the property&#39;s video surveillance system and data network.")) {
-  fail("English secure page is missing the Kirkeristen commission sentence");
+if (!englishSecure.includes("Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo.")) {
+  fail("English secure page is missing the Kirkeristen opening");
 }
-if (!englishSecure.includes("We chose fibre because of the long distances between connection points.")) {
-  fail("English secure page is missing the Kirkeristen fibre sentence");
+if (!englishSecure.includes("Operiq designed and installed the surveillance system for Fauna Kirkeristen AS.")) {
+  fail("English secure page is missing the Kirkeristen installation sentence");
 }
-if (!englishSecure.includes("Operiq is responsible for the ongoing operation and management of the video surveillance system at Kirkeristen.")) {
+if (!englishSecure.includes("We continue to operate and manage the system.")) {
   fail("English secure page is missing the Kirkeristen operations sentence");
 }
+if (!englishSecure.includes("We chose fibre for the long distances between connection points.")) {
+  fail("English secure page is missing the Kirkeristen fibre sentence");
+}
+if (!englishSecure.includes("Operiq also delivered the property\u2019s data network")) {
+  fail("English secure page is missing the typographic apostrophe in property’s");
+}
+if (!englishSecure.includes("Hegdehaugsveien 36 is a residential building with commercial premises at street level.")) {
+  fail("English secure page is missing the Hegdehaugsveien opening");
+}
+if (englishSecure.includes("housing cooperative")) fail("English secure page still calls Hegdehaugsveien a housing cooperative");
 if (!englishSecure.includes('id="hegdehaugsveien"')) fail("English secure page is missing the Hegdehaugsveien anchor");
 if (!englishSecure.includes("Operiq can look after the surveillance system after handover.")) {
   fail("English secure page is missing the service paragraph");
@@ -542,21 +557,35 @@ if (englishSecure.includes("For organisations with multiple sites, one agreement
 }
 if (!englishSecure.includes("Operation and maintenance")) fail("English secure page is missing the service card");
 if (englishSecure.includes('name="direction"') || englishSecure.includes("This concerns")) fail("English secure form still asks for a service");
-if (!englishSecure.includes("Camera network. Illustration.")) fail("English secure page is missing the camera-network caption");
-if (!norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page is missing the camera-network caption");
+if (englishSecure.includes("Camera network. Illustration.")) fail("English secure page still shows the illustration strip");
+if (norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page still shows the illustration strip");
+const secureOrder = ["pv-hero", "pv-svc", "pv-refs", "pv-sectors", "pv-cred", "pv-contact"];
+let secureAt = -1;
+for (const marker of secureOrder) {
+  const at = norwegianSecure.indexOf(marker);
+  if (at < 0 || at < secureAt) fail("Secure page sections are out of order");
+  secureAt = at;
+}
 if (!norwegianSecure.includes(">Inviter oss til å gi tilbud<")) fail("Secure page is missing the tender button");
 if (!norwegianSecure.includes('href="/kontakt/"')) {
   fail("Secure page tender link is wrong");
 }
-if (!norwegianSecure.includes("Fauna Kirkeristen AS ga Operiq oppdraget med å prosjektere og levere kameraovervåking og datanett for eiendommen.")) {
-  fail("Secure page is missing the Kirkeristen commission sentence");
+if (!norwegianSecure.includes("Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum.")) {
+  fail("Secure page is missing the Kirkeristen opening");
 }
-if (!norwegianSecure.includes("Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene.")) {
-  fail("Secure page is missing the Kirkeristen fibre sentence");
+if (!norwegianSecure.includes("Operiq prosjekterte og installerte kamerasystemet for Fauna Kirkeristen AS.")) {
+  fail("Secure page is missing the Kirkeristen installation sentence");
 }
-if (!norwegianSecure.includes("Operiq har løpende ansvar for drift og oppfølging av kameraovervåkingen på Kirkeristen.")) {
+if (!norwegianSecure.includes("Vi har løpende ansvar for drift og oppfølging av kameraovervåkingen.")) {
   fail("Secure page is missing the Kirkeristen operations sentence");
 }
+if (!norwegianSecure.includes("Vi valgte fiber for de lange strekkene mellom tilkoblingspunktene.")) {
+  fail("Secure page is missing the Kirkeristen fibre sentence");
+}
+if (!norwegianSecure.includes("Hegdehaugsveien 36 er et boligsameie med næringslokaler på gateplan.")) {
+  fail("Secure page is missing the Hegdehaugsveien opening");
+}
+if (norwegianSecure.includes("borettslag")) fail("Secure page still calls Hegdehaugsveien a borettslag");
 if (!norwegianSecure.includes('id="hegdehaugsveien"')) fail("Secure page is missing the Hegdehaugsveien anchor");
 if (!norwegianSecure.includes("Operiq kan følge opp kamerasystemet etter overlevering.")) {
   fail("Secure page is missing the service paragraph");
@@ -737,8 +766,8 @@ if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. 
 if (!englishPrivacy.includes("https://www.datatilsynet.no/en/")) {
   fail("English privacy page should link to the English Datatilsynet page");
 }
-if (englishPrivacy.includes("Turnstile") || englishPrivacy.includes("turnstile")) {
-  fail("English privacy page still claims Turnstile");
+if (!englishPrivacy.includes("Cloudflare Turnstile") || !englishPrivacy.includes("IP address")) {
+  fail("English privacy page is missing the Turnstile sentence");
 }
 if (!englishPrivacy.includes("The email is sent with Resend.")) fail("English privacy page is missing the Resend sentence");
 if (englishPrivacy.includes("Video surveillance or Property operations") || englishPrivacy.includes("This concerns")) fail("English privacy page still mentions the service choice");
@@ -763,8 +792,11 @@ if (!englishContact.includes("<h1>Project and tender enquiries</h1>")) fail("Eng
 if (englishContact.includes("This concerns") || englishContact.includes('name="direction"')) fail("English contact page still asks which service the enquiry concerns");
 if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");
 if (!englishContact.includes("Karl Johans gate 11, 0154 Oslo")) fail("English contact page is missing the business address");
-if (englishContact.includes("turnstile") || englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
-  fail("English contact page still shows Turnstile or the phone number");
+if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
+  fail("English contact page still shows the phone number");
+}
+if (!englishContact.includes('class="cf-turnstile"') || !englishContact.includes('data-language="en"')) {
+  fail("English contact page is missing the Turnstile widget");
 }
 if (!englishSign.includes('href="/en/contact/"')) fail("English camera notice menu does not link to the contact page");
 if ((englishSign.match(/class="pv-form"/g) || []).length !== 0) fail("English camera notice still has the sales form");
@@ -794,6 +826,20 @@ function pageCandidates(pathname) {
   return [path.join(dist, rel, "index.html"), path.join(dist, `${rel}.html`), path.join(dist, rel)];
 }
 
+for (const file of files) {
+  const html = await readFile(file, "utf8");
+  const rel = path.relative(dist, file);
+  if (!html.includes('class="pv-form"')) continue;
+  const forms = html.match(/class="pv-form"/g)?.length ?? 0;
+  const widgets = html.match(/class="cf-turnstile"/g)?.length ?? 0;
+  if (forms !== 1 || widgets !== 1) fail(`${rel} should have one form and one Turnstile widget`);
+  if (!html.includes('data-theme="dark"') || !html.includes('data-action="contact"')) {
+    fail(`${rel} Turnstile widget is missing the dark theme or contact action`);
+  }
+  const language = rel.split(path.sep).includes("en") ? "en" : "no";
+  if (!html.includes(`data-language="${language}"`)) fail(`${rel} Turnstile language should be ${language}`);
+}
+
 const beaconToken = '{"token": "e675b8c5b70d4733818cde323125ff9a"}';
 function hasBeacon(html) {
   const tag = html.match(/<script\b[^>]*\bsrc="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"[^>]*>/i)?.[0];
@@ -814,6 +860,9 @@ for (const file of files) {
   const html = await readFile(file, "utf8");
   const rel = path.relative(dist, file);
   if (rel.startsWith(`brand${path.sep}`)) continue;
+  if (html.includes("borettslag") || html.includes("housing cooperative")) {
+    fail(`${rel} still describes Hegdehaugsveien 36 as a housing cooperative`);
+  }
   if (!hasBeacon(html)) fail(`${rel} is missing the Cloudflare Web Analytics beacon`);
   for (const phrase of oldNkom) {
     if (html.includes(phrase)) fail(`${rel} still contains the old Nkom wording: ${phrase}`);

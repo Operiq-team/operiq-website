@@ -84,9 +84,6 @@ const previewRoot = path.resolve("assets/photos/preview");
 const previewJobs = [
   ["fasade-secure", "fasade-secure.jpg", 2400],
   ["fasade-drift", "fasade-drift.jpg", 2000],
-  ["fasade-hjorne", "fasade-hjorne.jpg", 1600],
-  ["kamera-detalj", "kamera-detalj.jpg", 1600],
-  ["kameranett", "kameranett.jpg", 1600],
   ["lobby", "lobby.jpg", 1600],
   ["teknisk", "teknisk.jpg", 1600],
   ["dokumentasjon", "dokumentasjon.jpg", 1600],

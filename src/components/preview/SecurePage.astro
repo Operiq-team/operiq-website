@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale, type PageId } from "../../i18n";
 import { preview } from "../../i18n/preview";
-import Band from "./Band.astro";
 import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
@@ -13,11 +12,6 @@ const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
 const contactHref = pathFor(locale, "contact");
 const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
-const bands = [
-  { name: "fasade-hjorne", position: "50% 40%" },
-  { name: "kamera-detalj", position: "" },
-  { name: "kameranett", position: "" },
-] as const;
 ---
 
 <Base
@@ -49,21 +43,6 @@ const bands = [
       ))}
     </section>
 
-    <section class="pv-band">
-      {bands.map((band, index) => (
-        <Band name={band.name} caption={copy.secureCaps[index]} position={band.position || undefined} />
-      ))}
-    </section>
-
-    <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
-      <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
-      <div class="pv-sector-links">
-        {copy.sectors.map(([label, id]) => (
-          <a href={pathFor(locale, id as PageId)}>{label}</a>
-        ))}
-      </div>
-    </nav>
-
     <section class="pv-refs">
       <h2 id="referanser"><span id="projects">{copy.refs}</span></h2>
       <article class="pv-ref pv-ref-lead" id="kirkeristen">
@@ -80,7 +59,7 @@ const bands = [
           <img
             src="/img/kirkeristen-natt-1448.webp"
             srcset="/img/kirkeristen-natt-480.webp 480w, /img/kirkeristen-natt-800.webp 800w, /img/kirkeristen-natt-1200.webp 1200w, /img/kirkeristen-natt-1448.webp 1448w"
-            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
+            sizes="(min-width: 821px) min(640px, 40vw), calc(100vw - 2.5rem)"
             width="1448"
             height="1086"
             alt={copy.kirkAlt}
@@ -102,7 +81,7 @@ const bands = [
           <img
             src="/img/hegdehaugsveien-36-1448.webp"
             srcset="/img/hegdehaugsveien-36-480.webp 480w, /img/hegdehaugsveien-36-800.webp 800w, /img/hegdehaugsveien-36-1200.webp 1200w, /img/hegdehaugsveien-36-1448.webp 1448w"
-            sizes="(min-width: 821px) min(640px, 58vw), calc(100vw - 2.5rem)"
+            sizes="(min-width: 821px) min(640px, 40vw), calc(100vw - 2.5rem)"
             width="1448"
             height="1086"
             alt={copy.hegdeAlt}
@@ -112,6 +91,15 @@ const bands = [
         </figure>
       </article>
     </section>
+
+    <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
+      <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
+      <div class="pv-sector-links">
+        {copy.sectors.map(([label, id]) => (
+          <a href={pathFor(locale, id as PageId)}>{label}</a>
+        ))}
+      </div>
+    </nav>
 
     <section class="pv-cred">
       <p>{copy.cred}</p>

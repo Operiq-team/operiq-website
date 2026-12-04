@@ -13,8 +13,8 @@ export function preview(locale: Locale) {
       : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
     homeH: en ? "Surveillance systems" : "Kameraovervåking for virksomheter",
     homeLead: en
-      ? "Operiq designs, installs and operates surveillance systems for businesses and public sector organisations. Our work ranges from individual installations to complex projects across multiple sites."
-      : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
+      ? "Operiq designs, installs and operates surveillance systems for businesses and public sector organisations. We select technology based on what the footage needs to show, which parts of your existing system you can keep, and what the system will cost to run."
+      : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi velger teknologi ut fra hva opptakene skal vise, hva dere kan bruke videre, og hva løsningen vil koste å drifte.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
       ? "Design, installation and operation for businesses and public sector organisations."
@@ -83,23 +83,20 @@ export function preview(locale: Locale) {
             "Operiq kan følge opp kamerasystemet etter overlevering. Vi avtaler hvilke deler av systemet vi skal drifte, hvor ofte det skal kontrolleres, og hvordan feil skal følges opp.",
           ],
         ],
-    secureCaps: en
-      ? ["Cameras on the façade. Illustration.", "Camera detail. Illustration.", "Camera network. Illustration."]
-      : ["Kameraer på fasaden. Illustrasjon.", "Kameradetalj. Illustrasjon.", "Kameranett. Illustrasjon."],
     refs: en ? "Selected projects" : "Referanseprosjekter",
     kirkTitle: "Kirkeristen, Oslo",
     kirkKicker: en ? "Video surveillance and network infrastructure" : "Kameraovervåking og digital infrastruktur",
     kirkClient: en ? "Client: Fauna Kirkeristen AS" : "Oppdragsgiver: Fauna Kirkeristen AS",
     kirkParas: en
       ? [
-          "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. Over the coming years, the historic property will be refurbished to accommodate restaurants, retail outlets and other tenants.",
-          "Fauna Kirkeristen AS commissioned Operiq to design and deliver the property's video surveillance system and data network. The scope includes fibre links, an internal network and wireless connectivity. We chose fibre because of the long distances between connection points. It also gives the owner the option to use the network for access control and tenant connectivity as the property develops.",
-          "Operiq is responsible for the ongoing operation and management of the video surveillance system at Kirkeristen.",
+          "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. The historic property will be refurbished over several years to accommodate restaurants, shops and other tenants.",
+          "Operiq designed and installed the surveillance system for Fauna Kirkeristen AS. We continue to operate and manage the system.",
+          "Operiq also delivered the property\u2019s data network, including fibre links and wireless connectivity. We chose fibre for the long distances between connection points. As the property develops, the owner can use this infrastructure for access control and network services for tenants.",
         ]
       : [
-          "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum. De kommende årene skal det historiske anlegget rehabiliteres og gi plass til restauranter, utsalgssteder og andre leietakere.",
-          "Fauna Kirkeristen AS ga Operiq oppdraget med å prosjektere og levere kameraovervåking og datanett for eiendommen. Leveransen omfatter fiber, internt nettverk og trådløst nett. Vi valgte fiber på grunn av de lange avstandene mellom tilkoblingspunktene. Det gir også eieren mulighet til å bruke nettet til adgangskontroll og nettverkstjenester for leietakerne etter hvert som eiendommen utvikles.",
-          "Operiq har løpende ansvar for drift og oppfølging av kameraovervåkingen på Kirkeristen.",
+          "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matattraksjon i Oslo sentrum. Det historiske anlegget skal rehabiliteres over flere år og få plass til restauranter, utsalgssteder og andre leietakere.",
+          "Operiq prosjekterte og installerte kamerasystemet for Fauna Kirkeristen AS. Vi har løpende ansvar for drift og oppfølging av kameraovervåkingen.",
+          "Operiq leverte også eiendommens datanett, med fiber og trådløst nettverk. Vi valgte fiber for de lange strekkene mellom tilkoblingspunktene. Det gir gårdeieren mulighet til å bruke infrastrukturen til adgangskontroll og nettverkstjenester for leietakerne etter hvert som eiendommen utvikles.",
         ],
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
@@ -108,11 +105,11 @@ export function preview(locale: Locale) {
     hegdeKicker: en ? "Surveillance system replacement and expansion" : "Utskifting og utvidelse av kamerasystemet",
     hegdeParas: en
       ? [
-          "Hegdehaugsveien 36 is a large housing cooperative with commercial premises at street level. Operiq removed the existing surveillance system and installed a new one with video recording and storage.",
+          "Hegdehaugsveien 36 is a residential building with commercial premises at street level. Operiq removed the existing surveillance system and installed a new one with video recording and storage.",
           "The upgrade extended coverage across the property. The system now covers areas including the car park, waste rooms, basement and communal stairwells. Operiq is responsible for ongoing maintenance.",
         ]
       : [
-          "Hegdehaugsveien 36 er et større borettslag med næringslokaler på gateplan. Operiq demonterte det eksisterende kamerasystemet og erstattet det med et nytt system for kameraovervåking, opptak og lagring.",
+          "Hegdehaugsveien 36 er et boligsameie med næringslokaler på gateplan. Operiq demonterte det eksisterende kamerasystemet og erstattet det med et nytt system for kameraovervåking, opptak og lagring.",
           "Som del av oppgraderingen utvidet vi dekningen. Systemet dekker i dag blant annet parkeringshuset, avfallsrom, kjeller og oppganger. Operiq har ansvar for løpende vedlikehold.",
         ],
     hegdeAlt: en
@@ -163,7 +160,12 @@ export function preview(locale: Locale) {
     formOk: en
       ? "Thank you for your enquiry. We have received your message."
       : "Takk for henvendelsen. Vi har mottatt meldingen din.",
-    formErr: en ? "The message was not sent. Please try again." : "Meldingen ble ikke sendt. Prøv igjen.",
+    formErr: en
+      ? "The message was not sent. Your message is still in the form. Try again."
+      : "Meldingen ble ikke sendt. Teksten står fortsatt i skjemaet. Prøv igjen.",
+    formErrTurnstile: en
+      ? "The security check was not confirmed. Your message is still in the form. Try again, or write to post@operiq.no."
+      : "Sikkerhetssjekken ble ikke bekreftet. Teksten står fortsatt i skjemaet. Prøv igjen, eller skriv til post@operiq.no.",
     formHoney: en ? "Website" : "Nettsted",
     propertyServices: en
       ? [

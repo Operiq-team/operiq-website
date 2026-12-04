@@ -16,7 +16,7 @@ import { submissionIsTooFast } from "../../src/lib/form-stamp.js";
 import { escapeHtml, parseInquiry } from "../../src/lib/inquiry.js";
 import { mailConfig, sendEnquiry } from "../../src/lib/mailer.js";
 import { allowIp } from "../../src/lib/rate-limit.js";
-import { verifyTurnstile } from "../../src/lib/turnstile.js";
+import { requestHostname, turnstileMailMode, verifyTurnstile } from "../../src/lib/turnstile.js";
 
 const PUBLIC_EMAIL = "post@operiq.no";
 
@@ -135,15 +135,21 @@ export async function onRequestPost(context) {
 
   const remoteip = request.headers.get("cf-connecting-ip")?.trim() || "";
   const token = textField(payload, "cf-turnstile-response");
+  const host = requestHostname(request);
+  const secret = env?.TURNSTILE_SECRET_KEY;
+  const mailMode = turnstileMailMode(secret, host);
+  if (mailMode === "refuse") return fail(html, copy, locale, 403, copy.errTurnstile);
   const verdict = context.verifyTurnstile
     ? await context.verifyTurnstile({ token, remoteip })
     : await verifyTurnstile({
         token,
-        secret: env?.TURNSTILE_SECRET_KEY,
+        secret,
         remoteip,
+        expectedHostname: host,
         fetchImpl: context.turnstileFetch || globalThis.fetch,
       });
   if (!verdict?.ok) return fail(html, copy, locale, 403, copy.errTurnstile);
+  if (mailMode === "simulate") return json({ ok: true, delivered: true, simulated: true }, 200);
 
   const allowed = await allowIp(clientIp(request), {
     limiter: context.limiter,

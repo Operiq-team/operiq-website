@@ -2,7 +2,8 @@
 import type { Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import EmailAddress from "../EmailAddress.astro";
-import { businessAddressLine } from "../../site";
+import { businessAddressLine, site } from "../../site";
+import { TURNSTILE_ACTION } from "../../lib/turnstile.js";
 
 interface Props {
   locale?: Locale;
@@ -47,6 +48,17 @@ const copy = preview(locale);
     {copy.formMessage}
     <textarea name="message" rows="4" required></textarea>
   </label>
+  <input type="hidden" name="renderedAt" value="" />
+  <input type="hidden" name="formStamp" value="" />
+  <div
+    class="cf-turnstile"
+    data-sitekey={site.turnstileSiteKey}
+    data-action={TURNSTILE_ACTION}
+    data-theme="dark"
+    data-language={locale === "en" ? "en" : "no"}
+    data-response-field-name="cf-turnstile-response"
+    data-refresh-expired="auto"
+  ></div>
   <button class="pv-btn" type="submit">{copy.formSend}</button>
   <p class="pv-form-status" role="status"></p>
 </form>
