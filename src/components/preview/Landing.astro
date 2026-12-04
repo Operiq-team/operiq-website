@@ -14,7 +14,7 @@ const t = ui(locale);
 const copy = preview(locale);
 const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
-const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
+const kirkHref = `${secureHref}#kirkeristen`;
 const contactHref = pathFor(locale, "contact");
 ---
 
@@ -30,7 +30,7 @@ const contactHref = pathFor(locale, "contact");
           <p class="pv-lead">{copy.homeLead}</p>
           <div class="pv-acts">
             <a class="pv-btn" href={contactHref}>{copy.tenderLink}</a>
-            <a class="pv-btn pv-btn-ghost" href={projectsHref}>{copy.viewProjects}</a>
+            <a class="pv-btn pv-btn-ghost" href={kirkHref}>{copy.homeProject}</a>
           </div>
         </div>
         <div class="pv-land-meta" id="kontakt">

@@ -210,7 +210,10 @@ for (const snippet of requiredInSite) {
 }
 if (home.includes('href="/drift/"')) fail("Home still links to Drift");
 if (!home.includes('href="/secure/"')) fail("Home is missing the camera choice");
-if (!home.includes('href="/secure/#referanser"')) fail("Home is missing the reference choice");
+if (!home.includes('href="/secure/#referanser"')) fail("Home menu is missing the references section");
+if (!home.includes('href="/secure/#kirkeristen"') || !home.includes(">Se prosjektet på Kirkeristen<")) {
+  fail("Home is missing the Kirkeristen button");
+}
 if (!home.includes("<title>Operiq – Kameraovervåking for virksomheter</title>")) {
   fail("Home title is wrong");
 }
@@ -220,10 +223,10 @@ if (!home.includes('property="og:title" content="Operiq – Kameraovervåking fo
 if (!home.includes('name="twitter:title" content="Operiq – Kameraovervåking for virksomheter"')) {
   fail("Home Twitter title is wrong");
 }
-if (!home.includes(">Kameraovervåking<") || !home.includes(">Se referanseprosjekter<")) {
-  fail("Home is missing the menu or the projects button");
+if (!home.includes(">Kameraovervåking<") || !home.includes(">Referanser<") || !home.includes(">Se prosjektet på Kirkeristen<")) {
+  fail("Home is missing the menu or the Kirkeristen button");
 }
-const homeProjects = home.indexOf(">Se referanseprosjekter<");
+const homeProjects = home.indexOf(">Se prosjektet på Kirkeristen<");
 const homeContact = home.indexOf(">Kontakt oss<");
 if (homeProjects < 0 || homeContact < 0 || homeContact > homeProjects) fail("Home actions are in the wrong order");
 if (!home.includes('class="lang-switch"')) fail("Home is missing the language switch");
@@ -464,7 +467,10 @@ const norwegianSecure = await readFile(path.join(dist, "secure", "index.html"), 
 const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"), "utf8");
 if (englishHome.includes('href="/en/property/"')) fail("English home still links to Property");
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the camera choice");
-if (!englishHome.includes('href="/en/secure/#projects"')) fail("English home is missing the projects choice");
+if (!englishHome.includes('href="/en/secure/#projects"')) fail("English home menu is missing the projects section");
+if (!englishHome.includes('href="/en/secure/#kirkeristen"') || !englishHome.includes(">View the Kirkeristen project<")) {
+  fail("English home is missing the Kirkeristen button");
+}
 if (!englishHome.includes("<title>Operiq – Surveillance systems</title>")) {
   fail("English home title is wrong");
 }
@@ -481,10 +487,10 @@ if (!englishHome.includes("Operiq designs, installs and operates surveillance sy
 if (!englishHome.includes("<h1>Surveillance systems</h1>")) {
   fail("English home is missing the heading");
 }
-if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">View selected projects<")) {
-  fail("English home is missing the menu or the projects button");
+if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
+  fail("English home is missing the menu or the Kirkeristen button");
 }
-const englishProjects = englishHome.indexOf(">View selected projects<");
+const englishProjects = englishHome.indexOf(">View the Kirkeristen project<");
 const englishContactCta = englishHome.indexOf(">Contact us<");
 if (englishProjects < 0 || englishContactCta < 0 || englishContactCta > englishProjects) {
   fail("English home actions are in the wrong order");
@@ -767,8 +773,17 @@ if (!englishSecure.includes("Operiq AS is a partner of Milestone Systems and Axi
   fail("English secure page is missing the partner line");
 }
 if (!norwegianSecure.includes(">Se referanseprosjekter<")) fail("Secure page is missing the project button");
-if (!norwegianSecure.includes("Prosjekt- og anbudsforespørsler")) {
+if (!norwegianSecure.includes("<h2>Kontakt Operiq</h2>")) {
   fail("Secure page is missing the contact heading");
+}
+if (!norwegianSecure.includes("Beskriv gjerne hva systemet skal dekke, hvor prosjektet skal gjennomføres, og eventuell tilbudsfrist.")) {
+  fail("Secure page contact helper text changed");
+}
+if (!norwegianSecure.includes("Kameraovervåking og digital infrastruktur") || !norwegianSecure.includes("Oppdragsgiver: Fauna Kirkeristen AS")) {
+  fail("Kirkeristen is missing the subtitle or the client line");
+}
+if (norwegianSecure.indexOf('id="kirkeristen"') > norwegianSecure.indexOf('id="hegdehaugsveien"')) {
+  fail("Kirkeristen should be the first reference");
 }
 if (!norwegianSecure.includes('href="mailto:post@operiq.no"')) fail("Secure page is missing the enquiry mailto");
 if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
@@ -782,8 +797,14 @@ const englishExisting = await readFile(path.join(dist, "en", "existing-systems",
 if (!englishExisting.includes('href="/en/secure/#hegdehaugsveien"') || !englishExisting.includes("See how we upgraded the system at Hegdehaugsveien 36")) {
   fail("English existing-systems page does not link to Hegdehaugsveien 36");
 }
-if (!englishSecure.includes("<h2>Project and tender enquiries</h2>")) {
+if (!englishSecure.includes("<h2>Contact Operiq</h2>")) {
   fail("English secure page is missing the contact heading");
+}
+if (!englishSecure.includes("Tell us what the system needs to cover, where the work will take place and any deadline for submitting a proposal.")) {
+  fail("English secure page contact helper text changed");
+}
+if (!englishSecure.includes("Surveillance systems and digital infrastructure") || !englishSecure.includes("Client: Fauna Kirkeristen AS")) {
+  fail("English Kirkeristen is missing the subtitle or the client line");
 }
 if (/\/img\/preview\/sebastian/.test(englishProperty)) fail("English property page still shows the portrait");
 if (englishProperty.includes("day-to-day")) fail("English property page can still break day-to-day");
