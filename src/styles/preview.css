@@ -592,6 +592,28 @@
   -webkit-user-drag: none;
   pointer-events: none;
 }
+.pv-notice {
+  width: min(40rem, calc(100% - 2 * var(--gutter)));
+  margin: calc(var(--header) + 1.5rem) auto var(--section-sm);
+}
+.pv-notice h1 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
+.pv-notice h2 { margin-top: 1.7rem; font-size: 1.15rem; }
+.pv-notice p { margin-top: 0.7rem; color: #c5ccd2; }
+.pv-notice-place { margin-top: 0.45rem; color: var(--pv-ink); font-size: 1.15rem; }
+.pv a.pv-notice-mail {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--pv-sand);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.pv a.pv-notice-mail:focus-visible {
+  outline: 2px solid var(--pv-sand);
+  outline-offset: 3px;
+}
 .page-hero h1 {
   font-size: clamp(2.5rem, 5.6vw, 4.75rem);
   font-weight: 500;

@@ -1,43 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
-import { pathFor, ui, type Locale } from "../i18n";
-import EmailAddress from "../components/EmailAddress.astro";
-import { businessAddressLine, site } from "../site";
+import { pathFor, type Locale } from "../i18n";
+import { cameraProperties } from "../data/camera-properties";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
-const t = ui(locale).notice;
+const en = locale === "en";
+const title = en ? "Information about camera surveillance" : "Informasjon om kameraovervåking";
+const description = en
+  ? "Information about camera surveillance at Kirkeristen, Oslo. The controller is Fauna Kirkeristen AS."
+  : "Informasjon om kameraovervåking på Kirkeristen i Oslo. Behandlingsansvarlig er Fauna Kirkeristen AS.";
+const contactHeading = en ? "Privacy contact" : "Personvernkontakt";
+const rightsHeading = en ? "Your rights" : "Dine rettigheter";
+const rights = en
+  ? "You have the right to access your personal data."
+  : "Du har rett til innsyn i personopplysninger om deg selv.";
+
+function controllerText(controller: string) {
+  return en
+    ? `The controller for the camera surveillance is ${controller}. Enquiries to the address below go to the controller.`
+    : `Behandlingsansvarlig for kameraovervåkingen er ${controller}. Henvendelser til adressen under går til den behandlingsansvarlige.`;
+}
 ---
 
-<Base title={t.title} description={t.description} path={pathFor(locale, "notice")} locale={locale} showCta={false} endForm={false}>
-  <header class="page-hero">
-    <div class="container">
-      <p class="kicker">{t.kicker}</p>
-      <h1>{t.h}</h1>
-      <p class="lead">{t.leadBefore} <EmailAddress /> {t.leadAfter}</p>
-    </div>
-  </header>
-  <section class="section section-follow">
-    <div class="container info-stack">
-      <article class="info-box emphasis">
-        <h2>{t.h2}</h2>
-        <p>{t.supplier}</p>
-        <p>{t.p2}</p>
-      </article>
-      <article class="info-box">
-        <h2>{t.h3}</h2>
-        <p>{t.p3}</p>
-        <p>{t.p4}</p>
-      </article>
-      <article class="info-box">
-        <h2>{t.h4}</h2>
-        <p>
-          <EmailAddress track={false} /><br />
-          <span translate="no">{businessAddressLine()}</span>
-        </p>
-        <p>{t.org} <span translate="no">{site.orgNr}</span>.</p>
-      </article>
-      <p class="form-note">{t.foot} <a href={pathFor(locale, "privacy")}>{t.footLink}</a>. {t.foot2}</p>
-    </div>
-  </section>
+<Base title={title} description={description} path={pathFor(locale, "notice")} locale={locale} endForm={false}>
+  <article class="pv pv-notice">
+    <h1>{title}</h1>
+    {
+      cameraProperties.map((property) => {
+        const published = [
+          property.privacy.purpose,
+          property.privacy.legalBasis,
+          property.privacy.retention,
+          property.privacy.recipients,
+          property.privacy.complaint,
+        ].filter((item): item is string => Boolean(item));
+        return (
+          <section class="pv-notice-property" data-property={property.slug}>
+            <p class="pv-notice-place">{property.name}, {property.location}</p>
+            <p>{controllerText(property.controller)}</p>
+            <h2>{contactHeading}</h2>
+            <p>
+              <!--email_off-->
+              <a class="pv-notice-mail" href={`mailto:${property.contactEmail}`} translate="no">{property.contactEmail}</a>
+              <!--/email_off-->
+            </p>
+            {published.length > 0 && (
+              <div class="pv-notice-privacy">
+                {published.map((item) => <p>{item}</p>)}
+              </div>
+            )}
+            <h2>{rightsHeading}</h2>
+            <p>{rights}</p>
+          </section>
+        );
+      })
+    }
+  </article>
 </Base>
