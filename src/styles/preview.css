@@ -204,16 +204,17 @@
 .pv-mark img { height: 88px; width: auto; max-width: min(100%, 420px); }
 .pv-intro {
   width: min(40rem, 100%);
-  text-align: left;
+  text-align: center;
 }
 .pv-intro h1 {
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
   max-width: 22em;
+  margin-inline: auto;
 }
-.pv-intro .pv-lead { margin-top: 1rem; max-width: 68ch; }
-.pv-intro .pv-acts { margin-top: 1.5rem; }
+.pv-intro .pv-lead { margin-top: 1rem; margin-inline: auto; max-width: 68ch; }
+.pv-intro .pv-acts { margin-top: 1.5rem; justify-content: center; }
 .pv-intro .pv-btn { white-space: normal; text-align: center; }
 .pv-choices {
   display: grid;
@@ -776,6 +777,8 @@
   .pv-hero-bot { flex-direction: column; align-items: flex-start; padding-bottom: 2.2rem; gap: 1.2rem; }
   .pv-acts { flex-direction: column; width: 100%; align-items: stretch; }
   .pv-acts .pv-btn { width: 100%; }
+  .pv-intro .pv-acts { align-items: center; }
+  .pv-intro .pv-acts .pv-btn { width: auto; max-width: 100%; }
 
   .pv-hero-drift {
     min-height: 760px;

@@ -220,7 +220,7 @@ if (!home.includes(">Kameraanlegg<") || !home.includes(">Se referanseprosjekter<
 }
 const homeProjects = home.indexOf(">Se referanseprosjekter<");
 const homeTender = home.indexOf(">Prosjekt- og anbudsforespørsler<");
-if (homeProjects < 0 || homeTender < 0 || homeProjects > homeTender) fail("Home actions are in the wrong order");
+if (homeProjects < 0 || homeTender < 0 || homeTender > homeProjects) fail("Home actions are in the wrong order");
 if (!home.includes('class="lang-switch"')) fail("Home is missing the language switch");
 if (!home.includes('data-track="email_click"')) fail("Home is missing the email link");
 if (!home.includes("post@operiq.no")) fail("Home is missing the enquiry address");
@@ -466,7 +466,7 @@ if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">V
 }
 const englishProjects = englishHome.indexOf(">View selected projects<");
 const englishTender = englishHome.indexOf(">Project and tender enquiries<");
-if (englishProjects < 0 || englishTender < 0 || englishProjects > englishTender) {
+if (englishProjects < 0 || englishTender < 0 || englishTender > englishProjects) {
   fail("English home actions are in the wrong order");
 }
 if (/brand-swap-current">(?:Drift|DRIFT)</.test(englishHome)) fail("English home shows Drift as the current label");
