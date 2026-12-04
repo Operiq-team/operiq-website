@@ -19,6 +19,9 @@ const pageId: Record<Props["topic"], PageId> = {
   warehouse: "warehouse",
   existing: "existing",
 };
+const columns = "columns" in page ? page.columns : undefined;
+const overview = "overview" in page ? page.overview : undefined;
+const example = "example" in page ? page.example : undefined;
 ---
 
 <Base title={page.title} description={page.description} path={pathFor(locale, pageId[topic])} locale={locale} bare>
@@ -26,8 +29,32 @@ const pageId: Record<Props["topic"], PageId> = {
     <article class="pv-topic">
       <h1>{page.heading}</h1>
       <p class="pv-lead">{page.lead}</p>
-      {page.body.map((paragraph) => <p>{paragraph}</p>)}
-      <p class="pv-topic-act"><a class="pv-btn" href={pathFor(locale, "contact")}>{page.cta}</a></p>
+      {
+        columns && (
+          <div class="pv-split">
+            {columns.map(([title, text]) => (
+              <div>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+      {
+        overview && (
+          <div class="pv-overview">
+            {overview.map(([title, text]) => (
+              <div>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+      {example && <p>{example}</p>}
+      <p class="pv-topic-act"><a class="pv-btn" href="#kontakt">{page.cta}</a></p>
       <p><a class="pv-textlink" href={pathFor(locale, "secureHome")}>{copy.backToSecure}</a></p>
     </article>
     <SiteEnd locale={locale} />

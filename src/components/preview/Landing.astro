@@ -18,42 +18,21 @@ const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser
 const contactHref = pathFor(locale, "contact");
 ---
 
-<Base
-  title={copy.homeTitle}
-  tabTitle={copy.homeTabTitle}
-  description={copy.homeDescription}
-  path={home}
-  locale={locale}
-  bare
-  preload={["/img/preview/fasade-secure.webp", "/img/preview/fasade-drift.webp"]}
->
+<Base title={copy.homeTitle} tabTitle={copy.homeTabTitle} description={copy.homeDescription} path={home} locale={locale} bare>
   <div class="pv">
     <div class="pv-land">
-      <div class="pv-stage" aria-hidden="true">
-        <div class="pv-facade pv-facade-drift">
-          <img class="pv-facade-img" src="/img/preview/fasade-drift.webp" alt="" width="1920" height="1280" decoding="async" />
-        </div>
-        <div class="pv-facade pv-facade-secure">
-          <img class="pv-facade-img" src="/img/preview/fasade-secure.webp" alt="" width="1920" height="1280" decoding="async" />
-        </div>
-      </div>
       <div class="pv-land-main">
         <a class="pv-mark" href={home} aria-label={t.homeAria}>
-          <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
+          <img src="/brand/logo-white.svg" alt="" width="420" height="88" transition:name="site-logo" />
         </a>
-        <div class="pv-choices">
-          <a class="ch ch-secure" href={secureHref} data-astro-prefetch="hover">
-            <span class="ch-heading">{copy.fieldSecureHeading}</span>
-            <p class="one">{copy.fieldSecureText}</p>
-            <span class="ch-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="ch ch-drift" href={projectsHref} data-astro-prefetch="hover">
-            <span class="ch-heading">{copy.fieldProjectsHeading}</span>
-            <p class="one">{copy.fieldProjectsText}</p>
-            <span class="ch-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="pv-intro">
+          <h1>{copy.homeH}</h1>
+          <p class="pv-lead">{copy.homeLead}</p>
+          <div class="pv-acts">
+            <a class="pv-btn" href={projectsHref}>{copy.viewProjects}</a>
+            <a class="pv-btn pv-btn-ghost" href={contactHref}>{copy.tenderLink}</a>
+          </div>
         </div>
-        <p class="pv-tender-link"><a href={contactHref}>{copy.tenderLink}</a></p>
         <div class="pv-land-meta" id="kontakt">
           <span translate="no">{legalLineFor(locale)}</span>
           <span translate="no">{businessAddressLine()}</span>
@@ -65,48 +44,3 @@ const contactHref = pathFor(locale, "contact");
     </div>
   </div>
 </Base>
-
-<script>
-  const bound = window as Window & { __operiqFacadeBound?: boolean };
-
-  function decodeFacades(land: HTMLElement) {
-    for (const img of land.querySelectorAll<HTMLImageElement>(".pv-facade-img")) {
-      const decode = () => img.decode?.().catch(() => undefined);
-      if (img.complete) decode();
-      else img.addEventListener("load", () => decode(), { once: true });
-    }
-  }
-
-  function bindFacades() {
-    const land = document.querySelector<HTMLElement>(".pv-land");
-    if (!land || land.dataset.facadeBound === "1") return;
-    land.dataset.facadeBound = "1";
-    decodeFacades(land);
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const setKind = (kind: "drift" | "secure" | null) => {
-      land.classList.toggle("is-drift", kind === "drift");
-      land.classList.toggle("is-secure", kind === "secure");
-    };
-    for (const link of land.querySelectorAll<HTMLAnchorElement>(".ch")) {
-      const kind = link.classList.contains("ch-secure") ? "secure" : "drift";
-      if (fine) {
-        link.addEventListener("pointerenter", (event) => {
-          if (event.pointerType === "touch") return;
-          setKind(kind);
-        });
-        link.addEventListener("pointerleave", (event) => {
-          if (event.pointerType === "touch") return;
-          setKind(null);
-        });
-      }
-      link.addEventListener("focus", () => setKind(kind));
-      link.addEventListener("blur", () => setKind(null));
-    }
-  }
-
-  if (!bound.__operiqFacadeBound) {
-    bound.__operiqFacadeBound = true;
-    document.addEventListener("astro:page-load", bindFacades);
-  }
-  bindFacades();
-</script>

@@ -1099,7 +1099,8 @@ body { overflow-x: clip; }
 #kontakt,
 #referanser,
 #projects,
-#kirkeristen {
+#kirkeristen,
+#hegdehaugsveien {
   scroll-margin-top: calc(var(--header) + 0.85rem);
 }
 
@@ -1128,8 +1129,8 @@ body { overflow-x: clip; }
   ::view-transition-old(root) { animation-name: vt-fade-out; }
   ::view-transition-new(root) { animation-name: vt-fade-in; }
   :root[data-vt="section"]::view-transition-new(root) { animation-name: vt-rise-in; }
+  ::view-transition-old(site-logo) { display: none; }
   ::view-transition-group(site-logo),
-  ::view-transition-old(site-logo),
   ::view-transition-new(site-logo),
   ::view-transition-group(lang-switch),
   ::view-transition-old(lang-switch),

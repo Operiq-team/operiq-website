@@ -16,7 +16,7 @@ const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
 const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
 const aboutHref = pathFor(locale, "about");
-const contactHref = id === "notice" || id === "privacy" ? pathFor(locale, "contact") : "#kontakt";
+const contactHref = id === "home" || id === "notice" || id === "privacy" ? pathFor(locale, "contact") : "#kontakt";
 const landing = id === "home";
 const nbHref = pathFor("nb", id);
 const enHref = pathFor("en", id);
@@ -36,21 +36,13 @@ function current(href: string) {
       </a>
     )
   }
-  {
-    !landing && (
-      <nav class="menu-links" id="site-menu" aria-label={t.navAria}>
-        <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
-        <a href={projectsHref}>{copy.menuProjects}</a>
-        <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
-        <a href={contactHref}>{copy.contactWord}</a>
-      </nav>
-    )
-  }
-  {
-    !landing && (
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{copy.menuToggle}</button>
-    )
-  }
+  <nav class="menu-links" id="site-menu" aria-label={t.navAria}>
+    <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
+    <a href={projectsHref}>{copy.menuProjects}</a>
+    <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
+    <a href={contactHref}>{copy.contactWord}</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{copy.menuToggle}</button>
   <nav class="lang-switch" aria-label={t.langLabel}>
     <a
       href={nbHref}
@@ -81,25 +73,40 @@ function current(href: string) {
   }
 
   /** The hash follows the section on screen. A leftover #referanser must not survive a scroll back to the top. */
+  function headingTop(id: string) {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const head = el.matches("h1, h2, h3, span") ? el : el.querySelector("h1, h2, h3");
+    return (head || el).getBoundingClientRect().top;
+  }
+
   function activeHash(locale: Locale) {
-    if (document.querySelector(".pv-land")) return "";
-    const line = Math.min(window.innerHeight * 0.42, 260);
-    const reading = (id: string) => {
-      const el = document.getElementById(id);
-      if (!el) return false;
-      const top = el.getBoundingClientRect().top;
-      return top <= line && top > -el.getBoundingClientRect().height;
-    };
-    let hash = "";
-    const refs = reading("referanser") || reading("projects");
-    const kirk = reading("kirkeristen");
-    const refTop = document.getElementById("referanser")?.getBoundingClientRect().top ?? 9999;
-    const kirkTop = document.getElementById("kirkeristen")?.getBoundingClientRect().top ?? 9999;
-    if (kirk && !(refs && refTop > -40 && refTop < kirkTop)) hash = "#kirkeristen";
-    else if (refs) hash = locale === "en" ? "#projects" : "#referanser";
-    const contact = document.getElementById("kontakt");
-    if (contact?.querySelector("form, h1") && reading("kontakt")) hash = "#kontakt";
-    return hash;
+    if (document.querySelector(".pv-land") || window.scrollY < 24) return "";
+    const sectionHash = locale === "en" ? "#projects" : "#referanser";
+    const onScreen = (top: number) => top > -48 && top < window.innerHeight * 0.92;
+    const currentId = location.hash === "#projects" ? "projects" : location.hash.replace("#", "");
+    if (["kirkeristen", "hegdehaugsveien", "referanser", "projects", "kontakt"].includes(currentId)) {
+      const top = headingTop(currentId);
+      if (top != null && onScreen(top)) {
+        if (currentId === "referanser" || currentId === "projects") return sectionHash;
+        if (currentId !== "kontakt" || document.getElementById("kontakt")?.querySelector("form, h1")) return `#${currentId}`;
+      }
+    }
+    const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    const candidates: Array<[string, string]> = [
+      ["referanser", sectionHash],
+      ["kirkeristen", "#kirkeristen"],
+      ["hegdehaugsveien", "#hegdehaugsveien"],
+      ["kontakt", "#kontakt"],
+    ];
+    let best: { hash: string; top: number } | null = null;
+    for (const [id, candidate] of candidates) {
+      if (id === "kontakt" && !document.getElementById("kontakt")?.querySelector("form, h1")) continue;
+      const top = headingTop(id);
+      if (top == null || top < headerBottom - 4 || !onScreen(top)) continue;
+      if (!best || top < best.top) best = { hash: candidate, top };
+    }
+    return best?.hash ?? "";
   }
 
   /** The switch is persisted across view transitions, so its href must follow the page now on screen. */
@@ -110,7 +117,7 @@ function current(href: string) {
 
   function syncAddressHash() {
     if (document.documentElement.dataset.vt || scrollFrame) return;
-    const managed = new Set(["#referanser", "#projects", "#kirkeristen", "#kontakt"]);
+    const managed = new Set(["#referanser", "#projects", "#kirkeristen", "#hegdehaugsveien", "#kontakt"]);
     if (!managed.has(location.hash)) return;
     const locale: Locale = document.documentElement.dataset.locale === "en" ? "en" : "nb";
     const wanted = activeHash(locale);

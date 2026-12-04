@@ -19,25 +19,31 @@ const aboutPerson = aboutSentences.slice(1).join(" ");
   <div class="pv pv-about">
     <article class="pv-about-main">
       <h1>{copy.aboutH}</h1>
-      <p>{copy.aboutIntro}</p>
-      <p>{aboutPartner}</p>
-      <div class="pv-about-person">
-        <span class="pv-about-portrait" oncontextmenu="return false">
-          <picture>
-            <source type="image/webp" srcset="/img/sebastian.webp" />
-            <img
-              src="/img/sebastian.jpg"
-              alt="Sebastian Godtfredsen"
-              width="225"
-              height="300"
-              draggable="false"
-              decoding="async"
-            />
-          </picture>
-        </span>
-        <p>{aboutPerson}</p>
+      <div class="pv-about-grid">
+        <div class="pv-about-copy">
+          <p>{copy.aboutIntro}</p>
+          <p>{aboutPartner}</p>
+          <p><a class="pv-textlink" href={pathFor(locale, "property")}>{copy.aboutDriftLink}</a></p>
+        </div>
+        <div class="pv-about-person">
+          <span class="pv-about-portrait" oncontextmenu="return false">
+            <picture>
+              <source type="image/webp" srcset="/img/sebastian.webp" />
+              <img
+                src="/img/sebastian.jpg"
+                alt="Sebastian Godtfredsen"
+                width="225"
+                height="300"
+                draggable="false"
+                decoding="async"
+              />
+            </picture>
+          </span>
+          <p class="pv-about-name">{copy.aboutName}</p>
+          <p class="pv-about-role">{copy.aboutRole}</p>
+          <p>{aboutPerson}</p>
+        </div>
       </div>
-      <p><a class="pv-textlink" href={pathFor(locale, "property")}>{copy.aboutDriftLink}</a></p>
     </article>
     <SiteEnd locale={locale} />
   </div>
