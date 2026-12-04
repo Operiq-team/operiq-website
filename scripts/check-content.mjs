@@ -23,8 +23,8 @@ const forbidden = [
 const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
   "post@operiq.no",
-  "Prosjektering og levering for næringsbygg, kjøpesentre og butikkjeder.",
-  "Se et utvalg av våre kameraprosjekter.",
+  "Prosjektering, installasjon og drift for næringsbygg, kjøpesentre og butikkjeder.",
+  "Se hvordan vi har løst konkrete oppdrag i Oslo.",
   'lang="nb"',
 ];
 
@@ -72,7 +72,7 @@ for (const file of files) {
   let scanned = html;
   for (const sentence of [
     "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.",
-    "Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner.",
+    "Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.",
   ]) {
     scanned = scanned.replaceAll(sentence, "");
   }
@@ -176,7 +176,7 @@ for (const file of files) {
     let rest = html;
     for (const sentence of [
       "Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.",
-      "Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner.",
+      "Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.",
     ]) {
       rest = rest.replaceAll(sentence, "");
     }
@@ -248,8 +248,8 @@ if (!home.includes("Karl Johans gate 11, Oslo. Leverer i hele landet.")) {
 if (/Langelandveien|Lierskogen/.test(home)) fail("Home shows the postal address");
 
 const contact = await readFile(path.join(dist, "kontakt/index.html"), "utf8");
-if (!contact.includes("Kontakt Operiq")) fail("Contact page is missing the inquiry heading");
-if (!contact.includes("Planlegger dere et nytt kameraanlegg, en oppgradering eller et prosjekt innen eiendomsdrift?")) {
+if (!contact.includes("Prosjekt- og anbudsforespørsler")) fail("Contact page is missing the inquiry heading");
+if (!contact.includes("Vi tar imot forespørsler om nye kameraanlegg, modernisering og utrulling på tvers av flere eiendommer.")) {
   fail("Contact page is missing the approved subtitle");
 }
 if ((contact.match(/class="pv-form"/g) || []).length !== 1) fail("Contact page must show the shared form once");
@@ -264,8 +264,8 @@ const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf
 if (building.includes("Riktig dekning starter med hele eiendommen.")) {
   fail("Coverage map heading must stay on the homepage");
 }
-if (!building.includes("type=eksisterende") || !building.includes("type=nytt")) {
-  fail("Næringsbygg must link to both existing and new inquiries");
+if (!building.includes("Kameraanlegg for kjøpesentre og næringsbygg")) {
+  fail("Næringsbygg is missing the new heading");
 }
 
 const privacy = await readFile(path.join(dist, "personvern/index.html"), "utf8");
@@ -392,10 +392,10 @@ if (!englishHome.includes('name="twitter:title" content="Operiq – Surveillance
   fail("English home Twitter title is wrong");
 }
 if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
-if (!englishHome.includes("System design and installation for commercial properties and retail chains.")) {
+if (!englishHome.includes("Design, installation and ongoing support for commercial properties, shopping centres and retail chains.")) {
   fail("English home is missing the camera line");
 }
-if (!englishHome.includes("See how we designed each system.")) {
+if (!englishHome.includes("Explore two surveillance projects in Oslo.")) {
   fail("English home is missing the projects line");
 }
 if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Selected projects<")) {
@@ -430,36 +430,36 @@ for (const [name, html] of [
 ]) {
   if (!html.includes('name="direction"')) fail(`${name} is missing the contact form`);
 }
-if (!englishSecure.includes("Surveillance systems for commercial properties and retail chains")) {
+if (!englishSecure.includes("Surveillance system design and delivery")) {
   fail("English secure page is missing the hero line");
 }
-if (!englishSecure.includes("What do you need the footage to show when you investigate an incident?")) {
+if (!englishSecure.includes("We select cameras, network equipment and software from a range of manufacturers to meet each project’s requirements.")) {
   fail("English secure page is missing the second paragraph");
 }
 if (!englishSecure.includes(">Invite us to tender<")) fail("English secure page is missing the tender button");
-if (!englishSecure.includes('href="mailto:post@operiq.no?subject=Invitation%20to%20tender"')) {
+if (!englishSecure.includes('href="/en/contact/"')) {
   fail("English secure page tender link is wrong");
 }
-if (!englishSecure.includes('href="#kontakt"')) fail("English secure page project link does not go to the contact section");
-if (!englishSecure.includes("Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen in central Oslo.")) {
+if (!englishSecure.includes('href="#projects"')) fail("English secure page project link does not go to the references");
+if (!englishSecure.includes("Operiq is responsible for the design, installation and ongoing operation of the surveillance system at Kirkeristen.")) {
   fail("English secure page is missing the Kirkeristen sentence");
 }
-if (!englishSecure.includes("Camera traffic can be kept separate from other network traffic using virtual LANs (VLANs).")) {
+if (!englishSecure.includes("The network is planned so that the property owner can later use the infrastructure for access control and network services for tenants.")) {
   fail("English secure page is missing the Kirkeristen network paragraph");
 }
 if (!englishSecure.includes("With a service agreement, your team knows who to contact if something goes wrong and when the system is due to be checked.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and delivers surveillance systems for commercial properties, shopping centres and retail chains. We select equipment from a range of manufacturers and tailor each system to what you need to see and record. We assess what you can reuse, what new equipment adds and what the system will cost to own and operate. We can also operate and maintain it after handover.")) {
+if (!englishSecure.includes("Operiq designs and delivers surveillance systems for individual properties, shopping centres and organisations with multiple sites. We assess what the footage needs to show, which parts of the existing system can be retained and the cost of ownership over time.")) {
   fail("English secure page is missing the new introduction");
 }
-if (!englishSecure.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
+if (!englishSecure.includes("Operiq supplied a complete surveillance system with recording and storage for a large housing cooperative with homes and commercial premises. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
   fail("English secure page is missing the Hegdehaugsveien sentence");
 }
 if (!englishSecure.includes("A dedicated project manager is your point of contact from the initial site survey through to handover.")) {
   fail("English secure page is missing the installation paragraph");
 }
-if (!englishSecure.includes("If you operate several stores or properties, we can develop a common standard for your surveillance systems")) {
+if (!englishSecure.includes("If you operate several stores or properties, we can set a common standard for the surveillance systems")) {
   fail("English secure page is missing the multi-site upgrade sentence");
 }
 if (englishSecure.includes("For organisations with multiple sites, one agreement can cover all locations.")) {
@@ -470,22 +470,22 @@ if (englishSecure.includes('value="drift"')) fail("English secure form still off
 if (!englishSecure.includes("Camera network. Illustration.")) fail("English secure page is missing the camera-network caption");
 if (!norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page is missing the camera-network caption");
 if (!norwegianSecure.includes(">Inviter oss til å gi tilbud<")) fail("Secure page is missing the tender button");
-if (!norwegianSecure.includes('href="mailto:post@operiq.no?subject=Tilbudsforesp%C3%B8rsel"')) {
+if (!norwegianSecure.includes('href="/kontakt/"')) {
   fail("Secure page tender link is wrong");
 }
-if (!norwegianSecure.includes("Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen i Oslo sentrum.")) {
+if (!norwegianSecure.includes("Operiq har ansvar for prosjektering, installasjon og løpende drift av kameraanlegget på Kirkeristen.")) {
   fail("Secure page is missing the Kirkeristen sentence");
 }
-if (!norwegianSecure.includes("Kameratrafikken kan holdes adskilt fra øvrig nettverkstrafikk ved hjelp av virtuelle lokalnett (VLAN).")) {
+if (!norwegianSecure.includes("Nettet er planlagt slik at gårdeieren senere kan bruke infrastrukturen til adgangskontroll og nettverkstjenester for leietakerne.")) {
   fail("Secure page is missing the Kirkeristen network paragraph");
 }
 if (!norwegianSecure.includes("Med en serviceavtale vet dere hvem dere skal kontakte hvis noe svikter, og når anlegget skal kontrolleres.")) {
   fail("Secure page is missing the service paragraph");
 }
-if (!norwegianSecure.includes("Operiq prosjekterer og leverer kameraanlegg for næringsbygg, kjøpesentre og butikkjeder. Vi velger fritt mellom produsenter og tilpasser hvert anlegg til det dere trenger å se og dokumentere. Vi vurderer hva dere kan bruke videre, hva nytt utstyr tilfører, og hva anlegget vil koste å eie og drifte. Etter overlevering kan vi også ta ansvar for drift og vedlikehold.")) {
+if (!norwegianSecure.includes("Operiq leverer kameraanlegg for enkelteiendommer, kjøpesentre og virksomheter med flere lokasjoner. Vi vurderer hva opptakene skal dokumentere, hvilke deler av dagens anlegg som kan brukes videre, og hva løsningen vil koste å eie og drifte.")) {
   fail("Secure page is missing the new introduction");
 }
-if (!norwegianSecure.includes("Hegdehaugsveien 36 er et stort borettslag i Oslo med både boliger og næringslokaler. Operiq har levert et komplett kameraanlegg med opptak og lagring. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
+if (!norwegianSecure.includes("Operiq leverte et komplett kameraanlegg med opptak og lagring til et større borettslag med boliger og næringslokaler. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
   fail("Secure page is missing the Hegdehaugsveien sentence");
 }
 if (!norwegianSecure.includes("Dere har én prosjektleder å forholde dere til fra befaring til overlevering.")) {
@@ -556,7 +556,7 @@ for (const [name, html] of [
 ]) {
   if (/Nkom/i.test(html)) fail(`${name} mentions Nkom`);
   const statusScan = name === "Secure"
-    ? html.replaceAll("Vi har planlagt fibernettet slik at gårdeieren senere kan bruke det til adgangskontroll og nye nettverkstjenester for leietakerne.", "")
+    ? html.replaceAll("Nettet er planlagt slik at gårdeieren senere kan bruke infrastrukturen til adgangskontroll og nettverkstjenester for leietakerne.", "")
     : html;
   if (/\b(ferdig|i bruk|planlagt)\b/i.test(statusScan)) fail(`${name} uses a status word`);
   if (/\d+\s*kamera/i.test(html)) fail(`${name} states a camera count`);
@@ -571,11 +571,8 @@ for (const [name, html] of [
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
 if (!about.includes("Om Operiq")) fail("About page is missing the heading");
-if (!about.includes("Operiq prosjekterer og leverer kameraanlegg for profesjonelle kunder. Erfaring fra teknisk drift av næringseiendom preger måten vi prosjekterer på. Vi tar hensyn til hvordan eiendommen brukes, hva opptakene skal dokumentere, og hva de som skal drifte anlegget trenger etter overlevering.")) {
+if (!about.includes("Operiq kombinerer teknisk prosjektering og prosjektledelse i leveranser av kameraanlegg.")) {
   fail("About page is missing the opening paragraph");
-}
-if (!about.includes("Gjennom Operiq Secure tar vi ansvar for den samlede kameraleveransen.")) {
-  fail("About page is missing the Secure paragraph");
 }
 const aboutForm = about.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
 if (aboutForm.indexOf(">Kameraanlegg<") < 0 || aboutForm.indexOf(">Kameraanlegg<") > aboutForm.indexOf(">Eiendomsdrift<")) {
@@ -599,17 +596,14 @@ if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About
 if (/drifts - og/.test(about)) fail("About page has a spaced hyphen in drifts- og");
 if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (!englishAbout.includes("About Operiq")) fail("English about page is missing the heading");
-if (!englishAbout.includes("Through Operiq Secure, we take responsibility for the complete surveillance system.")) {
-  fail("English about page is missing the Secure paragraph");
+if (!englishAbout.includes("Operiq combines system design and project management in the delivery of surveillance systems.")) {
+  fail("English about page is missing the opening paragraph");
 }
 const englishAboutForm = englishAbout.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
 if (englishAboutForm.indexOf(">Surveillance systems<") < 0 || englishAboutForm.indexOf(">Surveillance systems<") > englishAboutForm.indexOf(">Property operations<")) {
   fail("English about form should list Video surveillance before Property operations");
 }
-if (!englishAbout.includes("Operiq designs and delivers surveillance systems for businesses and organisations. Our experience operating commercial properties informs how we design each system. We consider how the building is used, what the footage needs to show and what the operations team will need after handover.")) {
-  fail("English about page is missing the opening paragraph");
-}
-if (!englishAbout.includes("Managing Director Sebastian Godtfredsen holds the Milestone XProtect Certified Design Engineer (XCDE) certification.")) {
+if (!englishAbout.includes("Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE).")) {
   fail("English about page is missing the XCDE sentence");
 }
 if (/The company is led by|The customer owns the system|a personal certification/.test(englishAbout)) {
@@ -621,7 +615,7 @@ if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/
   fail("The portrait appears outside Om oss");
 }
 if (!englishAbout.includes('name="direction"')) fail("English about page is missing the contact form");
-if (!englishAbout.includes("Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner.")) {
+if (!englishAbout.includes("Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.")) {
   fail("English about page is missing the partner line");
 }
 if (/Milestone XProtect partner/i.test(englishAbout)) fail("English about page claims a Milestone partnership");
@@ -634,16 +628,16 @@ if (englishSecure.includes("We also deliver IT infrastructure for businesses:"))
 if (!norwegianSecure.includes("Operiq AS er partner med Axis Communications og STEP-partner hos Hanwha Vision.")) {
   fail("Secure page is missing the partner line");
 }
-if (!englishSecure.includes("Operiq AS is an Axis Communications partner and a Hanwha Vision STEP Partner.")) {
+if (!englishSecure.includes("Operiq AS is a partner of Axis Communications and a STEP partner of Hanwha Vision.")) {
   fail("English secure page is missing the partner line");
 }
-if (!norwegianSecure.includes(">Diskuter et prosjekt<")) fail("Secure page is missing the project button");
+if (!norwegianSecure.includes(">Se referanseprosjekter<")) fail("Secure page is missing the project button");
 if (!norwegianSecure.includes("Har dere et prosjekt eller en tilbudsforespørsel?")) {
   fail("Secure page is missing the contact heading");
 }
 if (!norwegianSecure.includes('href="mailto:post@operiq.no"')) fail("Secure page is missing the enquiry mailto");
 if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
-if (!englishSecure.includes(">Discuss a project<")) fail("English secure page is missing the project button");
+if (!englishSecure.includes(">View selected projects<")) fail("English secure page is missing the project button");
 if (!englishSecure.includes("Planning a project or inviting tenders?")) {
   fail("English secure page is missing the contact heading");
 }
@@ -669,8 +663,8 @@ if (!englishPrivacy.includes("The site uses Cloudflare Web Analytics, which does
 }
 if (englishPrivacy.includes("no analytics tool")) fail("English privacy page still says the site has no analytics");
 const englishContact = await readFile(path.join(dist, "en", "contact", "index.html"), "utf8");
-if (!englishContact.includes("Contact Operiq")) fail("English contact headline is missing");
-if (!englishContact.includes("Are you planning a new surveillance system, an upgrade or a property operations project?")) {
+if (!englishContact.includes("Project and tender enquiries")) fail("English contact headline is missing");
+if (!englishContact.includes("Contact Operiq about new surveillance systems, upgrades or multi-site rollouts.")) {
   fail("English contact page is missing the approved subtitle");
 }
 if ((englishContact.match(/class="pv-form"/g) || []).length !== 1) fail("English contact page must show the shared form once");

@@ -17,8 +17,6 @@ const copy = preview(locale);
     <article class="pv-about-main">
       <h1>{copy.aboutH}</h1>
       <p>{copy.aboutIntro}</p>
-      <p>{copy.aboutSecure}</p>
-      <p>{copy.aboutProperty}</p>
       <div class="pv-about-led">
         <span class="pv-about-portrait" oncontextmenu="return false">
           <picture>
@@ -35,6 +33,7 @@ const copy = preview(locale);
         </span>
         <p>{copy.aboutClose}</p>
       </div>
+      <p><a class="pv-textlink" href={pathFor(locale, "property")}>{copy.aboutDriftLink}</a></p>
     </article>
     <SiteEnd locale={locale} />
   </div>

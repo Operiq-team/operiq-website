@@ -4,7 +4,6 @@ import EmailAddress from "../EmailAddress.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { businessAddressLine, legalLineFor } from "../../site";
-import Lockup from "./Lockup.astro";
 
 interface Props {
   locale?: Locale;
@@ -16,6 +15,7 @@ const copy = preview(locale);
 const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
 const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser"}`;
+const contactHref = pathFor(locale, "contact");
 ---
 
 <Base
@@ -42,15 +42,18 @@ const projectsHref = `${secureHref}#${locale === "en" ? "projects" : "referanser
           <img src="/brand/logo-white.svg" alt="" width="420" height="88" />
         </a>
         <div class="pv-choices">
-          <a class="ch ch-secure" href={secureHref} data-astro-prefetch="hover" aria-label={`${copy.fieldSecureHeading}. ${copy.fieldSecureText}`}>
-            <Lockup heading={copy.fieldSecureHeading} headingNext={copy.fieldSecureHeadingNext} />
+          <a class="ch ch-secure" href={secureHref} data-astro-prefetch="hover">
+            <span class="ch-heading">{copy.fieldSecureHeading}</span>
             <p class="one">{copy.fieldSecureText}</p>
+            <span class="ch-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="ch ch-drift" href={projectsHref} data-astro-prefetch="hover" aria-label={`${copy.fieldProjectsHeading}. ${copy.fieldProjectsText}`}>
-            <Lockup heading={copy.fieldProjectsHeading} headingNext={copy.fieldProjectsHeadingNext} />
+          <a class="ch ch-drift" href={projectsHref} data-astro-prefetch="hover">
+            <span class="ch-heading">{copy.fieldProjectsHeading}</span>
             <p class="one">{copy.fieldProjectsText}</p>
+            <span class="ch-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+        <p class="pv-tender-link"><a href={contactHref}>{copy.tenderLink}</a></p>
         <div class="pv-land-meta" id="kontakt">
           <span translate="no">{legalLineFor(locale)}</span>
           <span translate="no">{businessAddressLine()}</span>
