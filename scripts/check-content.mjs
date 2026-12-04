@@ -20,17 +20,6 @@ const forbidden = [
   /kostnadsfritt/i,
 ];
 
-const referenceFacts = [
-  "Referanse",
-  "Kirkeristen, Oslo sentrum",
-  "Illustrasjonsfoto",
-  "Hegdehaugsveien 36",
-  "Prosjekterfaring",
-  "26 kameraer, ny fiberinfrastruktur og eget nettverk",
-  "Under installasjon, planlagt ferdig desember 2026",
-  "Teknisk prosjekterfaring fra et pågående prosjekt",
-];
-
 const requiredInSite = [
   "Operiq AS · org.nr 927 212 056",
   "post@operiq.no",
@@ -75,6 +64,9 @@ for (const file of files) {
   }
   if (html.includes("email-protection") || html.includes("__cf_email__") || html.includes("[email protected]")) {
     fail(`${rel} contains an obfuscated email`);
+  }
+  if (/kameraovervaking|camera-surveillance/.test(html)) {
+    fail(`${rel} still links to an old camera page`);
   }
 
   let scanned = html;
@@ -234,64 +226,6 @@ if (/\b(ferdig|i bruk|planlagt)\b/i.test(home)) fail("Home uses a status word");
 if (/\d+\s*kamera/i.test(home)) fail("Home states a camera count");
 if (/\/img\/preview\/sebastian/.test(home)) fail("Home still shows the portrait");
 
-const secure = await readFile(path.join(dist, "kameraovervaking/index.html"), "utf8");
-if (secure.includes("AI-videoanalyse") || secure.includes("ingen prisliste")) {
-  fail("Kamera page still has defensive copy that should be gone");
-}
-if (secure.includes("ingen referanse") || secure.includes("vi oppgir ikke")) {
-  fail("Kamera page still says there are no references");
-}
-if (!secure.includes("IP-kameraer")) fail("Kamera page is missing IP cameras");
-if (!secure.includes("Be om løsningsforslag")) fail("Kamera page is missing the inquiry button");
-if (!secure.includes("PoE")) fail("Kamera page is missing PoE");
-if (!secure.includes("Porter åpnes ikke mot internett som utgangspunkt.")) {
-  fail("Kamera page is missing the closed-network principle");
-}
-if (/3 års garanti|fastpris|fast pris/i.test(secure)) {
-  fail("Kamera page still promises a fixed price or a three-year warranty");
-}
-if (!secure.includes("Vi tilpasser tilbudet til prosjektets omfang. Tilbudet beskriver hva som inngår, hvordan arbeidet prises, og hvilke garantier som eventuelt gjelder.")) {
-  fail("Kamera page is missing the proposal wording");
-}
-if (/garanti på (anlegget|installasjonen|kabling|øvrig utstyr)|livstidsgaranti|full garanti/i.test(secure)) {
-  fail("Kamera page extends the warranty beyond the cameras");
-}
-
-for (const [name, html] of [
-  ["Kamera page", secure],
-]) {
-  for (const fact of referenceFacts) {
-    if (!html.includes(fact)) fail(`${name} is missing reference fact: ${fact}`);
-  }
-  const hegde = html.match(/id="ref-hegdehaugsveien"[\s\S]*?<\/article>/)?.[0] ?? "";
-  const text = hegde.replace(/<[^>]+>/g, " ").replaceAll("36", "");
-  if (/\d/.test(text)) fail(`${name} puts a number other than the address on Hegdehaugsveien`);
-  if (!hegde.includes("Hegdehaugsveien 36 er et stort borettslag i Oslo med både boliger og næringslokaler. Operiq har levert et komplett kameraanlegg med opptak og lagring. Anlegget dekker blant annet parkeringshus, avfallsrom, kjeller og oppganger.")) {
-    fail(`${name} is missing the Hegdehaugsveien sentence`);
-  }
-  if (!html.includes("Under prosjekteringen avklarer vi om dere trenger fjernvisning, hvem som skal ha tilgang, og hvordan tilgangen skal sikres.")) {
-    fail(`${name} is missing the remote-viewing sentence`);
-  }
-  if (/Fjernvisning følger med|Fjernvisning på mobil/.test(html)) {
-    fail(`${name} still has a conflicting remote-viewing claim`);
-  }
-  const kirk = html.match(/id="ref-kirkeristen"[\s\S]*?<\/section>/)?.[0] ?? "";
-  if (/Ferdigstilt|Operiq-kunde|Sebastian Godtfredsen/.test(kirk)) {
-    fail(`${name} presents Kirkeristen as a finished customer job or names the founder on the card`);
-  }
-}
-
-const englishCamera = await readFile(path.join(dist, "en", "camera-surveillance", "index.html"), "utf8");
-if (!englishCamera.includes("Hegdehaugsveien 36 is a large housing cooperative in Oslo with both residential and commercial premises. Operiq supplied a complete surveillance system with recording and storage. Coverage includes the car park, waste rooms, basement and communal stairwells.")) {
-  fail("English camera page is missing the Hegdehaugsveien sentence");
-}
-if (!englishCamera.includes("During system design, we agree whether you need remote viewing, who should have access and how that access will be secured.")) {
-  fail("English camera page is missing the remote-viewing sentence");
-}
-if (/Remote viewing is included|Remote viewing on phone/.test(englishCamera)) {
-  fail("English camera page still has a conflicting remote-viewing claim");
-}
-
 const butikk = await readFile(path.join(dist, "butikk/index.html"), "utf8");
 const about = await readFile(path.join(dist, "om-oss/index.html"), "utf8");
 if (!about.includes('name="direction"')) fail("About page is missing the contact form");
@@ -395,10 +329,34 @@ if (/X-Robots-Tag:\s*noindex/i.test(catchAll)) {
 }
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
-for (const route of ["https://operiq.no/", "https://operiq.no/kameraovervaking/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
+for (const route of ["https://operiq.no/", "https://operiq.no/secure/", "https://operiq.no/en/secure/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
   if (!sitemap.includes(route)) fail(`Sitemap is missing ${route}`);
 }
-if (sitemap.includes("https://operiq.no/kameraovervaking<") || sitemap.includes("https://operiq.no/en<")) {
+if (sitemap.includes("kameraovervaking") || sitemap.includes("camera-surveillance")) {
+  fail("Sitemap still lists an old camera page");
+}
+const secureUrl = sitemap.split("<url>").find((part) => part.includes("<loc>https://operiq.no/secure/</loc>"));
+if (!secureUrl || !secureUrl.includes('hreflang="en" href="https://operiq.no/en/secure/"') || !secureUrl.includes('hreflang="nb-NO" href="https://operiq.no/secure/"')) {
+  fail("Sitemap does not pair /secure/ with /en/secure/");
+}
+const redirects = await readFile(path.join(dist, "_redirects"), "utf8");
+for (const rule of [
+  "/kameraovervaking /secure/ 301",
+  "/kameraovervaking/ /secure/ 301",
+  "/kameraovervaking/index.html /secure/ 301",
+  "/en/camera-surveillance /en/secure/ 301",
+  "/en/camera-surveillance/ /en/secure/ 301",
+  "/en/camera-surveillance/index.html /en/secure/ 301",
+]) {
+  if (!redirects.includes(rule)) fail(`Redirect is missing ${rule}`);
+}
+if (await fileExists(path.join(dist, "kameraovervaking", "index.html"))) {
+  fail("The old Norwegian camera page was still built");
+}
+if (await fileExists(path.join(dist, "en", "camera-surveillance", "index.html"))) {
+  fail("The old English camera page was still built");
+}
+if (sitemap.includes("https://operiq.no/en<")) {
   fail("Sitemap still lists a slashless page URL");
 }
 if (sitemap.includes("eiendomsdrift")) fail("Sitemap still lists eiendomsdrift");
@@ -726,7 +684,7 @@ if (englishContact.includes("turnstile") || englishContact.includes("+47 919 94 
 }
 if (!englishSign.includes('href="/en/contact/"')) fail("English camera notice menu does not link to the contact page");
 if ((englishSign.match(/class="pv-form"/g) || []).length !== 0) fail("English camera notice still has the sales form");
-for (const route of ["commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "camera-surveillance", "about", "contact", "privacy", "camera-notice"]) {
+for (const route of ["secure", "commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "about", "contact", "privacy", "camera-notice"]) {
   try {
     await readFile(path.join(dist, "en", route, "index.html"), "utf8");
   } catch {

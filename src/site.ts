@@ -91,7 +91,7 @@ export const nav = [
 
 export const pages = [
   { path: "/" },
-  { path: "/kameraovervaking" },
+  { path: "/secure" },
   { path: "/naeringsbygg" },
   { path: "/lager-og-logistikk" },
   { path: "/eiendomsportefoljer" },
