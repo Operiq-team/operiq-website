@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { lastmodFor } from "../lib/sitemap-lastmod.mjs";
 import { pageIds, paths } from "../i18n/routes";
 import { site } from "../site";
 
@@ -15,10 +16,10 @@ export const GET: APIRoute = () => {
         `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>`,
         `<xhtml:link rel="alternate" hreflang="x-default" href="${nb}"/>`,
       ].join("");
-      return [
-        `  <url><loc>${nb}</loc>${links}<lastmod>2026-10-29</lastmod></url>`,
-        `  <url><loc>${en}</loc>${links}<lastmod>2026-10-29</lastmod></url>`,
-      ];
+      const nbMod = lastmodFor(id, "nb");
+      const enMod = lastmodFor(id, "en");
+      const dated = (loc, mod) => `  <url><loc>${loc}</loc>${links}${mod ? `<lastmod>${mod}</lastmod>` : ""}</url>`;
+      return [dated(nb, nbMod), dated(en, enMod)];
     })
     .join("\n");
 

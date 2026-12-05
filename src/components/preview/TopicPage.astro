@@ -25,7 +25,14 @@ const example = "example" in page ? page.example : undefined;
 const project = "project" in page ? page.project : undefined;
 ---
 
-<Base title={page.title} description={page.description} path={pathFor(locale, pageId[topic])} locale={locale} bare>
+<Base
+  title={page.title}
+  description={page.description}
+  path={pathFor(locale, pageId[topic])}
+  locale={locale}
+  bare
+  service={{ name: page.heading, description: page.lead }}
+>
   <div class="pv">
     <article class="pv-topic">
       <h1>{page.heading}</h1>

@@ -88,7 +88,22 @@ const previewJobs = [
   ["teknisk", "teknisk.jpg", 1600],
   ["dokumentasjon", "dokumentasjon.jpg", 1600],
 ];
+/** Hero srcset for /secure/. The unsuffixed file is no longer referenced. */
+const responsivePreview = {
+  "fasade-secure": [480, 800, 1200, 1600, 2400],
+};
 for (const [name, file, width] of previewJobs) {
+  const sizes = responsivePreview[name];
+  if (sizes) {
+    for (const size of sizes) {
+      const pipeline = sharp(path.join(previewRoot, file)).rotate().resize({ width: size, withoutEnlargement: true });
+      const base = path.join(previewDir, `${name}-${size}`);
+      await emitPreview(pipeline, base);
+      const meta = await sharp(`${base}.jpg`).metadata();
+      console.log(`preview ${name}-${size} ${meta.width}x${meta.height}`);
+    }
+    continue;
+  }
   const pipeline = sharp(path.join(previewRoot, file)).rotate().resize({ width, withoutEnlargement: true });
   await emitPreview(pipeline, path.join(previewDir, name));
   console.log(`preview ${name}`);

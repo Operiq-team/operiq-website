@@ -33,8 +33,8 @@ export function preview(locale: Locale) {
       ? "Surveillance system design and delivery – Operiq"
       : "Systemer for kameraovervåking – Operiq",
     secureDescription: en
-      ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."
-      : "Hva skal opptakene dokumentere, og hva kan brukes videre av dagens utstyr? Det er utgangspunktet når vi prosjekterer et kamerasystem. Vi velger kameraer, nettverk og programvare fra flere produsenter og vurderer både investeringen og hva systemet vil koste å drifte.",
+      ? "Operiq designs, installs and operates camera surveillance for organisations, from the site survey and camera layout through installation to later operation."
+      : "Operiq prosjekterer, installerer og drifter kameraovervåking for virksomheter, fra befaring og kameraplan til installasjon, overlevering og videre drift.",
     secureHeading: en ? "Surveillance system design and delivery" : "Systemer for kameraovervåking",
     secureLead: en
       ? "We start with what the footage needs to show and which parts of your existing system can be retained. We select cameras, network equipment and software from a range of manufacturers, taking account of both the initial investment and ongoing operating costs."

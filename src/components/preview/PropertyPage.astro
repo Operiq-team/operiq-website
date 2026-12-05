@@ -12,6 +12,7 @@ interface Props {
 const { locale = "nb" } = Astro.props;
 const copy = preview(locale);
 const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
+const propertyName = copy.propertyHeading.join(" ");
 ---
 
 <Base
@@ -20,6 +21,11 @@ const bands = ["lobby", "teknisk", "dokumentasjon"] as const;
   path={pathFor(locale, "property")}
   locale={locale}
   bare
+  service={{
+    name: propertyName,
+    description: copy.propertyLead,
+    serviceType: locale === "en" ? "Technical operations" : "Teknisk drift",
+  }}
   preload={["/img/preview/fasade-drift.webp"]}
 >
   <div class="pv">
