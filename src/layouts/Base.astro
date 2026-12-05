@@ -195,6 +195,17 @@ const jsonLd = JSON.stringify({
         window.scrollTo({ left: 0, top: Math.max(0, top), behavior: "instant" });
       }
 
+      function anchorScrollMargin(el: HTMLElement) {
+        let margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        if (el.id !== "kirkeristen") return margin;
+        const heading = el.parentElement?.querySelector(":scope > h2");
+        const header = document.querySelector(".site-header");
+        if (!heading || !header) return margin;
+        const gap = el.getBoundingClientRect().top - heading.getBoundingClientRect().top;
+        const needed = header.getBoundingClientRect().bottom + gap + 16;
+        return Math.max(margin, needed);
+      }
+
       function placeDestination() {
         if (!location.hash) {
           jumpTo(0);
@@ -202,15 +213,14 @@ const jsonLd = JSON.stringify({
         }
         const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!el) return;
-        const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-        jumpTo(el.getBoundingClientRect().top + window.scrollY - margin);
+        jumpTo(el.getBoundingClientRect().top + window.scrollY - anchorScrollMargin(el));
       }
 
       function alignOpenHash() {
         if (!location.hash || document.documentElement.dataset.vt) return;
         const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!el) return;
-        const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        const margin = anchorScrollMargin(el);
         if (Math.abs(el.getBoundingClientRect().top - margin) > 4) {
           jumpTo(el.getBoundingClientRect().top + window.scrollY - margin);
         }
