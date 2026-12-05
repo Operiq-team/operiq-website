@@ -36,13 +36,13 @@ function current(href: string) {
       </a>
     )
   }
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{copy.menuToggle}</button>
   <nav class="menu-links" id="site-menu" aria-label={t.navAria}>
     <a href={secureHref} data-astro-prefetch="hover" aria-current={current(secureHref)}>{copy.menuSecure}</a>
     <a href={projectsHref}>{copy.menuProjects}</a>
     <a href={aboutHref} data-astro-prefetch="hover" aria-current={current(aboutHref)}>{copy.aboutMenu}</a>
     <a href={contactHref}>{copy.contactWord}</a>
   </nav>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{copy.menuToggle}</button>
   <nav class="lang-switch" aria-label={t.langLabel}>
     <a
       href={nbHref}
@@ -193,11 +193,22 @@ function current(href: string) {
     scrollFrame = requestAnimationFrame(step);
   }
 
+  /** #kirkeristen sits under the section heading, so the heading needs to clear the real menu. */
+  function anchorScrollMargin(el: HTMLElement) {
+    let margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (el.id !== "kirkeristen") return margin;
+    const heading = el.parentElement?.querySelector(":scope > h2");
+    const header = document.querySelector(".site-header");
+    if (!heading || !header) return margin;
+    const gap = el.getBoundingClientRect().top - heading.getBoundingClientRect().top;
+    const needed = header.getBoundingClientRect().bottom + gap + 16;
+    return Math.max(margin, needed);
+  }
+
   function scrollToHash(hash: string) {
     const el = document.getElementById(decodeURIComponent(hash.slice(1)));
     if (!el) return;
-    const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin);
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - anchorScrollMargin(el));
     const state = history.state && typeof history.state === "object" ? { ...history.state } : {};
     if (typeof state.index === "number") state.index += 1;
     state.scrollX = 0;
@@ -323,11 +334,12 @@ function current(href: string) {
     );
     window.addEventListener("scrollend", syncAddressHash);
   }
-  function closeMenu() {
+  function closeMenu(restoreFocus = false) {
     const header = document.querySelector(".site-header");
     const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
     header?.classList.remove("is-menu-open");
     button?.setAttribute("aria-expanded", "false");
+    if (restoreFocus) button?.focus({ preventScroll: true });
   }
 
   function bindMenu() {
@@ -346,6 +358,17 @@ function current(href: string) {
     document.addEventListener("astro:page-load", () => {
       closeMenu();
       bindMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const header = document.querySelector(".site-header");
+      const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+      if (!header?.classList.contains("is-menu-open") || !button) return;
+      const active = document.activeElement;
+      const inMenu = active === button || (active instanceof Element && !!active.closest("#site-menu"));
+      if (!inMenu) return;
+      event.preventDefault();
+      closeMenu(true);
     });
   }
   bindMenu();

@@ -463,6 +463,10 @@
 #projects,
 #kirkeristen,
 #hegdehaugsveien { scroll-margin-top: calc(var(--header) + 0.85rem); }
+@media (min-width: 821px) {
+  /* The section heading sits above #kirkeristen. Extra margin keeps that heading below the menu. */
+  article#kirkeristen { scroll-margin-top: calc(var(--header) + 0.85rem + 2.25rem); }
+}
 .pv-refs {
   display: flex;
   flex-direction: column;
@@ -584,6 +588,8 @@ figcaption.pv-ref-credit {
 .pv-topic a.pv-textlink {
   color: var(--pv-sand);
   text-decoration-thickness: 1px;
+  display: inline-block;
+  max-width: 100%;
 }
 .pv-topic a.pv-textlink::after { content: " \2192"; }
 .pv-topic a.pv-textlink:focus-visible {
@@ -903,6 +909,17 @@ figcaption.pv-ref-credit {
 
 @media (max-width: 639px) {
   .menu-logo img { height: 22px; }
+}
+
+@media (max-width: 359px) {
+  /* The tall hero pins the text to the bottom. On a short phone that hides the lead. */
+  .pv-hero-drift { justify-content: flex-start; }
+}
+
+@media (max-width: 359px) and (max-height: 640px) {
+  /* The longer homepage lead still needs the primary button inside a 320×568 screen. */
+  .pv-land .pv-land-main { padding-top: 4.5rem; }
+  .pv-land .pv-mark { margin-bottom: 0.85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
