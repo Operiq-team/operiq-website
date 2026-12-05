@@ -13,8 +13,8 @@ export function preview(locale: Locale) {
       : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
     homeH: en ? "Effective surveillance starts at the drawing board." : "God kameraovervåking begynner på tegnebrettet.",
     homeLead: en
-      ? "With Operiq, you have one supplier for system design, installation and ongoing operation. We choose cameras, software and storage based on what you need to see in the footage and what the system will cost over its lifetime."
-      : "Med Operiq får dere én leverandør for prosjektering, installasjon og drift. Vi velger kameraer, programvare og lagring ut fra hva opptakene skal vise og hva systemet vil koste over tid.",
+      ? "With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. What you need to see in the footage and what the system will cost over its lifetime guide those choices."
+      : "Med Operiq får dere én leverandør for prosjektering, installasjon og drift. Vi velger fritt mellom produsenter når vi setter sammen kameraer, programvare og lagring. Valget styres av hva opptakene skal vise og hva systemet vil koste over tid.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
       ? "Design, installation and operation for businesses and public sector organisations."

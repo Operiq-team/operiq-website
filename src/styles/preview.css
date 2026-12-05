@@ -940,6 +940,12 @@ figcaption.pv-ref-credit {
   .pv-hero-drift { justify-content: flex-start; }
 }
 
+@media (max-width: 359px) and (max-height: 640px) {
+  /* The longer homepage lead still needs the primary button inside a 320×568 screen. */
+  .pv-land .pv-land-main { padding-top: 4.5rem; }
+  .pv-land .pv-mark { margin-bottom: 0.85rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pv-facade, .ch, .brand-swap-current, .brand-swap-next, .pv-segment-opt, .pv-btn { transition: none; }
   .pv-btn:hover { transform: none; }
