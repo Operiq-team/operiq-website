@@ -212,6 +212,19 @@
   letter-spacing: -0.03em;
   max-width: 22em;
   margin-inline: auto;
+  text-wrap: pretty;
+}
+@media (min-width: 360px) {
+  .pv-intro h1 { text-wrap: balance; }
+}
+/* Norwegian homepage only. The page gutter is 20px, so this puts the heading
+   16px from the viewport edge and leaves the lead and buttons on the gutter. */
+@media (max-width: 340px) {
+  html[lang="nb"] .pv-intro h1 {
+    width: calc(100% + 2 * (var(--gutter) - 16px));
+    max-width: none;
+    margin-inline: calc(16px - var(--gutter));
+  }
 }
 .pv-intro .pv-lead { margin-top: 1rem; margin-inline: auto; max-width: 68ch; }
 .pv-intro .pv-acts { margin-top: 1.5rem; justify-content: center; }

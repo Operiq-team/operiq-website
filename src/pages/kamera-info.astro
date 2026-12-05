@@ -7,6 +7,7 @@ interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
 const en = locale === "en";
 const title = en ? "Information about camera surveillance" : "Informasjon om kameraovervåking";
+const heading = en ? "Camera surveillance at Kirkeristen" : "Kameraovervåking på Kirkeristen";
 const description = en
   ? "Information about camera surveillance at Kirkeristen, Oslo. The controller is Fauna Kirkeristen AS."
   : "Informasjon om kameraovervåking på Kirkeristen i Oslo. Behandlingsansvarlig er Fauna Kirkeristen AS.";
@@ -28,11 +29,11 @@ function withLink(body: string, label: string) {
 
 <Base title={title} description={description} path={pathFor(locale, "notice")} locale={locale} endForm={false}>
   <article class="pv pv-notice">
-    <h1>{title}</h1>
+    <h1>{heading}</h1>
     {
       cameraProperties.map((property) => (
           <section class="pv-notice-property" data-property={property.slug}>
-            <p class="pv-notice-place">{property.name}, {property.location}</p>
+            <p class="pv-notice-place">{property.location}</p>
             <p>{controllerText(property.controller)}</p>
             <h2>{contactHeading}</h2>
             <p>

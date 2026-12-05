@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { pathFor, ui, type Locale } from "../i18n";
 import EmailAddress from "../components/EmailAddress.astro";
-import { businessAddressLine, legalLineFor, postalAddressLine, site } from "../site";
+import { businessAddressLine, postalAddressLine, site } from "../site";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
@@ -20,7 +20,6 @@ const authorityUrl = locale === "en" ? "https://www.datatilsynet.no/en/" : "http
       <article class="prose">
         <h2>{t.whoH}</h2>
         <p>{t.who1} <EmailAddress track={false} />. <span translate="no">{controllerAddresses}</span></p>
-        <p translate="no">{legalLineFor(locale)}.</p>
         <h2>{t.whatH}</h2>
         <p>{t.whatP}</p>
         <ul>{t.what.map((item) => <li>{item}</li>)}</ul>
