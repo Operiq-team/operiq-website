@@ -333,6 +333,13 @@ const building = await readFile(path.join(dist, "naeringsbygg/index.html"), "utf
 if (!building.includes('href="/secure/#kirkeristen"') || !building.includes("Se prosjektet på Kirkeristen")) {
   fail("Næringsbygg does not link to the Kirkeristen project");
 }
+if (!building.includes('class="pv-mail"') || !building.includes('href="mailto:post@operiq.no"')) {
+  fail("Næringsbygg is missing the mailto under the form");
+}
+if (building.includes('class="pv-address"')) fail("Næringsbygg still repeats the street address under the form");
+if ((building.match(/Karl Johans gate 11, 0154 Oslo/g) || []).length !== 1) {
+  fail("Næringsbygg should keep the street address once, in the footer");
+}
 if (!building.includes(">Diskuter et prosjekt<")) fail("Næringsbygg is missing the project button");
 const existing = await readFile(path.join(dist, "eksisterende-kameraanlegg/index.html"), "utf8");
 if (!existing.includes('href="/secure/#hegdehaugsveien"') || !existing.includes("Se hvordan vi oppgraderte systemet i Hegdehaugsveien 36")) {
@@ -633,6 +640,12 @@ if (!englishSecure.includes("Fauna Eiendom and Andenæs AS are developing Kirker
 if (!englishSecure.includes("We chose fibre for the long cable runs.")) {
   fail("English secure page is missing the Kirkeristen fibre sentence");
 }
+if (!englishSecure.includes("As the property develops, the same fibre network can support access control and network services for tenants.")) {
+  fail("English secure page is missing the Kirkeristen fibre follow-on");
+}
+if (englishSecure.includes("additional services as tenants move in")) {
+  fail("English secure page still says the fibre network can support additional services");
+}
 if (/wireless|wi-fi|wifi/i.test(englishSecure)) fail("English secure page still claims a wireless network at Kirkeristen");
 if (englishSecure.includes("Digitally edited")) fail("English secure page still says the photograph was digitally edited");
 if (!englishSecure.includes("Cropped and colour tones adjusted.")) fail("English secure page is missing the photo change note");
@@ -691,6 +704,12 @@ if (!norwegianSecure.includes("Fauna Eiendom og Andenæs AS utvikler Kirkeristen
 }
 if (!norwegianSecure.includes("Vi valgte fiber på grunn av de lange kabelstrekkene.")) {
   fail("Secure page is missing the Kirkeristen fibre sentence");
+}
+if (!norwegianSecure.includes("Etter hvert som eiendommen utvikles, kan det samme fibernettet brukes til adgangskontroll og nettverkstjenester for leietakerne.")) {
+  fail("Secure page is missing the Kirkeristen fibre follow-on");
+}
+if (norwegianSecure.includes("nye tjenester")) {
+  fail("Secure page still says the fibre network can be used for new services");
 }
 if (/trådløs|wi-fi|wifi/i.test(norwegianSecure)) fail("Secure page still claims a wireless network at Kirkeristen");
 if (norwegianSecure.includes("Digitalt bearbeidet")) fail("Secure page still says the photograph was digitally edited");
@@ -880,6 +899,12 @@ if (norwegianSecure.indexOf('id="kirkeristen"') > norwegianSecure.indexOf('id="h
   fail("Kirkeristen should be the first reference");
 }
 if (!norwegianSecure.includes('href="mailto:post@operiq.no"')) fail("Secure page is missing the enquiry mailto");
+if (norwegianSecure.includes('class="pv-mail"') || norwegianSecure.includes('class="pv-address"')) {
+  fail("Secure page still repeats contact details under the form");
+}
+if ((norwegianSecure.match(/Karl Johans gate 11, 0154 Oslo/g) || []).length !== 1) {
+  fail("Secure page should keep the street address once, in the footer");
+}
 if (/Bestill befaring/i.test(norwegianSecure)) fail("Secure page still has a survey button");
 if (!englishSecure.includes(">View selected projects<")) fail("English secure page is missing the project button");
 const englishCentres = await readFile(path.join(dist, "en", "commercial-buildings", "index.html"), "utf8");
@@ -896,6 +921,12 @@ if (!englishSecure.includes("<h2>Contact Operiq</h2>")) {
 }
 if (!englishSecure.includes("Tell us where the project will take place and how we can help.")) {
   fail("English secure page contact helper text changed");
+}
+if (englishSecure.includes('class="pv-mail"') || englishSecure.includes('class="pv-address"')) {
+  fail("English secure page still repeats contact details under the form");
+}
+if ((englishSecure.match(/Karl Johans gate 11, 0154 Oslo/g) || []).length !== 1) {
+  fail("English secure page should keep the street address once, in the footer");
 }
 if (!englishSecure.includes("Surveillance systems and digital infrastructure") || !englishSecure.includes("Client: Fauna Kirkeristen AS")) {
   fail("English Kirkeristen is missing the subtitle or the client line");

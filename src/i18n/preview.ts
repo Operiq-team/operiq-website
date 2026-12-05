@@ -91,11 +91,11 @@ export function preview(locale: Locale) {
     kirkParas: en
       ? [
           "Operiq designed and installed the surveillance system at Kirkeristen and built a fibre network across the property. We operate the surveillance system and are responsible for the ongoing development of the property\u2019s digital infrastructure.",
-          "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. The historic property will be refurbished in stages over several years to accommodate restaurants, shops and other tenants. We chose fibre for the long cable runs. The same network can support additional services as tenants move in.",
+          "Fauna Eiendom and Andenæs AS are developing Kirkeristen into a food destination in central Oslo. The historic property will be refurbished in stages over several years to accommodate restaurants, shops and other tenants. We chose fibre for the long cable runs. As the property develops, the same fibre network can support access control and network services for tenants.",
         ]
       : [
           "Operiq har prosjektert og installert kamerasystemet på Kirkeristen og etablert et fibernett på eiendommen. Vi drifter kamerasystemet og har ansvar for videreutviklingen av eiendommens digitale infrastruktur.",
-          "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matdestinasjon i Oslo sentrum. Det historiske anlegget skal rehabiliteres over flere år for å gi plass til restauranter, utsalgssteder og andre leietakere. Vi valgte fiber på grunn av de lange kabelstrekkene. Det samme nettet kan brukes til nye tjenester etter hvert som leietakerne flytter inn.",
+          "Fauna Eiendom og Andenæs AS utvikler Kirkeristen til en matdestinasjon i Oslo sentrum. Det historiske anlegget skal rehabiliteres over flere år for å gi plass til restauranter, utsalgssteder og andre leietakere. Vi valgte fiber på grunn av de lange kabelstrekkene. Etter hvert som eiendommen utvikles, kan det samme fibernettet brukes til adgangskontroll og nettverkstjenester for leietakerne.",
         ],
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
