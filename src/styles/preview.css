@@ -625,8 +625,54 @@ figcaption.pv-ref-credit {
 .pv-refs-single h2 { margin-bottom: 1.6rem; }
 .pv-ref-pending { color: var(--pv-muted); max-width: 28rem; }
 
+.pv-cred,
+#partnerskap,
+#partnerships { scroll-margin-top: calc(var(--header) + 0.85rem); }
 .pv-cred { padding-bottom: var(--section); }
-.pv-cred p { color: #c5ccd2; max-width: 34rem; }
+.pv-cred h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+.pv-cred p { color: #c5ccd2; max-width: 40rem; }
+.pv-cred p + p,
+.pv-badges + p { margin-top: 1.15rem; }
+/* Visible mark height. Clear space is 8px, at least the height of the X in AXIS.
+   No tile: the badges sit on the page background. */
+.pv-badges {
+  --mark: 56px;
+  --clear: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--clear);
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: transparent;
+}
+.pv-badges li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--clear);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: 0;
+}
+.pv-badges img {
+  display: block;
+  width: auto;
+  height: var(--mark);
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 820px) {
+  .pv-badges { --mark: 48px; }
+}
 
 .pv-contact { padding-bottom: var(--section-sm); }
 .pv-contact-page {
