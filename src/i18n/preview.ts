@@ -32,6 +32,9 @@ export function preview(locale: Locale) {
     secureTitle: en
       ? "Surveillance system design and delivery – Operiq"
       : "Systemer for kameraovervåking – Operiq",
+    secureTabTitle: en
+      ? undefined
+      : "Kameraovervåking for virksomheter – prosjektering og drift | Operiq",
     secureDescription: en
       ? "Surveillance systems for businesses and public sector organisations. Operiq designs new systems, upgrades existing ones and offers ongoing maintenance."
       : "Kameraovervåking for private og offentlige virksomheter. Operiq prosjekterer nye systemer, oppgraderer eksisterende og tilbyr drift og vedlikehold.",
@@ -271,6 +274,7 @@ export function preview(locale: Locale) {
       },
       portfolio: {
         title: en ? "A common standard for surveillance across your property portfolio – Operiq" : "En felles standard for kameraovervåking – Operiq",
+        tabTitle: en ? undefined : "Kameraovervåking for eiendomsporteføljer | Operiq",
         description: en
           ? "We survey the surveillance systems across the properties and prepare a common standard for equipment, network and documentation. This gives the property owner a basis for prioritising investment and planning upgrades over several years."
           : "Vi kartlegger kamerasystemene på tvers av eiendommene og utarbeider en felles standard for utstyr, nettverk og dokumentasjon. Det gir gårdeieren et grunnlag for å prioritere investeringene og planlegge oppgraderinger over flere år.",

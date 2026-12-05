@@ -27,6 +27,7 @@ const project = "project" in page ? page.project : undefined;
 
 <Base
   title={page.title}
+  tabTitle={"tabTitle" in page ? page.tabTitle : undefined}
   description={page.description}
   path={pathFor(locale, pageId[topic])}
   locale={locale}
