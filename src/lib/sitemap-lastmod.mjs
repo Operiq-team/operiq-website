@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import recordedJson from "../data/sitemap-lastmod.json" with { type: "json" };
 
 /**
  * lastmod is the committer date of the last substantive content edit for that
@@ -113,10 +114,15 @@ let recorded;
 
 function recordedMap() {
   if (recorded) return recorded;
+  if (recordedJson && typeof recordedJson === "object") return (recorded = recordedJson);
   try {
     recorded = JSON.parse(readFileSync(new URL("../data/sitemap-lastmod.json", import.meta.url), "utf8"));
   } catch {
-    recorded = {};
+    try {
+      recorded = JSON.parse(readFileSync(new URL("../../src/data/sitemap-lastmod.json", import.meta.url), "utf8"));
+    } catch {
+      recorded = {};
+    }
   }
   return recorded;
 }
