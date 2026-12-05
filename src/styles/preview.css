@@ -463,6 +463,10 @@
 #projects,
 #kirkeristen,
 #hegdehaugsveien { scroll-margin-top: calc(var(--header) + 0.85rem); }
+@media (min-width: 821px) {
+  /* The section heading sits above #kirkeristen. Extra margin keeps that heading below the menu. */
+  article#kirkeristen { scroll-margin-top: calc(var(--header) + 0.85rem + 2.25rem); }
+}
 .pv-refs {
   display: flex;
   flex-direction: column;
@@ -584,6 +588,8 @@ figcaption.pv-ref-credit {
 .pv-topic a.pv-textlink {
   color: var(--pv-sand);
   text-decoration-thickness: 1px;
+  display: inline-block;
+  max-width: 100%;
 }
 .pv-topic a.pv-textlink::after { content: " \2192"; }
 .pv-topic a.pv-textlink:focus-visible {
@@ -619,8 +625,46 @@ figcaption.pv-ref-credit {
 .pv-refs-single h2 { margin-bottom: 1.6rem; }
 .pv-ref-pending { color: var(--pv-muted); max-width: 28rem; }
 
+.pv-cred,
+#partnerskap,
+#partnerships { scroll-margin-top: calc(var(--header) + 0.85rem); }
 .pv-cred { padding-bottom: var(--section); }
-.pv-cred p { color: #c5ccd2; max-width: 34rem; }
+.pv-cred h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+.pv-cred p { color: #c5ccd2; max-width: 40rem; }
+.pv-cred p + p,
+.pv-badges + p { margin-top: 1.15rem; }
+.pv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem 1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem 0 0;
+  padding: 0.75rem;
+  list-style: none;
+  background: #fff;
+}
+.pv-badges li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: #fff;
+}
+.pv-badges img {
+  display: block;
+  height: 72px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 820px) {
+  .pv-badges { gap: 0.65rem 0.75rem; padding: 0.55rem; }
+  .pv-badges img { height: 56px; }
+}
 
 .pv-contact { padding-bottom: var(--section-sm); }
 .pv-contact-page {
@@ -903,6 +947,17 @@ figcaption.pv-ref-credit {
 
 @media (max-width: 639px) {
   .menu-logo img { height: 22px; }
+}
+
+@media (max-width: 359px) {
+  /* The tall hero pins the text to the bottom. On a short phone that hides the lead. */
+  .pv-hero-drift { justify-content: flex-start; }
+}
+
+@media (max-width: 359px) and (max-height: 640px) {
+  /* The longer homepage lead still needs the primary button inside a 320×568 screen. */
+  .pv-land .pv-land-main { padding-top: 4.5rem; }
+  .pv-land .pv-mark { margin-bottom: 0.85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

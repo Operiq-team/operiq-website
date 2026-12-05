@@ -74,6 +74,10 @@ for (const file of files) {
   for (const sentence of [
     "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
     "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.",
+    'alt="Axis Communications Authorised Channel Partner"',
+    'alt="Hanwha Vision STEP partner"',
+    "/brand/partners/axis-communications-authorized-partner.png",
+    "/brand/partners/hanwha-vision-step-partner.png",
   ]) {
     scanned = scanned.replaceAll(sentence, "");
   }
@@ -218,6 +222,8 @@ for (const file of files) {
     for (const sentence of [
       "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
       "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.",
+      'alt="Hanwha Vision STEP partner"',
+      "/brand/partners/hanwha-vision-step-partner.png",
     ]) {
       rest = rest.replaceAll(sentence, "");
     }
@@ -247,7 +253,7 @@ if (!home.includes("<title>Operiq – Kameraovervåking for virksomheter</title>
 if (!home.includes("<h1>God kameraovervåking begynner på tegnebrettet.</h1>")) {
   fail("Home is missing the slogan");
 }
-if (!home.includes("Med Operiq får dere én leverandør for prosjektering, installasjon og drift.")) {
+if (!home.includes("Med Operiq får dere én leverandør for prosjektering, installasjon og drift. Vi velger fritt mellom produsenter når vi setter sammen kameraer, programvare og lagring. Valget styres av hva opptakene skal vise og hva systemet vil koste over tid.")) {
   fail("Home is missing the lead");
 }
 if (!home.includes('property="og:title" content="Operiq – Kameraovervåking for virksomheter"')) {
@@ -566,7 +572,7 @@ if (!englishHome.includes('class="lang-switch"')) fail("English home is missing 
 if (!englishHome.includes("<h1>Effective surveillance starts at the drawing board.</h1>")) {
   fail("English home is missing the heading");
 }
-if (!englishHome.includes("With Operiq, you have one supplier for system design, installation and ongoing operation.")) {
+if (!englishHome.includes("With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. What you need to see in the footage and what the system will cost over its lifetime guide those choices.")) {
   fail("English home is missing the lead");
 }
 if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
