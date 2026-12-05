@@ -117,15 +117,6 @@ const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
       </article>
     </section>
 
-    <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
-      <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
-      <div class="pv-sector-links">
-        {copy.sectors.map(([label, id]) => (
-          <a href={pathFor(locale, id as PageId)}>{label}</a>
-        ))}
-      </div>
-    </nav>
-
     <section class="pv-cred" id={copy.partnerId}>
       <h2>{copy.partnerH}</h2>
       <p>{copy.partnerSentence}</p>
@@ -142,6 +133,15 @@ const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
       }
       <p>{copy.partnerCert}</p>
     </section>
+
+    <nav class="pv-sectors" aria-labelledby="pv-sectors-label">
+      <h2 id="pv-sectors-label">{copy.sectorsLabel}</h2>
+      <div class="pv-sector-links">
+        {copy.sectors.map(([label, id]) => (
+          <a href={pathFor(locale, id as PageId)}>{label}</a>
+        ))}
+      </div>
+    </nav>
 
     <SiteEnd locale={locale} heading={copy.secureContactH} lead={copy.secureContactLead} mail />
   </div>
