@@ -324,11 +324,29 @@
   justify-content: center;
   min-height: 70vh;
   padding: calc(var(--header) + 2.4rem) 0 3.2rem;
-  background:
-    linear-gradient(90deg, rgba(11, 17, 23, 0.94) 0%, rgba(11, 17, 23, 0.82) 46%, rgba(11, 17, 23, 0.45) 100%),
-    url("/img/preview/fasade-secure.webp") 68% 48% / cover no-repeat;
+  background: #0b1117;
+  overflow: hidden;
 }
-.pv-hero-copy { max-width: 40rem; }
+.pv-hero-secure .pv-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 48%;
+  pointer-events: none;
+  user-select: none;
+}
+.pv-hero-secure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11, 17, 23, 0.94) 0%, rgba(11, 17, 23, 0.82) 46%, rgba(11, 17, 23, 0.45) 100%);
+}
+.pv-hero-copy { position: relative; z-index: 2; max-width: 40rem; }
 .pv-hero-copy .pv-lead { margin-top: 1.2rem; }
 .pv-hero-secure .pv-lead { max-width: 68ch; }
 .pv-hero-copy .pv-acts { margin-top: 1.6rem; }
@@ -828,11 +846,10 @@ figcaption.pv-ref-credit {
   .pv-foot { flex-direction: column; gap: 0.35rem; font-size: 0.66rem; }
   .pv-foot span + span::before { content: none; margin: 0; }
 
-  .pv-hero-secure {
-    min-height: 0;
-    background:
-      linear-gradient(180deg, rgba(11, 17, 23, 0.88) 0%, rgba(11, 17, 23, 0.72) 55%, rgba(11, 17, 23, 0.92) 100%),
-      url("/img/preview/fasade-secure.webp") 70% 45% / cover no-repeat;
+  .pv-hero-secure { min-height: 0; }
+  .pv-hero-secure .pv-hero-media { object-position: 70% 45%; }
+  .pv-hero-secure::before {
+    background: linear-gradient(180deg, rgba(11, 17, 23, 0.88) 0%, rgba(11, 17, 23, 0.72) 55%, rgba(11, 17, 23, 0.92) 100%);
   }
   .pv-lead { font-size: 1.02rem; }
   .pv-hero h1, .pv-about h1, .page-hero h1 { font-size: clamp(1.9rem, 7.2vw, 2.45rem); }

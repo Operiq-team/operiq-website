@@ -1,5 +1,6 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { lastmodFor } from "../src/lib/sitemap-lastmod.mjs";
 
 const dist = path.resolve("dist");
 const forbidden = [
@@ -168,6 +169,13 @@ for (const file of files) {
     fail(`${rel} should have exactly one street address in structured data`);
   }
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
+  if (ld) {
+    try {
+      JSON.parse(ld);
+    } catch {
+      fail(`${rel} JSON-LD does not parse`);
+    }
+  }
   if (/Langelandveien|Lierskogen|3420/.test(ld)) fail(`${rel} puts the postal address in JSON-LD`);
   if (/karl\s*johan(?!s gate 11\b)/i.test(html)) fail(`${rel} mentions Karl Johan outside the business address`);
   const businessVisible = "Karl Johans gate 11, 0154 Oslo";
@@ -422,6 +430,40 @@ if (sitemap.includes("kameraovervaking") || sitemap.includes("camera-surveillanc
 const secureUrl = sitemap.split("<url>").find((part) => part.includes("<loc>https://operiq.no/secure/</loc>"));
 if (!secureUrl || !secureUrl.includes('hreflang="en" href="https://operiq.no/en/secure/"') || !secureUrl.includes('hreflang="nb-NO" href="https://operiq.no/secure/"')) {
   fail("Sitemap does not pair /secure/ with /en/secure/");
+}
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((match) => match[1]);
+if (lastmods.length < 20) fail(`Sitemap has ${lastmods.length} lastmod values`);
+if (lastmods.some((value) => !/^\d{4}-\d{2}-\d{2}$/.test(value))) fail("Sitemap lastmod is not a YYYY-MM-DD date");
+if (new Set(lastmods).size < 2) fail("Sitemap lastmod values are all identical");
+if (lastmods.every((value) => value === "2026-10-29")) fail("Sitemap lastmod is still the old constant date");
+const urlBlocks = sitemap.split("<url>").slice(1);
+function lastmodForLoc(loc) {
+  const block = urlBlocks.find((part) => part.includes(`<loc>${loc}</loc>`));
+  return block?.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? "";
+}
+for (const [loc, id, locale] of [
+  ["https://operiq.no/", "home", "nb"],
+  ["https://operiq.no/en/", "home", "en"],
+  ["https://operiq.no/secure/", "secureHome", "nb"],
+  ["https://operiq.no/en/secure/", "secureHome", "en"],
+  ["https://operiq.no/naeringsbygg/", "commercial", "nb"],
+  ["https://operiq.no/en/commercial-buildings/", "commercial", "en"],
+  ["https://operiq.no/butikk/", "retail", "nb"],
+  ["https://operiq.no/eksisterende-kameraanlegg/", "existing", "nb"],
+  ["https://operiq.no/drift/", "property", "nb"],
+  ["https://operiq.no/en/property/", "property", "en"],
+  ["https://operiq.no/om-oss/", "about", "nb"],
+  ["https://operiq.no/kontakt/", "contact", "nb"],
+  ["https://operiq.no/personvern/", "privacy", "nb"],
+  ["https://operiq.no/en/privacy/", "privacy", "en"],
+  ["https://operiq.no/kamera-info/", "notice", "nb"],
+]) {
+  const expected = lastmodFor(id, locale);
+  const actual = lastmodForLoc(loc);
+  if (actual !== expected) fail(`Sitemap lastmod for ${loc} is ${actual || "missing"}, expected ${expected}`);
+}
+if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<\/url>/g) || []).length) {
+  fail("Sitemap url tags are not balanced");
 }
 const redirects = await readFile(path.join(dist, "_redirects"), "utf8");
 for (const rule of [
@@ -808,6 +850,80 @@ if (!englishSecure.includes("Surveillance systems and digital infrastructure") |
 }
 if (/\/img\/preview\/sebastian/.test(englishProperty)) fail("English property page still shows the portrait");
 if (englishProperty.includes("day-to-day")) fail("English property page can still break day-to-day");
+
+const nbSecureMeta =
+  "Operiq prosjekterer, installerer og drifter kameraovervåking for private og offentlige virksomheter, fra enkeltanlegg til prosjekter på flere lokasjoner.";
+const enSecureMeta =
+  "Operiq designs, installs and operates camera surveillance for private and public sector organisations, from a single site to projects across several locations.";
+function metaDescription(html) {
+  return html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+}
+if (metaDescription(norwegianSecure) !== nbSecureMeta) {
+  fail(`Norwegian secure meta description is ${metaDescription(norwegianSecure).length} characters`);
+}
+if (metaDescription(englishSecure) !== enSecureMeta) {
+  fail(`English secure meta description is ${metaDescription(englishSecure).length} characters`);
+}
+if (nbSecureMeta.length < 150 || nbSecureMeta.length > 160) fail(`Norwegian secure meta length is ${nbSecureMeta.length}`);
+if (enSecureMeta.length < 150 || enSecureMeta.length > 160) fail(`English secure meta length is ${enSecureMeta.length}`);
+
+function expectSecureHero(name, html) {
+  if (!html.includes('class="pv-hero-media"') || !html.includes('fetchpriority="high"') || !html.includes('loading="eager"') || !html.includes('decoding="async"')) {
+    fail(`${name} hero image is missing priority attributes`);
+  }
+  if (!html.includes('width="2400"') || !html.includes('height="1350"')) fail(`${name} hero image is missing dimensions`);
+  if (!html.includes('sizes="100vw"') || !html.includes("/img/preview/fasade-secure-480.webp 480w") || !html.includes("/img/preview/fasade-secure-2400.webp 2400w")) {
+    fail(`${name} hero image is missing the mobile srcset`);
+  }
+  if (!html.includes("imagesrcset=") || !html.includes('imagesizes="100vw"')) fail(`${name} hero preload does not match the srcset`);
+  if (html.includes('href="/img/preview/fasade-secure.webp"')) fail(`${name} still preloads the unsized hero file`);
+}
+expectSecureHero("Secure", norwegianSecure);
+expectSecureHero("English secure", englishSecure);
+
+function serviceNode(html) {
+  try {
+    const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
+    const data = JSON.parse(ld);
+    return data["@graph"]?.find((node) => node["@type"] === "Service");
+  } catch {
+    return undefined;
+  }
+}
+const warehousePage = await readFile(path.join(dist, "lager-og-logistikk", "index.html"), "utf8");
+const portfolioPage = await readFile(path.join(dist, "eiendomsportefoljer", "index.html"), "utf8");
+const englishRetail = await readFile(path.join(dist, "en", "retail-chains", "index.html"), "utf8");
+const englishWarehouse = await readFile(path.join(dist, "en", "warehouse-logistics", "index.html"), "utf8");
+const englishPortfolio = await readFile(path.join(dist, "en", "portfolios", "index.html"), "utf8");
+for (const [html, name] of [
+  [home, "Kameraovervåking for virksomheter"],
+  [norwegianSecure, "Systemer for kameraovervåking"],
+  [building, "Kameraovervåking for kjøpesentre og næringsbygg"],
+  [butikk, "Kameraovervåking for butikkjeder"],
+  [existing, "Vurdering og oppgradering av eksisterende kamerasystemer"],
+  [warehousePage, "Kameraovervåking for lager og logistikk"],
+  [portfolioPage, "En felles standard for kameraovervåking"],
+  [norwegianProperty, "Teknisk drift og prosjektoppfølging for næringseiendom"],
+  [englishHome, "Surveillance systems"],
+  [englishSecure, "Surveillance system design and delivery"],
+  [englishCentres, "Surveillance systems for shopping centres and commercial properties"],
+  [englishRetail, "Surveillance systems for retail chains"],
+  [englishExisting, "Assessment and upgrade of existing surveillance systems"],
+  [englishWarehouse, "Surveillance systems for warehouses and logistics facilities"],
+  [englishPortfolio, "A common standard for surveillance across your property portfolio"],
+  [englishProperty, "Technical operations and project coordination for commercial property"],
+]) {
+  const node = serviceNode(html);
+  if (node?.name !== name) fail(`Service name is "${node?.name ?? ""}", expected "${name}"`);
+}
+if (serviceNode(norwegianProperty)?.serviceType !== "Teknisk drift") fail("Drift Service is still typed as camera surveillance");
+if (serviceNode(englishProperty)?.serviceType !== "Technical operations") fail("Property Service is still typed as surveillance");
+if (!serviceNode(norwegianSecure)?.description?.startsWith("Hva skal opptakene dokumentere")) {
+  fail("Secure Service description does not match the page");
+}
+if (serviceNode(building)?.description?.includes("Karl Johans gate 11")) {
+  fail("Commercial Service description is still the generic site description");
+}
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
 if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. Postal address: Langelandveien 9, 3420 Lierskogen.")) {
   fail("English privacy page is missing the business and postal addresses");

@@ -20,10 +20,12 @@ interface Props {
   bare?: boolean;
   /** Old pages include the shared form in the footer. Notice and privacy do not. */
   endForm?: boolean;
-  preload?: string[];
+  /** Page-specific Service node. Other pages keep the site-wide camera service. */
+  service?: { name: string; description: string; serviceType?: string };
+  preload?: Array<string | { href: string; imagesrcset?: string; imagesizes?: string; type?: string }>;
 }
 
-const { title, tabTitle = title, description, path, locale = "nb", noindex = false, bare = false, endForm = true, preload = [] } = Astro.props;
+const { title, tabTitle = title, description, path, locale = "nb", noindex = false, bare = false, endForm = true, service, preload = [] } = Astro.props;
 const t = ui(locale);
 const hideFromIndex = noindex || isPagesPreviewBuild();
 const alternates = hreflangSet(pageIdFromPath(path));
@@ -49,11 +51,12 @@ const jsonLd = JSON.stringify({
     },
     {
       "@type": "Service",
-      name: t.jsonService,
-      serviceType: t.jsonServiceType,
+      ...(service ? { "@id": `${canonical}#service`, url: canonical } : {}),
+      name: service?.name ?? t.jsonService,
+      serviceType: service?.serviceType ?? t.jsonServiceType,
       provider: { "@id": `${site.url}/#organization` },
       areaServed: { "@type": "Country", name: "Norway" },
-      description: t.jsonDescription,
+      description: service?.description ?? t.jsonDescription,
       inLanguage: htmlLang(locale),
     },
   ],
@@ -107,7 +110,23 @@ const jsonLd = JSON.stringify({
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <ClientRouter />
-    {preload.map((href) => <link rel="preload" as="image" href={href} type="image/webp" />)}
+    {
+      preload.map((item) =>
+        typeof item === "string" ? (
+          <link rel="preload" as="image" href={item} type="image/webp" />
+        ) : (
+          <link
+            rel="preload"
+            as="image"
+            href={item.href}
+            type={item.type ?? "image/webp"}
+            imagesrcset={item.imagesrcset}
+            imagesizes={item.imagesizes}
+            fetchpriority="high"
+          />
+        ),
+      )
+    }
     <!--email_off--><script type="application/ld+json" set:html={jsonLd}></script><!--/email_off-->
   </head>
   <body>
@@ -124,11 +143,17 @@ const jsonLd = JSON.stringify({
       import { prefetch } from "astro:prefetch";
       import { track } from "../lib/track.js";
 
-      const heroes: Array<[RegExp, string]> = [
-        [/\/drift\/?$/, "/img/preview/fasade-drift.webp"],
-        [/\/en\/property\/?$/, "/img/preview/fasade-drift.webp"],
-        [/\/secure\/?$/, "/img/preview/fasade-secure.webp"],
-        [/\/en\/secure\/?$/, "/img/preview/fasade-secure.webp"],
+      const secureHero = {
+        src: "/img/preview/fasade-secure-1200.webp",
+        srcset:
+          "/img/preview/fasade-secure-480.webp 480w, /img/preview/fasade-secure-800.webp 800w, /img/preview/fasade-secure-1200.webp 1200w, /img/preview/fasade-secure-1600.webp 1600w, /img/preview/fasade-secure-2400.webp 2400w",
+        sizes: "100vw",
+      };
+      const heroes: Array<[RegExp, { src: string; srcset?: string; sizes?: string }]> = [
+        [/\/drift\/?$/, { src: "/img/preview/fasade-drift.webp" }],
+        [/\/en\/property\/?$/, { src: "/img/preview/fasade-drift.webp" }],
+        [/\/secure\/?$/, secureHero],
+        [/\/en\/secure\/?$/, secureHero],
       ];
       const warmed = new Set<string>();
 
@@ -144,11 +169,15 @@ const jsonLd = JSON.stringify({
         if (warmed.has(path)) return;
         warmed.add(path);
         prefetch(path);
-        for (const [pattern, src] of heroes) {
+        for (const [pattern, hero] of heroes) {
           if (!pattern.test(path)) continue;
           const img = new Image();
           img.decoding = "async";
-          img.src = src;
+          if (hero.srcset) {
+            img.sizes = hero.sizes || "100vw";
+            img.srcset = hero.srcset;
+          }
+          img.src = hero.src;
         }
       }
 
