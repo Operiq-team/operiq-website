@@ -13,7 +13,7 @@ export function preview(locale: Locale) {
       : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
     homeH: en ? "Effective surveillance starts at the drawing board." : "God kameraovervåking begynner på tegnebrettet.",
     homeLead: en
-      ? "With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. What you need to see in the footage and what the system will cost over its lifetime guide those choices."
+      ? "With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. We base that choice on what you need to see in the footage and what the system will cost to run over time."
       : "Med Operiq får dere én leverandør for prosjektering, installasjon og drift. Vi velger fritt mellom produsenter når vi setter sammen kameraer, programvare og lagring. Valget styres av hva opptakene skal vise og hva systemet vil koste over tid.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
@@ -262,6 +262,9 @@ export function preview(locale: Locale) {
           ? "We plan the installation around opening hours and the day-to-day running of the property. Working with the property owner or centre manager, we identify the coverage needed at entrances, in shared areas, in car parks and at loading bays."
           : "Vi planlegger installasjonen rundt åpningstidene og den daglige driften i bygget. Sammen med gårdeier eller senterledelse avklarer vi hva kameraene skal dekke ved innganger, i fellesarealer, på parkeringsområder og ved varemottak.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
+        afterLead: en
+          ? "In properties with several tenants, we work with the owner or centre manager to establish who needs access to recordings and when installers can work in each part of the building. The facilities team can then plan the work and give affected tenants advance notice."
+          : "I bygg med flere leietakere avklarer vi med gårdeier eller senterledelse hvem som trenger tilgang til opptakene, og når montørene kan arbeide i de ulike delene av bygget. Det gir driftsteamet grunnlag for å planlegge arbeidet og varsle berørte leietakere.",
         project: en
           ? { href: "/en/secure/#kirkeristen", label: "View the Kirkeristen project" }
           : { href: "/secure/#kirkeristen", label: "Se prosjektet på Kirkeristen" },
@@ -298,6 +301,9 @@ export function preview(locale: Locale) {
           ? "At the gate, you may need an overview of vehicle movements. At the loading bay, you may need a closer view of a delivery. When choosing camera positions and lenses, we consider viewing distances, how goods move through the site and how lighting conditions change from day to night."
           : "Ved porten kan oversikt over trafikken være viktigst. Ved lasterampen kan det være detaljene i en levering som teller. Når vi velger kameraplassering og optikk, vurderer vi avstandene, hvordan varene beveger seg gjennom anlegget og hvordan lyset endrer seg gjennom døgnet.",
         cta: en ? "Discuss a project" : "Diskuter et prosjekt",
+        afterLead: en
+          ? "During the site survey, we ask which incidents you need to investigate. If you need to trace a delivery from arrival to unloading, for example, we walk the route with you and clarify what the footage needs to show at the gate and at the loading bay."
+          : "På befaringen tar vi utgangspunkt i hendelser dere trenger å kunne undersøke i ettertid. Skal dere for eksempel følge en levering fra innkjøring til lossing, går vi gjennom kjøreruten med dere og avklarer hva opptakene må vise ved porten og ved rampen.",
       },
       existing: {
         title: en ? "Assessment and upgrade of existing surveillance systems – Operiq" : "Vurdering og oppgradering av eksisterende kamerasystemer – Operiq",

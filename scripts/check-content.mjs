@@ -572,7 +572,7 @@ if (!englishHome.includes('class="lang-switch"')) fail("English home is missing 
 if (!englishHome.includes("<h1>Effective surveillance starts at the drawing board.</h1>")) {
   fail("English home is missing the heading");
 }
-if (!englishHome.includes("With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. What you need to see in the footage and what the system will cost over its lifetime guide those choices.")) {
+if (!englishHome.includes("With Operiq, you have one supplier for system design, installation and ongoing operation. We\u2019re free to choose cameras, software and storage from different manufacturers. We base that choice on what you need to see in the footage and what the system will cost to run over time.")) {
   fail("English home is missing the lead");
 }
 if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
