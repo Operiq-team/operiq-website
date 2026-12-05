@@ -2,13 +2,12 @@
 import type { Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import EmailAddress from "../EmailAddress.astro";
-import { businessAddressLine } from "../../site";
 import { TURNSTILE_ACTION } from "../../lib/turnstile.js";
 import { resolveTurnstileSiteKey } from "../../lib/turnstile-site-key.js";
 
 interface Props {
   locale?: Locale;
-  /** Contact pages keep the address in the footer, not under the form. */
+  /** Mailto under the form when the text above it does not already include the email. The street address stays in the footer. */
   details?: boolean;
 }
 
@@ -69,11 +68,8 @@ const turnstileSiteKey = resolveTurnstileSiteKey();
 </form>
 {
   details && (
-    <>
-      <p class="pv-mail">
-        <EmailAddress />
-      </p>
-      <p class="pv-address" translate="no">{businessAddressLine()}</p>
-    </>
+    <p class="pv-mail">
+      <EmailAddress />
+    </p>
   )
 }
