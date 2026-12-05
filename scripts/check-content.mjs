@@ -170,10 +170,29 @@ for (const file of files) {
   }
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
   if (ld) {
+    let data = null;
     try {
-      JSON.parse(ld);
+      data = JSON.parse(ld);
     } catch {
       fail(`${rel} JSON-LD does not parse`);
+    }
+    if (data) {
+      const allowed = new Set(["Organization", "Service", "PostalAddress", "Country", "PropertyValue"]);
+      const walk = (node) => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(walk);
+          return;
+        }
+        if (node["@type"] && !allowed.has(node["@type"])) fail(`${rel} JSON-LD type ${node["@type"]} is not a schema.org type used on the site`);
+        for (const value of Object.values(node)) walk(value);
+      };
+      if (data["@context"] !== "https://schema.org") fail(`${rel} JSON-LD context is not schema.org`);
+      walk(data);
+      const service = data["@graph"]?.find((node) => node["@type"] === "Service");
+      if (service && (typeof service.name !== "string" || typeof service.description !== "string" || !service.provider)) {
+        fail(`${rel} Service is missing name, description or provider`);
+      }
     }
   }
   if (/Langelandveien|Lierskogen|3420/.test(ld)) fail(`${rel} puts the postal address in JSON-LD`);
@@ -441,26 +460,37 @@ function lastmodForLoc(loc) {
   const block = urlBlocks.find((part) => part.includes(`<loc>${loc}</loc>`));
   return block?.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? "";
 }
-for (const [loc, id, locale] of [
+const sitemapUrls = [
   ["https://operiq.no/", "home", "nb"],
   ["https://operiq.no/en/", "home", "en"],
   ["https://operiq.no/secure/", "secureHome", "nb"],
   ["https://operiq.no/en/secure/", "secureHome", "en"],
-  ["https://operiq.no/naeringsbygg/", "commercial", "nb"],
-  ["https://operiq.no/en/commercial-buildings/", "commercial", "en"],
-  ["https://operiq.no/butikk/", "retail", "nb"],
-  ["https://operiq.no/eksisterende-kameraanlegg/", "existing", "nb"],
   ["https://operiq.no/drift/", "property", "nb"],
   ["https://operiq.no/en/property/", "property", "en"],
+  ["https://operiq.no/naeringsbygg/", "commercial", "nb"],
+  ["https://operiq.no/en/commercial-buildings/", "commercial", "en"],
+  ["https://operiq.no/lager-og-logistikk/", "warehouse", "nb"],
+  ["https://operiq.no/en/warehouse-logistics/", "warehouse", "en"],
+  ["https://operiq.no/eiendomsportefoljer/", "portfolio", "nb"],
+  ["https://operiq.no/en/portfolios/", "portfolio", "en"],
+  ["https://operiq.no/eksisterende-kameraanlegg/", "existing", "nb"],
+  ["https://operiq.no/en/existing-systems/", "existing", "en"],
+  ["https://operiq.no/butikk/", "retail", "nb"],
+  ["https://operiq.no/en/retail-chains/", "retail", "en"],
   ["https://operiq.no/om-oss/", "about", "nb"],
+  ["https://operiq.no/en/about/", "about", "en"],
   ["https://operiq.no/kontakt/", "contact", "nb"],
+  ["https://operiq.no/en/contact/", "contact", "en"],
   ["https://operiq.no/personvern/", "privacy", "nb"],
   ["https://operiq.no/en/privacy/", "privacy", "en"],
   ["https://operiq.no/kamera-info/", "notice", "nb"],
-]) {
-  const expected = lastmodFor(id, locale);
+  ["https://operiq.no/en/camera-notice/", "notice", "en"],
+];
+if (urlBlocks.length !== sitemapUrls.length) fail(`Sitemap has ${urlBlocks.length} URLs, expected ${sitemapUrls.length}`);
+for (const [loc, id, locale] of sitemapUrls) {
+  const expected = lastmodFor(id, locale) ?? "";
   const actual = lastmodForLoc(loc);
-  if (actual !== expected) fail(`Sitemap lastmod for ${loc} is ${actual || "missing"}, expected ${expected}`);
+  if (actual !== expected) fail(`Sitemap lastmod for ${loc} is ${actual || "omitted"}, expected ${expected || "omitted"}`);
 }
 if ((sitemap.match(/<url>/g) || []).length !== (sitemap.match(/<\/url>/g) || []).length) {
   fail("Sitemap url tags are not balanced");
@@ -852,9 +882,9 @@ if (/\/img\/preview\/sebastian/.test(englishProperty)) fail("English property pa
 if (englishProperty.includes("day-to-day")) fail("English property page can still break day-to-day");
 
 const nbSecureMeta =
-  "Operiq prosjekterer, installerer og drifter kameraovervåking for private og offentlige virksomheter, fra enkeltanlegg til prosjekter på flere lokasjoner.";
+  "Operiq prosjekterer, installerer og drifter kameraovervåking for virksomheter, fra befaring og kameraplan til installasjon, overlevering og videre drift.";
 const enSecureMeta =
-  "Operiq designs, installs and operates camera surveillance for private and public sector organisations, from a single site to projects across several locations.";
+  "Operiq designs, installs and operates camera surveillance for organisations, from the site survey and camera layout through installation to later operation.";
 function metaDescription(html) {
   return html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
 }
@@ -923,6 +953,21 @@ if (!serviceNode(norwegianSecure)?.description?.startsWith("Hva skal opptakene d
 }
 if (serviceNode(building)?.description?.includes("Karl Johans gate 11")) {
   fail("Commercial Service description is still the generic site description");
+}
+function plainText(fragment) {
+  return fragment.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+for (const [label, html] of [
+  ["secure", norwegianSecure],
+  ["naeringsbygg", building],
+  ["butikk", butikk],
+  ["eksisterende-kameraanlegg", existing],
+]) {
+  const node = serviceNode(html);
+  const h1 = plainText(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "");
+  const body = plainText(html.replace(/<script[\s\S]*?<\/script>/gi, ""));
+  if (node?.name !== h1) fail(`${label} Service name does not match the visible H1`);
+  if (!node?.description || !body.includes(node.description)) fail(`${label} Service description is not on the page`);
 }
 const englishPrivacy = await readFile(path.join(dist, "en", "privacy", "index.html"), "utf8");
 if (!englishPrivacy.includes("Business address: Karl Johans gate 11, 0154 Oslo. Postal address: Langelandveien 9, 3420 Lierskogen.")) {
