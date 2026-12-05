@@ -212,6 +212,10 @@
   letter-spacing: -0.03em;
   max-width: 22em;
   margin-inline: auto;
+  text-wrap: pretty;
+}
+@media (min-width: 360px) {
+  .pv-intro h1 { text-wrap: balance; }
 }
 .pv-intro .pv-lead { margin-top: 1rem; margin-inline: auto; max-width: 68ch; }
 .pv-intro .pv-acts { margin-top: 1.5rem; justify-content: center; }
