@@ -17,9 +17,9 @@ const contactHref = pathFor(locale, "contact");
 const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
 const heroSrcset = secureHeroSrcset();
 const partnerDir = join(process.cwd(), "public/brand/partners");
-const partnerBadges = copy.partnerBadges.flatMap(([alt, base]) => {
+const partnerBadges = copy.partnerBadges.flatMap(([alt, base, width, height]) => {
   const file = ["svg", "png"].map((ext) => `${base}.${ext}`).find((name) => existsSync(join(partnerDir, name)));
-  return file ? [{ alt, src: `/brand/partners/${file}`, width: file.endsWith(".svg") ? 160 : 160, height: 48 }] : [];
+  return file ? [{ alt, src: `/brand/partners/${file}`, width, height }] : [];
 });
 const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
 ---

@@ -122,17 +122,11 @@ export function preview(locale: Locale) {
     partnerCert: en
       ? "Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
       : "Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
-    partnerBadges: en
-      ? [
-          ["Milestone Systems partner", "milestone-systems-partner"],
-          ["Axis Communications Authorized partner", "axis-communications-authorized-partner"],
-          ["Hanwha Vision STEP partner", "hanwha-vision-step-partner"],
-        ]
-      : [
-          ["Milestone Systems-partner", "milestone-systems-partner"],
-          ["Autorisert Axis Communications-partner", "axis-communications-authorized-partner"],
-          ["Hanwha Vision STEP-partner", "hanwha-vision-step-partner"],
-        ],
+    partnerBadges: [
+      ["Milestone Systems partner", "milestone-systems-partner", 1186, 1196],
+      ["Axis Communications Authorised Channel Partner", "axis-communications-authorized-partner", 1212, 1471],
+      ["Hanwha Vision STEP partner", "hanwha-vision-step-partner", 1600, 1131],
+    ] as const,
     sectorsLabel: en ? "Example applications" : "Eksempler på bruksområder",
     sectors: en
       ? [
