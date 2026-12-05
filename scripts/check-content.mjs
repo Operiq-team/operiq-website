@@ -669,7 +669,7 @@ if (!englishSecure.includes("Operation and maintenance")) fail("English secure p
 if (englishSecure.includes('name="direction"') || englishSecure.includes("This concerns")) fail("English secure form still asks for a service");
 if (englishSecure.includes("Camera network. Illustration.")) fail("English secure page still shows the illustration strip");
 if (norwegianSecure.includes("Kameranett. Illustrasjon.")) fail("Secure page still shows the illustration strip");
-const secureOrder = ["pv-hero", "pv-svc", "pv-refs", "pv-sectors", "pv-cred", "pv-contact"];
+const secureOrder = ["pv-hero", "pv-svc", "pv-refs", "pv-cred", "pv-sectors", "pv-contact"];
 let secureAt = -1;
 for (const marker of secureOrder) {
   const at = norwegianSecure.indexOf(marker);
