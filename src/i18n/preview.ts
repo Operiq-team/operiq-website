@@ -114,9 +114,25 @@ export function preview(locale: Locale) {
     hegdeAlt: en
       ? "Hegdehaugsveien 36 with flats above illuminated commercial premises at street level."
       : "Hegdehaugsveien 36 med boliger over opplyste næringslokaler på gateplan.",
-    cred: en
-      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner. Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
-      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner. Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+    partnerH: en ? "Partnerships" : "Partnerskap",
+    partnerId: en ? "partnerships" : "partnerskap",
+    partnerSentence: en
+      ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner."
+      : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
+    partnerCert: en
+      ? "Managing Director Sebastian Godtfredsen is a Milestone XProtect Certified Design Engineer (XCDE)."
+      : "Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
+    partnerBadges: en
+      ? [
+          ["Milestone Systems partner", "milestone-systems-partner"],
+          ["Axis Communications Authorized partner", "axis-communications-authorized-partner"],
+          ["Hanwha Vision STEP partner", "hanwha-vision-step-partner"],
+        ]
+      : [
+          ["Milestone Systems-partner", "milestone-systems-partner"],
+          ["Autorisert Axis Communications-partner", "axis-communications-authorized-partner"],
+          ["Hanwha Vision STEP-partner", "hanwha-vision-step-partner"],
+        ],
     sectorsLabel: en ? "Example applications" : "Eksempler på bruksområder",
     sectors: en
       ? [

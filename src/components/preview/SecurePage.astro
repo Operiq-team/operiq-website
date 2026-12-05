@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale, type PageId } from "../../i18n";
 import { preview } from "../../i18n/preview";
@@ -14,6 +16,12 @@ const copy = preview(locale);
 const contactHref = pathFor(locale, "contact");
 const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
 const heroSrcset = secureHeroSrcset();
+const partnerDir = join(process.cwd(), "public/brand/partners");
+const partnerBadges = copy.partnerBadges.flatMap(([alt, base]) => {
+  const file = ["svg", "png"].map((ext) => `${base}.${ext}`).find((name) => existsSync(join(partnerDir, name)));
+  return file ? [{ alt, src: `/brand/partners/${file}`, width: file.endsWith(".svg") ? 160 : 160, height: 48 }] : [];
+});
+const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
 ---
 
 <Base
@@ -118,8 +126,21 @@ const heroSrcset = secureHeroSrcset();
       </div>
     </nav>
 
-    <section class="pv-cred">
-      <p>{copy.cred}</p>
+    <section class="pv-cred" id={copy.partnerId}>
+      <h2>{copy.partnerH}</h2>
+      <p>{copy.partnerSentence}</p>
+      {
+        showPartnerBadges && (
+          <ul class="pv-badges">
+            {partnerBadges.map((badge) => (
+              <li>
+                <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} decoding="async" />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p>{copy.partnerCert}</p>
     </section>
 
     <SiteEnd locale={locale} heading={copy.secureContactH} lead={copy.secureContactLead} mail />

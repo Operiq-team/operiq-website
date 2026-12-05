@@ -625,8 +625,32 @@ figcaption.pv-ref-credit {
 .pv-refs-single h2 { margin-bottom: 1.6rem; }
 .pv-ref-pending { color: var(--pv-muted); max-width: 28rem; }
 
+.pv-cred,
+#partnerskap,
+#partnerships { scroll-margin-top: calc(var(--header) + 0.85rem); }
 .pv-cred { padding-bottom: var(--section); }
-.pv-cred p { color: #c5ccd2; max-width: 34rem; }
+.pv-cred h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+.pv-cred p { color: #c5ccd2; max-width: 40rem; }
+.pv-cred p + p,
+.pv-badges + p { margin-top: 1.15rem; }
+.pv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem 2rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pv-badges img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: min(100%, 220px);
+  object-fit: contain;
+  object-position: left center;
+}
 
 .pv-contact { padding-bottom: var(--section-sm); }
 .pv-contact-page {
