@@ -257,6 +257,8 @@ const jsonLd = JSON.stringify({
             document.documentElement.classList.remove("hash-instant");
             document.documentElement.style.scrollBehavior = "";
             document.documentElement.removeAttribute("data-vt");
+            // The view transition can finish on the CSS hash position. Place #kirkeristen again from the real menu.
+            if (location.hash) placeDestination();
           }, prefersReducedMotion() ? 0 : 1100);
         });
         window.addEventListener("load", () => {

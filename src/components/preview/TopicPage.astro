@@ -37,6 +37,7 @@ const project = "project" in page ? page.project : undefined;
     <article class="pv-topic">
       <h1>{page.heading}</h1>
       <p class="pv-lead">{page.lead}</p>
+      {"afterLead" in page && page.afterLead ? <p class="pv-after-lead">{page.afterLead}</p> : null}
       {
         columns && (
           <div class="pv-split">
