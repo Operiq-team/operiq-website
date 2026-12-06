@@ -127,7 +127,7 @@ export function preview(locale: Locale) {
       : "Daglig leder Sebastian Godtfredsen er Milestone XProtect Certified Design Engineer (XCDE).",
     partnerBadges: [
       ["Milestone Systems partner", "milestone-systems-partner", 1186, 1196],
-      ["Axis Communications Authorised Channel Partner", "axis-communications-authorized-partner", 1212, 1471],
+      ["Axis Communications partner", "axis-communications-partner", 1212, 1471],
       ["Hanwha Vision STEP partner", "hanwha-vision-step-partner", 1082, 809],
     ] as const,
     sectorsLabel: en ? "Example applications" : "Eksempler på bruksområder",

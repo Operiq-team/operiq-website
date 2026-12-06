@@ -74,9 +74,9 @@ for (const file of files) {
   for (const sentence of [
     "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
     "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.",
-    'alt="Axis Communications Authorised Channel Partner"',
+    'alt="Axis Communications partner"',
     'alt="Hanwha Vision STEP partner"',
-    "/brand/partners/axis-communications-authorized-partner.png",
+    "/brand/partners/axis-communications-partner.png",
     "/brand/partners/hanwha-vision-step-partner.png",
   ]) {
     scanned = scanned.replaceAll(sentence, "");
