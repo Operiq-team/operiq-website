@@ -647,7 +647,8 @@ figcaption.pv-ref-credit {
   gap: var(--clear);
   width: fit-content;
   max-width: 100%;
-  margin: 1.15rem 0 0;
+  /* Center the row as one group. The heading and paragraphs stay left-aligned. */
+  margin: 1.15rem auto 0;
   padding: 0;
   list-style: none;
   background: transparent;
