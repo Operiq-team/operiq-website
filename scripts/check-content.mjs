@@ -248,9 +248,9 @@ for (const file of files) {
     fail(`${rel} still uses the old location line`);
   }
   if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
-  if (!html.includes("+47 919 94 544") || !html.includes('href="tel:+4791994544"')) {
-    fail(`${rel} is missing the published phone number`);
-  }
+  const visible = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  if (visible.includes("+47 919 94 544")) fail(`${rel} shows the phone number`);
+  if (html.includes("tel:+4791994544")) fail(`${rel} contains a tel link`);
   if (/Milestone XProtect partner|partner for Milestone/i.test(html)) fail(`${rel} claims a Milestone partnership`);
   if (/hanwha/i.test(html)) {
     let rest = html;
@@ -358,11 +358,9 @@ if (!contact.includes('href="mailto:post@operiq.no"')) fail("Contact page is mis
 if (!contact.includes("Karl Johans gate 11, 0154 Oslo")) fail("Contact page is missing the business address");
 if (contact.includes('class="pv-mail"') || contact.includes('class="pv-address"')) fail("Contact page still repeats email and address under the form");
 if (!contact.includes("927 212 056")) fail("Contact page is missing the organisation number");
-if (!contact.includes("+47 919 94 544") || !contact.includes('href="tel:+4791994544"')) {
-  fail("Contact page is missing the phone number");
-}
-if ((contact.match(/href="tel:\+4791994544"/g) || []).length < 2) {
-  fail("Contact page should show the phone number in the intro and the footer");
+const contactVisible = contact.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+if (contactVisible.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
+  fail("Contact page still shows the phone number");
 }
 if (!contact.includes('class="cf-turnstile"') || !contact.includes("data-theme=\"dark\"")) {
   fail("Contact page is missing the Turnstile widget");
@@ -1098,11 +1096,9 @@ if (englishContact.includes("This concerns") || englishContact.includes('name="d
 if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");
 if (!englishContact.includes("Karl Johans gate 11, 0154 Oslo")) fail("English contact page is missing the business address");
 if (englishContact.includes('class="pv-mail"') || englishContact.includes('class="pv-address"')) fail("English contact page still repeats email and address under the form");
-if (!englishContact.includes("+47 919 94 544") || !englishContact.includes('href="tel:+4791994544"')) {
-  fail("English contact page is missing the phone number");
-}
-if ((englishContact.match(/href="tel:\+4791994544"/g) || []).length < 2) {
-  fail("English contact page should show the phone number in the intro and the footer");
+const englishContactVisible = englishContact.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+if (englishContactVisible.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
+  fail("English contact page still shows the phone number");
 }
 if (!englishContact.includes('class="cf-turnstile"') || !englishContact.includes('data-language="en"')) {
   fail("English contact page is missing the Turnstile widget");
