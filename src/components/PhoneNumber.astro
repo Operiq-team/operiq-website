@@ -1,0 +1,9 @@
+---
+import { site } from "../site";
+
+interface Props {
+  track?: boolean;
+}
+const { track = true } = Astro.props;
+---
+<a href={`tel:${site.telephoneE164}`} data-track={track ? "phone_click" : undefined} translate="no">{site.telephone}</a>

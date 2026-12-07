@@ -73,7 +73,7 @@ Kanonisk adresse er `https://operiq.no`. Norsk er standardspråk på de eksister
 
 ## Kontakt og telefon
 
-E-post er `post@operiq.no`, satt i `site.email` i `src/site.ts`. Telefonnummer publiseres ikke.
+E-post er `post@operiq.no`, satt i `site.email` i `src/site.ts`. Telefon er `+47 919 94 544` (`tel:+4791994544`), i bunnteksten på alle sider og på kontaktsiden. Samme nummer, adressen Karl Johans gate 11 og åpningstid mandag–fredag 09:00–16:00 ligger i JSON-LD.
 
 Skjemaet på forhåndsvisningen poster til `/api/site-contact`. Uten `RESEND_API_KEY`, `CONTACT_FROM` og mottaker i Cloudflare åpnes e-postprogrammet med ferdig tekst til `post@operiq.no`. Feltene lagres ikke på nettstedet. Ingen API-nøkkel ligger i repoet.
 
