@@ -35,7 +35,7 @@ export const cameraProperties: CameraProperty[] = [
         heading: { nb: "Formål", en: "Purpose" },
         body: {
           nb: "Kameraovervåkingen skal sikre bygningene og fellesarealene og bidra til å forebygge og oppklare hærverk, innbrudd og andre straffbare forhold.",
-          en: "The camera surveillance protects the buildings and common areas and helps prevent and investigate vandalism, burglary and other criminal offences.",
+          en: "The purpose of surveillance is to protect the buildings and shared areas and to help prevent and investigate vandalism, break-ins and other offences.",
         },
       },
       {
