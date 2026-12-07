@@ -1,5 +1,5 @@
 /**
- * Site-wide facts. No telephone number is published.
+ * Site-wide facts. The published telephone matches the Google Business Profile.
  *
  * Merket er Plate 1.1. Headeren bruker logo-white.svg på alle sider.
  *
@@ -10,6 +10,10 @@ export const site = {
   legalName: "Operiq AS",
   orgNr: "927 212 056",
   email: "post@operiq.no",
+  /** Visible number. JSON-LD telephone uses the same string. */
+  telephone: "+47 919 94 544",
+  /** E.164 for `tel:` links. */
+  telephoneE164: "+4791994544",
   /** Enquiry address for the page form. Not a secret. */
   enquiryEmail: "post@operiq.no",
   city: "Oslo",
@@ -82,6 +86,54 @@ export function businessPostalAddress(): Record<string, string> {
   };
 }
 
+const shareImage = new URL("/og/operiq-share-2026-12b.png", site.url).href;
+
+/** Monday–Friday 09:00–16:00, one specification so the hours cannot disagree with themselves. */
+export function openingHoursSpecification(): Record<string, unknown> {
+  return {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "16:00",
+  };
+}
+
+/**
+ * One business entity. LocalBusiness carries the office hours; Organization keeps
+ * legalName, the organisation number and the existing @id the Service points at.
+ */
+export function organizationEntity(options: {
+  description: string;
+  identifierName: string;
+  inLanguage?: string;
+  image?: string;
+}): Record<string, unknown> {
+  return {
+    "@type": ["LocalBusiness", "Organization"],
+    "@id": `${site.url}/#organization`,
+    name: site.legalName,
+    legalName: site.legalName,
+    url: `${site.url}/`,
+    email: site.email,
+    telephone: site.telephone,
+    logo: new URL("/brand/logo-white.svg", site.url).href,
+    image: options.image ?? shareImage,
+    description: options.description,
+    ...(options.inLanguage ? { inLanguage: options.inLanguage } : {}),
+    areaServed: {
+      "@type": "Country",
+      name: "Norway",
+    },
+    address: businessPostalAddress(),
+    openingHoursSpecification: [openingHoursSpecification()],
+    identifier: {
+      "@type": "PropertyValue",
+      name: options.identifierName,
+      value: site.orgNr,
+    },
+  };
+}
+
 export const legalLine = legalLineFor("nb");
 
 export const nav = [
@@ -112,32 +164,13 @@ export function canonicalUrl(path: string): string {
 
 export function organizationJsonLd(): Record<string, unknown> {
   const orgId = `${site.url}/#organization`;
-  const organization: Record<string, unknown> = {
-    "@type": "Organization",
-    "@id": orgId,
-    name: site.name,
-    legalName: site.legalName,
-    url: site.url + "/",
-    email: site.email,
-    logo: new URL("/brand/logo-white.svg", site.url).href,
-    image: new URL("/og/operiq-share-2026-12b.png", site.url).href,
-    description: site.description,
-    areaServed: {
-      "@type": "Country",
-      name: "Norway",
-    },
-    address: businessPostalAddress(),
-    identifier: {
-      "@type": "PropertyValue",
-      name: "Organisasjonsnummer",
-      value: site.orgNr,
-    },
-  };
-
   return {
     "@context": "https://schema.org",
     "@graph": [
-      organization,
+      organizationEntity({
+        description: site.description,
+        identifierName: "Organisasjonsnummer",
+      }),
       {
         "@type": "Service",
         name: "Kameraovervåkning for næringsbygg",

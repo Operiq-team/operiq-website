@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import EmailAddress from "../EmailAddress.astro";
+import PhoneNumber from "../PhoneNumber.astro";
 import { pathFor, ui, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { businessAddressLine, legalLineFor } from "../../site";
@@ -36,6 +37,7 @@ const contactHref = pathFor(locale, "contact");
         <div class="pv-land-meta" id="kontakt">
           <span translate="no">{legalLineFor(locale)}</span>
           <span translate="no">{businessAddressLine()}</span>
+          <PhoneNumber />
           <EmailAddress />
           <a href="https://operiq.no/" translate="no">operiq.no</a>
           <a href={pathFor(locale, "privacy")}>{copy.privacy}</a>

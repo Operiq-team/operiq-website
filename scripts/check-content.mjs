@@ -160,11 +160,11 @@ for (const file of files) {
       fail(`${rel} still has the Norwegian coverage-map label`);
     }
   }
-  if (!html.includes("Organization") || !html.includes("Service")) {
-    fail(`${rel} is missing Organization or Service JSON-LD`);
+  if (!html.includes("Organization") || !html.includes("Service") || !html.includes("LocalBusiness")) {
+    fail(`${rel} is missing Organization, LocalBusiness or Service JSON-LD`);
   }
-  if (html.includes("LocalBusiness") || html.includes("AggregateRating") || html.includes('"@type":"Review"') || html.includes('"@type": "Review"')) {
-    fail(`${rel} has ratings or a local-business type in structured data`);
+  if (html.includes("AggregateRating") || html.includes('"@type":"Review"') || html.includes('"@type": "Review"')) {
+    fail(`${rel} has ratings or reviews in structured data`);
   }
   const businessLd =
     '"address":{"@type":"PostalAddress","streetAddress":"Karl Johans gate 11","postalCode":"0154","addressLocality":"Oslo","addressCountry":"NO"}';
@@ -181,19 +181,52 @@ for (const file of files) {
       fail(`${rel} JSON-LD does not parse`);
     }
     if (data) {
-      const allowed = new Set(["Organization", "Service", "PostalAddress", "Country", "PropertyValue"]);
+      const allowed = new Set(["LocalBusiness", "Organization", "Service", "PostalAddress", "Country", "PropertyValue", "OpeningHoursSpecification"]);
+      const bannedKeys = new Set(["aggregateRating", "review", "priceRange", "offers"]);
+      const typeList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
       const walk = (node) => {
         if (!node || typeof node !== "object") return;
         if (Array.isArray(node)) {
           node.forEach(walk);
           return;
         }
-        if (node["@type"] && !allowed.has(node["@type"])) fail(`${rel} JSON-LD type ${node["@type"]} is not a schema.org type used on the site`);
-        for (const value of Object.values(node)) walk(value);
+        for (const type of typeList(node["@type"])) {
+          if (!allowed.has(type)) fail(`${rel} JSON-LD type ${type} is not a schema.org type used on the site`);
+        }
+        for (const [key, value] of Object.entries(node)) {
+          if (bannedKeys.has(key)) fail(`${rel} JSON-LD includes ${key}`);
+          walk(value);
+        }
       };
       if (data["@context"] !== "https://schema.org") fail(`${rel} JSON-LD context is not schema.org`);
       walk(data);
-      const service = data["@graph"]?.find((node) => node["@type"] === "Service");
+      const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
+      const businesses = graph.filter((node) => typeList(node["@type"]).some((type) => type === "Organization" || type === "LocalBusiness"));
+      if (businesses.length !== 1) fail(`${rel} should have exactly one Organization/LocalBusiness entity`);
+      const business = businesses[0];
+      if (business) {
+        const types = typeList(business["@type"]);
+        if (!types.includes("LocalBusiness") || !types.includes("Organization")) {
+          fail(`${rel} business entity should be both LocalBusiness and Organization`);
+        }
+        if (business.name !== "Operiq AS" || business.legalName !== "Operiq AS") {
+          fail(`${rel} JSON-LD name or legalName is not Operiq AS`);
+        }
+        if (business.telephone !== "+47 919 94 544") fail(`${rel} JSON-LD telephone is missing`);
+        if (business.url !== "https://operiq.no/") fail(`${rel} JSON-LD url is wrong`);
+        if (business.identifier?.value !== "927 212 056") fail(`${rel} JSON-LD organisation number changed`);
+        const address = business.address;
+        if (address?.["@type"] !== "PostalAddress" || address.streetAddress !== "Karl Johans gate 11" || address.postalCode !== "0154" || address.addressLocality !== "Oslo" || address.addressCountry !== "NO") {
+          fail(`${rel} JSON-LD address is wrong`);
+        }
+        const hours = Array.isArray(business.openingHoursSpecification) ? business.openingHoursSpecification : [];
+        const spec = hours[0];
+        const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+        if (hours.length !== 1 || spec?.["@type"] !== "OpeningHoursSpecification" || spec.opens !== "09:00" || spec.closes !== "16:00" || days.some((day, index) => spec.dayOfWeek?.[index] !== day) || spec.dayOfWeek?.length !== days.length) {
+          fail(`${rel} JSON-LD opening hours should be Monday–Friday 09:00–16:00`);
+        }
+      }
+      const service = graph.find((node) => node["@type"] === "Service");
       if (service && (typeof service.name !== "string" || typeof service.description !== "string" || !service.provider)) {
         fail(`${rel} Service is missing name, description or provider`);
       }
@@ -215,7 +248,9 @@ for (const file of files) {
     fail(`${rel} still uses the old location line`);
   }
   if (/godtbo/i.test(html)) fail(`${rel} mentions Godtbo`);
-  if (html.includes("+47 919 94 544") || html.includes("tel:+4791994544")) fail(`${rel} still shows the phone number`);
+  if (!html.includes("+47 919 94 544") || !html.includes('href="tel:+4791994544"')) {
+    fail(`${rel} is missing the published phone number`);
+  }
   if (/Milestone XProtect partner|partner for Milestone/i.test(html)) fail(`${rel} claims a Milestone partnership`);
   if (/hanwha/i.test(html)) {
     let rest = html;
@@ -323,8 +358,11 @@ if (!contact.includes('href="mailto:post@operiq.no"')) fail("Contact page is mis
 if (!contact.includes("Karl Johans gate 11, 0154 Oslo")) fail("Contact page is missing the business address");
 if (contact.includes('class="pv-mail"') || contact.includes('class="pv-address"')) fail("Contact page still repeats email and address under the form");
 if (!contact.includes("927 212 056")) fail("Contact page is missing the organisation number");
-if (contact.includes("+47 919 94 544") || contact.includes("tel:+4791994544")) {
-  fail("Contact page still shows the phone number");
+if (!contact.includes("+47 919 94 544") || !contact.includes('href="tel:+4791994544"')) {
+  fail("Contact page is missing the phone number");
+}
+if ((contact.match(/href="tel:\+4791994544"/g) || []).length < 2) {
+  fail("Contact page should show the phone number in the intro and the footer");
 }
 if (!contact.includes('class="cf-turnstile"') || !contact.includes("data-theme=\"dark\"")) {
   fail("Contact page is missing the Turnstile widget");
@@ -1060,8 +1098,11 @@ if (englishContact.includes("This concerns") || englishContact.includes('name="d
 if (!englishContact.includes('href="mailto:post@operiq.no"')) fail("English contact page is missing the enquiry mailto");
 if (!englishContact.includes("Karl Johans gate 11, 0154 Oslo")) fail("English contact page is missing the business address");
 if (englishContact.includes('class="pv-mail"') || englishContact.includes('class="pv-address"')) fail("English contact page still repeats email and address under the form");
-if (englishContact.includes("+47 919 94 544") || englishContact.includes("tel:+4791994544")) {
-  fail("English contact page still shows the phone number");
+if (!englishContact.includes("+47 919 94 544") || !englishContact.includes('href="tel:+4791994544"')) {
+  fail("English contact page is missing the phone number");
+}
+if ((englishContact.match(/href="tel:\+4791994544"/g) || []).length < 2) {
+  fail("English contact page should show the phone number in the intro and the footer");
 }
 if (!englishContact.includes('class="cf-turnstile"') || !englishContact.includes('data-language="en"')) {
   fail("English contact page is missing the Turnstile widget");
