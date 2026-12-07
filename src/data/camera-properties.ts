@@ -42,7 +42,7 @@ export const cameraProperties: CameraProperty[] = [
         id: "legalBasis",
         heading: { nb: "Behandlingsgrunnlag", en: "Legal basis" },
         body: {
-          nb: "Behandlingen bygger på Fauna Kirkeristen AS sin berettigede interesse i å sikre eiendommen, jf. personvernforordningen artikkel 6 nr. 1 bokstav f.",
+          nb: "Fauna Kirkeristen AS har en berettiget interesse i å sikre eiendommen. Behandlingen bygger på denne interessen, jf. personvernforordningen artikkel 6 nr. 1 bokstav f.",
           en: "The processing is based on Fauna Kirkeristen AS's legitimate interest in protecting the property, under Article 6(1)(f) of the General Data Protection Regulation.",
         },
       },
