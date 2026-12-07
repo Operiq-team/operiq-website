@@ -1,5 +1,5 @@
 /**
- * Site-wide facts. The published telephone matches the Google Business Profile.
+ * Site-wide facts. The telephone is in JSON-LD only and is not shown on the pages.
  *
  * Merket er Plate 1.1. Headeren bruker logo-white.svg på alle sider.
  *
@@ -10,9 +10,9 @@ export const site = {
   legalName: "Operiq AS",
   orgNr: "927 212 056",
   email: "post@operiq.no",
-  /** Visible number. JSON-LD telephone uses the same string. */
+  /** JSON-LD telephone. Not rendered on the pages. */
   telephone: "+47 919 94 544",
-  /** E.164 for `tel:` links. */
+  /** E.164 form of the JSON-LD number. Not rendered on the pages. */
   telephoneE164: "+4791994544",
   /** Enquiry address for the page form. Not a secret. */
   enquiryEmail: "post@operiq.no",

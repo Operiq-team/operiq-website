@@ -4,7 +4,6 @@ import Foot from "../../components/preview/Foot.astro";
 import SiteContact from "../../components/preview/SiteContact.astro";
 import { pathFor, type Locale } from "../../i18n";
 import EmailAddress from "../../components/EmailAddress.astro";
-import PhoneNumber from "../../components/PhoneNumber.astro";
 
 interface Props { locale?: Locale }
 const { locale = "nb" } = Astro.props;
@@ -24,8 +23,7 @@ const before = en
     <section class="pv-contact-page" id="kontakt">
       <h1>{heading}</h1>
       <p>
-        {before}<EmailAddress />.<br />
-        <PhoneNumber />
+        {before}<EmailAddress />.
       </p>
       <SiteContact locale={locale} details={false} />
     </section>

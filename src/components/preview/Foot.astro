@@ -1,6 +1,5 @@
 ---
 import EmailAddress from "../EmailAddress.astro";
-import PhoneNumber from "../PhoneNumber.astro";
 import { pathFor, type Locale } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { businessAddressLine, legalLineFor } from "../../site";
@@ -16,7 +15,6 @@ const copy = preview(locale);
 <footer class="pv-foot">
   <span translate="no">{legalLineFor(locale)}</span>
   <span translate="no">{businessAddressLine()}</span>
-  <span><PhoneNumber /></span>
   <span><EmailAddress /></span>
   <span><a href="https://operiq.no/" translate="no">operiq.no</a></span>
   <span><a href={pathFor(locale, "privacy")}>{copy.privacy}</a></span>
