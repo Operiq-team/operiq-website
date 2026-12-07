@@ -13,7 +13,7 @@ export function preview(locale: Locale) {
       : "Operiq prosjekterer, installerer og drifter kamerasystemer for private og offentlige virksomheter. Vi tar oppdrag fra enkeltinstallasjoner til komplekse prosjekter på tvers av flere lokasjoner.",
     homeH: en ? "Effective surveillance starts at the drawing board." : "God kameraovervåking begynner på tegnebrettet.",
     homeLead: en
-      ? "With Operiq, you have one supplier for surveillance system design, installation and ongoing operation. We select cameras, software and storage from across the market to suit your requirements, taking into account what the footage needs to show and the cost of operating the system."
+      ? "With Operiq, you have one supplier for surveillance system design, installation and ongoing operation. We choose cameras, software and storage from a range of manufacturers, balancing the coverage and image detail you need with long-term running costs."
       : "Med Operiq får dere én leverandør for prosjektering, installasjon og drift. Vi velger fritt mellom produsenter når vi setter sammen kameraer, programvare og lagring. Valget styres av hva opptakene skal vise og hva systemet vil koste over tid.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
@@ -40,7 +40,7 @@ export function preview(locale: Locale) {
       : "Kameraovervåking for private og offentlige virksomheter. Operiq prosjekterer nye systemer, oppgraderer eksisterende og tilbyr drift og vedlikehold.",
     secureHeading: en ? "Surveillance system design and installation" : "Systemer for kameraovervåking",
     secureLead: en
-      ? "Operiq designs and installs new surveillance systems and upgrades existing ones for businesses and public sector organisations. Our projects range from individual buildings to installations across multiple sites. We select equipment and software from across the market to meet each project\u2019s requirements."
+      ? "Operiq designs and installs new surveillance systems and upgrades existing ones for businesses and public sector organisations. Our projects range from individual buildings to installations across multiple sites. Each project\u2019s requirements guide our choice of equipment and software, and we are free to choose the manufacturers we work with."
       : "Operiq prosjekterer nye kamerasystemer og oppgraderer eksisterende anlegg for private og offentlige virksomheter. Vi tar oppdrag i enkeltbygg og på tvers av flere eiendommer. Vi står fritt til å velge utstyr og programvare som passer kravene i hvert prosjekt.",
     secureSeg: en ? "" : "",
     secureCta: en ? "Contact us" : "Kontakt oss",

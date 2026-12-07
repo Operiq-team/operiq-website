@@ -485,7 +485,7 @@ export const en = {
     description: "Privacy notice for operiq.no: the contact form and email. Camera surveillance on a customer’s property is controlled by the property owner or a designated data controller.",
     kicker: "Privacy",
     h: "Privacy notice for the website",
-    lead: "This notice covers operiq.no: the form and email you send us. It does not cover camera recordings on a customer’s property.",
+    lead: "This notice explains how Operiq handles your personal data when you contact us through the website or by email. It does not cover camera recordings on a customer’s property.",
     whoH: "Who is responsible for your data?",
     who1: "The controller for personal data you send to this website is Operiq AS. Organisation number 927 212 056. Email",
     businessAddress: "Business address",

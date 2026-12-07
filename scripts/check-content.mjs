@@ -615,7 +615,7 @@ if (!englishHome.includes('class="lang-switch"')) fail("English home is missing 
 if (!englishHome.includes("<h1>Effective surveillance starts at the drawing board.</h1>")) {
   fail("English home is missing the heading");
 }
-if (!englishHome.includes("With Operiq, you have one supplier for surveillance system design, installation and ongoing operation. We select cameras, software and storage from across the market to suit your requirements, taking into account what the footage needs to show and the cost of operating the system.")) {
+if (!englishHome.includes("With Operiq, you have one supplier for surveillance system design, installation and ongoing operation. We choose cameras, software and storage from a range of manufacturers, balancing the coverage and image detail you need with long-term running costs.")) {
   fail("English home is missing the lead");
 }
 if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
@@ -702,7 +702,7 @@ if (!englishSecure.includes('id="hegdehaugsveien"')) fail("English secure page i
 if (!englishSecure.includes("After handover, Operiq can operate and maintain the system for you. Together, we agree on the scope of the service, the inspection schedule and how we will handle faults.")) {
   fail("English secure page is missing the service paragraph");
 }
-if (!englishSecure.includes("Operiq designs and installs new surveillance systems and upgrades existing ones for businesses and public sector organisations.")) {
+if (!englishSecure.includes("Operiq designs and installs new surveillance systems and upgrades existing ones for businesses and public sector organisations. Our projects range from individual buildings to installations across multiple sites. Each project’s requirements guide our choice of equipment and software, and we are free to choose the manufacturers we work with.")) {
   fail("English secure page is missing the new introduction");
 }
 if (!englishSecure.includes("Operiq removed the old system and installed a new one with video recording, storage and wider coverage.")) {
@@ -1253,6 +1253,9 @@ if (privacy.includes("Operiq AS · org.nr 927 212 056.")) fail("Privacy page sti
 if (!privacy.includes("Operiq AS · org.nr 927 212 056")) fail("Privacy footer is missing the organisation line");
 if (!privacy.includes("Behandlingsansvarlig for personopplysninger du sender til dette nettstedet, er Operiq AS. Organisasjonsnummer 927 212 056.")) {
   fail("Privacy page is missing the controller sentence");
+}
+if (!englishPrivacy.includes("This notice explains how Operiq handles your personal data when you contact us through the website or by email. It does not cover camera recordings on a customer’s property.")) {
+  fail("English privacy page lead changed");
 }
 if (!englishPrivacy.includes("<h2>Who is responsible for your data?</h2>")) fail("English privacy page is missing the controller heading");
 if (!englishPrivacy.includes("<h2>How we use your data and our legal basis</h2>")) fail("English privacy page is missing the legal-basis heading");
