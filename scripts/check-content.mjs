@@ -722,6 +722,14 @@ if (!englishSecure.includes("One project manager oversees the work from the init
 if (!englishSecure.includes("If you operate several sites, we can develop a shared standard and plan the rollout in stages.")) {
   fail("English secure page is missing the multi-site upgrade sentence");
 }
+const englishUpgradeLink = englishSecure.match(/<a class="pv-textlink" href="\/en\/existing-systems\/"[^>]*>See what you can keep and where an upgrade makes sense<\/a>/g) || [];
+if (englishUpgradeLink.length !== 1) fail("English secure page should have one upgrade text link");
+{
+  const paragraph = englishSecure.indexOf("If you operate several sites, we can develop a shared standard and plan the rollout in stages.");
+  const link = englishSecure.indexOf("See what you can keep and where an upgrade makes sense");
+  const next = englishSecure.indexOf(">Operation and maintenance<");
+  if (paragraph < 0 || link < paragraph || next < link) fail("English upgrade link is not directly after the upgrade paragraph");
+}
 if (englishSecure.includes("For organisations with multiple sites, one agreement can cover all locations.")) {
   fail("English secure page still has the multi-site sentence on the service card");
 }
@@ -801,6 +809,14 @@ if (!norwegianSecure.includes("Dere har én prosjektleder med ansvar for gjennom
 }
 if (!norwegianSecure.includes("For virksomheter med flere lokasjoner kan vi utarbeide en felles standard og planlegge gjennomføringen i etapper.")) {
   fail("Secure page is missing the multi-site upgrade sentence");
+}
+const norwegianUpgradeLink = norwegianSecure.match(/<a class="pv-textlink" href="\/eksisterende-kameraanlegg\/"[^>]*>Se hva dere kan beholde, og hva som bør oppgraderes<\/a>/g) || [];
+if (norwegianUpgradeLink.length !== 1) fail("Secure page should have one upgrade text link");
+{
+  const paragraph = norwegianSecure.indexOf("For virksomheter med flere lokasjoner kan vi utarbeide en felles standard og planlegge gjennomføringen i etapper.");
+  const link = norwegianSecure.indexOf("Se hva dere kan beholde, og hva som bør oppgraderes");
+  const next = norwegianSecure.indexOf(">Drift og vedlikehold<");
+  if (paragraph < 0 || link < paragraph || next < link) fail("Norwegian upgrade link is not directly after the upgrade paragraph");
 }
 if (norwegianSecure.includes("For virksomheter med flere lokasjoner kan oppfølgingen samles i én avtale.")) {
   fail("Secure page still has the multi-site sentence on the service card");
