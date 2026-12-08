@@ -26,7 +26,7 @@ const contactHref = pathFor(locale, "contact");
           <img src="/brand/logo-white.svg" alt="" width="420" height="88" transition:name="site-logo" />
         </a>
         <div class="pv-intro">
-          <h1>{copy.homeH}</h1>
+          <h1>{copy.homeHKeep ? <>{copy.homeH.slice(0, -copy.homeHKeep.length)}<span class="h1-keep">{copy.homeHKeep}</span></> : copy.homeH}</h1>
           <p class="pv-lead">{copy.homeLead}</p>
           <div class="pv-acts">
             <a class="pv-btn" href={contactHref}>{copy.tenderLink}</a>
