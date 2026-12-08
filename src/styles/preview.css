@@ -442,6 +442,11 @@
 .pv-svc h2 { margin-bottom: 12px; }
 .pv-svc p { color: #c5ccd2; max-width: 68ch; }
 .pv-svc p + p { margin-top: 1rem; }
+/* Only the upgrade links. inline-block makes the gap between wrapped lines part of the hit target. */
+.pv-svc a.pv-textlink {
+  display: inline-block;
+  max-width: 100%;
+}
 
 .pv-band {
   display: grid;
