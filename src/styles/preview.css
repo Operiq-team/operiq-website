@@ -217,6 +217,11 @@
 @media (min-width: 360px) {
   .pv-intro h1 { text-wrap: balance; }
 }
+/* Below 360px the heading uses pretty, which leaves "tegnebrettet." on its own line. */
+@media (max-width: 400px) {
+  html[lang="nb"] .pv-intro h1 { text-wrap: balance; }
+  html[lang="nb"] .pv-intro h1 .h1-keep { white-space: nowrap; }
+}
 /* Norwegian homepage only. The page gutter is 20px, so this puts the heading
    16px from the viewport edge and leaves the lead and buttons on the gutter. */
 @media (max-width: 340px) {
