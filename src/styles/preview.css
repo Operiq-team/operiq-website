@@ -441,6 +441,12 @@
 .pv-svc h2, .pv-refs h2, .pv-contact h2 { font-size: clamp(1.4rem, 2vw, 1.7rem); margin-bottom: 0.9rem; }
 .pv-svc h2 { margin-bottom: 12px; }
 .pv-svc p { color: #c5ccd2; max-width: 68ch; }
+.pv-svc p + p { margin-top: 1rem; }
+/* Only the upgrade links. inline-block makes the gap between wrapped lines part of the hit target. */
+.pv-svc a.pv-textlink {
+  display: inline-block;
+  max-width: 100%;
+}
 
 .pv-band {
   display: grid;
@@ -680,6 +686,10 @@ figcaption.pv-ref-credit {
 }
 @media (max-width: 820px) {
   .pv-badges { --mark: 48px; }
+}
+/* 56px from 821px. 72px from 1024px. Clear space stays 8px. */
+@media (min-width: 1024px) {
+  .pv-badges { --mark: 72px; }
 }
 
 .pv-contact { padding-bottom: var(--section-sm); }

@@ -65,6 +65,7 @@ export function preview(locale: Locale) {
           [
             "Upgrades and expansion",
             "We assess which parts of your existing system you can keep and which would benefit from an upgrade. If you operate several sites, we can develop a shared standard and plan the rollout in stages.",
+            "See what you can keep and where an upgrade makes sense",
           ],
           [
             "Operation and maintenance",
@@ -83,6 +84,7 @@ export function preview(locale: Locale) {
           [
             "Oppgradering og utvidelse",
             "Vi vurderer hvilke deler av det eksisterende systemet som kan brukes videre, og hva som bør oppgraderes. For virksomheter med flere lokasjoner kan vi utarbeide en felles standard og planlegge gjennomføringen i etapper.",
+            "Se hva dere kan beholde, og hva som bør oppgraderes",
           ],
           [
             "Drift og vedlikehold",

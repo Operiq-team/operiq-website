@@ -60,10 +60,13 @@ const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
     </section>
 
     <section class="pv-svc" id="tjenester">
-      {copy.services.map(([title, text]) => (
+      {copy.services.map(([title, text, link]) => (
         <div>
           <h2>{title}</h2>
           <p>{text}</p>
+          {link ? (
+            <p><a class="pv-textlink" href={pathFor(locale, "existing")}>{link}</a></p>
+          ) : null}
         </div>
       ))}
     </section>
