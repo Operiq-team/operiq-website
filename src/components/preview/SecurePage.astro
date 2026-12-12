@@ -17,9 +17,20 @@ const contactHref = pathFor(locale, "contact");
 const projectsHref = `#${locale === "en" ? "projects" : "referanser"}`;
 const heroSrcset = secureHeroSrcset();
 const partnerDir = join(process.cwd(), "public/brand/partners");
+/** CSS mark heights, then the matching 2x files. Mobile is the unsized source. */
+const badgeSources = [
+  { media: "(min-width: 1024px)", x1: 72, x2: 144 },
+  { media: "(min-width: 821px)", x1: 56, x2: 112 },
+  { media: "", x1: 48, x2: 96 },
+];
+function badgeFile(base, height) {
+  return `/brand/partners/display/${base}-${height}.webp`;
+}
+const displayHeights = [48, 56, 72, 96, 112, 144];
 const partnerBadges = copy.partnerBadges.flatMap(([alt, base, width, height]) => {
   const file = ["svg", "png"].map((ext) => `${base}.${ext}`).find((name) => existsSync(join(partnerDir, name)));
-  return file ? [{ alt, src: `/brand/partners/${file}`, width, height }] : [];
+  const displayReady = displayHeights.every((mark) => existsSync(join(partnerDir, "display", `${base}-${mark}.webp`)));
+  return file && displayReady ? [{ alt, base, width, height }] : [];
 });
 const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
 ---
@@ -129,7 +140,25 @@ const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
           <ul class="pv-badges">
             {partnerBadges.map((badge) => (
               <li>
-                <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} decoding="async" />
+                <picture>
+                  {badgeSources.map((source) => (
+                    <source
+                      media={source.media || undefined}
+                      type="image/webp"
+                      srcset={`${badgeFile(badge.base, source.x1)} 1x, ${badgeFile(badge.base, source.x2)} 2x`}
+                    />
+                  ))}
+                  <img
+                    src={badgeFile(badge.base, 96)}
+                    alt={badge.alt}
+                    width={badge.width}
+                    height={badge.height}
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    style={`aspect-ratio:${badge.width}/${badge.height}`}
+                  />
+                </picture>
               </li>
             ))}
           </ul>

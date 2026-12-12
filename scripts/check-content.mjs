@@ -81,6 +81,7 @@ for (const file of files) {
   ]) {
     scanned = scanned.replaceAll(sentence, "");
   }
+  scanned = scanned.replace(/\/brand\/partners\/[^\s"'<>)]+/g, "");
   if (rel === path.join("om-oss", "index.html")) {
     scanned = scanned.replaceAll(
       "Han er sertifisert som Milestone XProtect Certified Design Engineer (XCDE).",
@@ -262,6 +263,7 @@ for (const file of files) {
     ]) {
       rest = rest.replaceAll(sentence, "");
     }
+    rest = rest.replace(/\/brand\/partners\/[^\s"'<>)]+/g, "");
     if (/hanwha/i.test(rest)) fail(`${rel} mentions Hanwha outside the approved partner sentence`);
     const onHanwha =
       rel === path.join("secure", "index.html") ||
@@ -1245,7 +1247,7 @@ for (const file of files) {
     fail(`${rel} Turnstile widget is missing the dark theme, contact action, or interaction-only appearance`);
   }
   if (!/data-sitekey="[^"]+"/.test(html)) fail(`${rel} Turnstile widget is missing its site key`);
-  const language = rel.split(path.sep).includes("en") ? "en" : "no";
+  const language = rel.split(path.sep).includes("en") ? "en" : "nb";
   if (!html.includes(`data-language="${language}"`)) fail(`${rel} Turnstile language should be ${language}`);
 }
 
