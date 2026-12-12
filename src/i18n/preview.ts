@@ -15,8 +15,8 @@ export function preview(locale: Locale) {
     /** Kept on one line on a narrow phone so "på" is not split from "tegnebrettet." */
     homeHKeep: en ? "" : "på tegnebrettet.",
     homeLead: en
-      ? "Operiq designs surveillance systems to capture the detail you need to investigate incidents. As an independent provider, we select equipment and software based on your requirements, balancing image quality, functionality and total cost of ownership. Operiq provides a single point of responsibility for design, installation, ongoing system management and maintenance."
-      : "Operiq prosjekterer kamerasystemer ut fra hva dere trenger å se i opptakene. Uavhengig av produsent velger vi utstyr og programvare som balanserer bildekvalitet, funksjonalitet og kostnader gjennom systemets levetid. Med Operiq får dere én leverandør for prosjektering, installasjon, drift og vedlikehold.",
+      ? "Operiq designs surveillance systems around the details you need to capture. As an independent provider, we select equipment and software to balance image quality, functionality and total cost of ownership. One provider for design, installation, ongoing system management and maintenance."
+      : "Operiq prosjekterer kamerasystemer ut fra hva dere trenger å se i opptakene. Vi velger fritt mellom produsenter og balanserer bildekvalitet, funksjonalitet og livsløpskostnader. Én leverandør fra prosjektering og installasjon til drift og vedlikehold.",
     fieldSecureHeading: en ? "Surveillance systems" : "Kameraovervåking",
     fieldSecureText: en
       ? "Design, installation and operation for businesses and public sector organisations."
