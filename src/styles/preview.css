@@ -298,6 +298,19 @@
   scroll-margin-top: var(--header);
 }
 .pv-land-meta a { color: inherit; }
+.pv-land-meta a,
+.pv-foot a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 24px;
+  min-width: 24px;
+}
+.pv-land-meta a:focus-visible,
+.pv-foot a:focus-visible {
+  outline: 2px solid var(--pv-sand);
+  outline-offset: 3px;
+}
 
 .pv-foot {
   display: flex;
@@ -677,6 +690,7 @@ figcaption.pv-ref-credit {
   border-radius: 0;
   line-height: 0;
 }
+.pv-badges picture { display: flex; line-height: 0; }
 .pv-badges img {
   display: block;
   width: auto;
