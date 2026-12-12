@@ -491,7 +491,7 @@ export const no = {
     whatH: "Hva vi behandler",
     whatP: "Når du bruker skjemaet eller skriver til oss, kan vi få:",
     what: ["navn, firma og e-post", "meldingen du skriver", "et skjult felt som bare brukes til å avvise automatisert søppelpost"],
-    cookies: "Nettstedet har ingen konto og setter ingen informasjonskapsler for markedsføring eller statistikk.",
+    cookies: "Nettstedet krever ingen brukerkonto og setter ingen informasjonskapsler for markedsføring eller statistikk.",
     analytics: "Nettstedet bruker Cloudflare Web Analytics, som ikke bruker informasjonskapsler og ikke lagrer personopplysninger om besøkende.",
     whyH: "Hvorfor behandler vi opplysningene, og hva er grunnlaget?",
     why: "Vi bruker opplysningene til å svare på henvendelsen, avtale befaring og eventuelt gi tilbud. Grunnlaget er personvernforordningen artikkel 6 nr. 1 bokstav b, når henvendelsen er et skritt mot en avtale, og bokstav f når vi har en berettiget interesse i å besvare øvrig korrespondanse.",
