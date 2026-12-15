@@ -911,7 +911,7 @@ for (const [name, html] of [
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
 if (!about.includes("Om Operiq")) fail("About page is missing the heading");
-if (!about.includes("Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse. Kameraer, nettverk, lagring og programvare prosjekteres som ett sammenhengende system, med én prosjektleder fra kravavklaring til overlevering.")) {
+if (!about.includes("Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kameraer, nettverk, lagring og programvare som ett sammenhengende system, med én prosjektleder fra kravavklaring til overlevering.")) {
   fail("About page is missing the opening paragraph");
 }
 const aboutForm = about.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
@@ -942,10 +942,10 @@ if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About
 if (/drifts - og/.test(about)) fail("About page has a spaced hyphen in drifts- og");
 if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (!englishAbout.includes("About Operiq")) fail("English about page is missing the heading");
-if (!englishAbout.includes("Operiq brings together expertise in surveillance systems, IT infrastructure and project management. We design cameras, networks, storage and software to work as a single system, with one project manager overseeing delivery from the initial brief to handover.")) {
+if (!englishAbout.includes("Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design cameras, networks, storage and software as an integrated system, with a single project manager overseeing delivery from the initial requirements assessment through to handover.")) {
   fail("English about page is missing the opening paragraph");
 }
-if (!englishAbout.includes("Our experience in commercial property operations informs the way we design systems. From the outset, we consider how access will be managed, what documentation the facilities team will need and how the system will be maintained.")) {
+if (!englishAbout.includes("Our experience in developing and managing properties informs how we design systems around each building\u2019s layout, existing infrastructure and future needs. We consider maintenance, documentation, user access and future expansion from the outset.")) {
   fail("English about page is missing the second paragraph");
 }
 if (!englishAbout.includes(">Operiq Property: building operations and project coordination<")) {
@@ -1341,10 +1341,10 @@ if (englishPrivacy.includes("Camera surveillance at customers")) fail("English p
 if (!englishPrivacy.includes(">Camera surveillance at Kirkeristen</a>")) fail("English privacy page camera link text is wrong");
 if (englishPrivacy.includes("Operiq AS · Org. no. 927 212 056.")) fail("English privacy page still repeats the organisation line");
 if (!englishPrivacy.includes("Operiq AS · Org. no. 927 212 056")) fail("English privacy footer is missing the organisation line");
-if (!about.includes("<p>Erfaring fra teknisk eiendomsdrift gir oss innsikt i hva som kreves etter at installasjonen er ferdig. Tilgangsstyring, dokumentasjon og vedlikehold inngår derfor i vurderingene allerede i prosjekteringen.</p>")) {
+if (!about.includes("<p>Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.</p>")) {
   fail("About page is missing the revised paragraph");
 }
-const aboutExperience = about.indexOf("Erfaring fra teknisk eiendomsdrift");
+const aboutExperience = about.indexOf("Vår erfaring med utvikling og drift av eiendom");
 const aboutKirk = about.indexOf('href="/secure/#kirkeristen"');
 const aboutKirkLabel = about.indexOf("Se hva vi leverte på Kirkeristen");
 const aboutPartner = about.indexOf("Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.");
@@ -1354,7 +1354,7 @@ if (aboutExperience < 0 || aboutKirk < aboutExperience || aboutKirkLabel < about
 if (!englishAbout.includes('href="/en/secure/#kirkeristen"') || !englishAbout.includes("See our work at Kirkeristen")) {
   fail("English about page is missing the Kirkeristen link");
 }
-const englishExperience = englishAbout.indexOf("Our experience in commercial property operations");
+const englishExperience = englishAbout.indexOf("Our experience in developing and managing properties");
 const englishKirkLink = englishAbout.indexOf('href="/en/secure/#kirkeristen"');
 const englishKirkLabel = englishAbout.indexOf("See our work at Kirkeristen");
 const englishPartner = englishAbout.indexOf("Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.");

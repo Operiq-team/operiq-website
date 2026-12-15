@@ -232,12 +232,12 @@ export function preview(locale: Locale) {
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
       ? [
-          "Operiq brings together expertise in surveillance systems, IT infrastructure and project management. We design cameras, networks, storage and software to work as a single system, with one project manager overseeing delivery from the initial brief to handover.",
-          "Our experience in commercial property operations informs the way we design systems. From the outset, we consider how access will be managed, what documentation the facilities team will need and how the system will be maintained.",
+          "Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design cameras, networks, storage and software as an integrated system, with a single project manager overseeing delivery from the initial requirements assessment through to handover.",
+          "Our experience in developing and managing properties informs how we design systems around each building\u2019s layout, existing infrastructure and future needs. We consider maintenance, documentation, user access and future expansion from the outset.",
         ]
       : [
-          "Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse. Kameraer, nettverk, lagring og programvare prosjekteres som ett sammenhengende system, med én prosjektleder fra kravavklaring til overlevering.",
-          "Erfaring fra teknisk eiendomsdrift gir oss innsikt i hva som kreves etter at installasjonen er ferdig. Tilgangsstyring, dokumentasjon og vedlikehold inngår derfor i vurderingene allerede i prosjekteringen.",
+          "Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kameraer, nettverk, lagring og programvare som ett sammenhengende system, med én prosjektleder fra kravavklaring til overlevering.",
+          "Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.",
         ],
     aboutProject: en
       ? { href: "/en/secure/#kirkeristen", label: "See our work at Kirkeristen" }
