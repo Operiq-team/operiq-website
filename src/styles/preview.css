@@ -586,7 +586,41 @@ figcaption.pv-ref-credit {
   .pv-ref-follow:has(img) .pv-ref-kicker { margin: 0 0 8px; }
   .pv-ref-follow:has(img) .pv-ref-body { margin-top: 0; }
 }
-/* Two rows from 1024px. Below that, a 45% text column is too narrow and leaves a gap under the copy. */
+/* 821–1023: same two rows, with the text on the wider side (about 45/55, then 55/45). */
+@media (min-width: 821px) and (max-width: 1023px) {
+  .pv-kirk-intro,
+  .pv-kirk-infra { display: grid; align-items: center; order: 0; min-width: 0; }
+  .pv-kirk-intro {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+  .pv-kirk-infra {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: 1.35rem;
+  }
+  .pv-ref-lead .pv-ref-copy { display: block; min-width: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber,
+  .pv-ref-lead .pv-ref-body,
+  .pv-ref-lead h3,
+  .pv-ref-lead .pv-ref-kicker,
+  .pv-ref-lead .pv-ref-client { order: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber { margin: 0; }
+  .pv-ref-lead h3 {
+    margin: 0 0 6px;
+    line-height: 1.05;
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
+  .pv-ref-lead .pv-ref-kicker { margin: 0 0 8px; }
+  .pv-ref-lead .pv-ref-client { margin: 0 0 14px; }
+  .pv-ref-lead .pv-ref-body { margin-top: 0; }
+}
+/* Two rows from 1024px. The façade keeps the wider column. */
 @media (min-width: 1024px) {
   .pv-kirk-intro,
   .pv-kirk-infra { display: grid; align-items: start; order: 0; min-width: 0; }
