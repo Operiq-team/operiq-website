@@ -874,6 +874,7 @@ figcaption.pv-ref-credit {
 .pv-about-role { color: var(--pv-sand); margin-top: 0.35rem; font-size: 1.05rem; }
 .pv-about-copy p { color: #c5ccd2; margin-top: 1rem; max-width: 68ch; }
 .pv-about-copy p:first-child { margin-top: 0; }
+.pv-about-intro { text-wrap: pretty; }
 .pv-about-grid { display: grid; gap: 1.8rem; }
 @media (min-width: 821px) {
   .pv-about-grid {

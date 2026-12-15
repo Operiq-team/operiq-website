@@ -1341,7 +1341,7 @@ if (englishPrivacy.includes("Camera surveillance at customers")) fail("English p
 if (!englishPrivacy.includes(">Camera surveillance at Kirkeristen</a>")) fail("English privacy page camera link text is wrong");
 if (englishPrivacy.includes("Operiq AS · Org. no. 927 212 056.")) fail("English privacy page still repeats the organisation line");
 if (!englishPrivacy.includes("Operiq AS · Org. no. 927 212 056")) fail("English privacy footer is missing the organisation line");
-if (!about.includes("<p>Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.</p>")) {
+if (!about.includes("<p class=\"pv-about-intro\">Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.</p>")) {
   fail("About page is missing the revised paragraph");
 }
 const aboutExperience = about.indexOf("Vår erfaring med utvikling og drift av eiendom");
