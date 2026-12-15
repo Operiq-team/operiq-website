@@ -93,19 +93,34 @@ const showPartnerBadges = partnerBadges.length === copy.partnerBadges.length;
             {copy.kirkParas.map((para) => <p>{para}</p>)}
           </div>
         </div>
-        <figure class="pv-ref-photo">
-          <!-- Operiq's own night photograph of Kirkeristen, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
-          <img
-            src="/img/kirkeristen-natt-1448.webp"
-            srcset="/img/kirkeristen-natt-480.webp 480w, /img/kirkeristen-natt-800.webp 800w, /img/kirkeristen-natt-1200.webp 1200w, /img/kirkeristen-natt-1448.webp 1448w"
-            sizes="(min-width: 821px) min(760px, 62vw), calc(100vw - 2.5rem)"
-            width="1448"
-            height="1086"
-            alt={copy.kirkAlt}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+        <div class="pv-ref-photos">
+          <figure class="pv-ref-photo">
+            <!-- Operiq's own night photograph of Kirkeristen, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
+            <img
+              src="/img/kirkeristen-natt-1448.webp"
+              srcset="/img/kirkeristen-natt-480.webp 480w, /img/kirkeristen-natt-800.webp 800w, /img/kirkeristen-natt-1200.webp 1200w, /img/kirkeristen-natt-1448.webp 1448w"
+              sizes="(min-width: 821px) min(760px, 62vw), calc(100vw - 2.5rem)"
+              width="1448"
+              height="1086"
+              alt={copy.kirkAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="pv-ref-photo pv-ref-rack">
+            <!-- Operiq's own photograph of the switch and fibre, 2817×1585, already 16:9. Width-only resize, no crop, no grade, no caption. -->
+            <img
+              src="/img/kirkeristen-rack-1600.webp"
+              srcset="/img/kirkeristen-rack-800.webp 800w, /img/kirkeristen-rack-1200.webp 1200w, /img/kirkeristen-rack-1600.webp 1600w"
+              sizes="(min-width: 821px) min(760px, 62vw), calc(100vw - 2.5rem)"
+              width="1600"
+              height="900"
+              alt={copy.kirkRackAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </article>
       <article class="pv-ref pv-ref-follow" id="hegdehaugsveien">
         <div class="pv-ref-text">

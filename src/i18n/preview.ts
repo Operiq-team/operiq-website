@@ -109,6 +109,9 @@ export function preview(locale: Locale) {
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
       : "Kirkeristens opplyste teglfasade og buede inngangsparti i Oslo.",
+    kirkRackAlt: en
+      ? "Switch and fibre in the camera system at Kirkeristen"
+      : "Switch og fiber i kamerasystemet på Kirkeristen",
     hegdeTitle: "Hegdehaugsveien 36, Oslo",
     hegdeKicker: en ? "Surveillance system replacement and expansion" : "Utskifting og utvidelse av kamerasystemet",
     hegdeParas: en

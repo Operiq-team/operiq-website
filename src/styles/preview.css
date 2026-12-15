@@ -524,6 +524,9 @@
 }
 .pv-ref-lead .pv-ref-photo,
 .pv-ref-follow .pv-ref-photo { order: 4; margin: 0; min-width: 0; }
+/* Rack photo follows the last paragraph. The wrapper is not a box, so the two figures order separately. */
+.pv-ref-lead .pv-ref-photos { display: contents; }
+.pv-ref-lead .pv-ref-photo.pv-ref-rack { order: 6; margin: 16px 0 0; }
 .pv-ref-lead .pv-ref-body,
 .pv-ref-follow .pv-ref-body { order: 5; margin-top: 16px; }
 .pv-ref-lead .pv-ref-body,
@@ -579,6 +582,16 @@ figcaption.pv-ref-credit {
   .pv-ref-follow:has(img) .pv-ref-text { display: block; grid-column: 2; grid-row: 1; order: 0; }
   .pv-ref-lead:has(img) .pv-ref-photo,
   .pv-ref-follow:has(img) .pv-ref-photo { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
+  .pv-ref-lead:has(img) .pv-ref-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .pv-ref-lead:has(img) .pv-ref-photo.pv-ref-rack { order: 0; margin: 0; }
   .pv-ref-lead:has(img) h3,
   .pv-ref-follow:has(img) h3 {
     margin: 0 0 6px;
