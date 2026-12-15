@@ -18,7 +18,7 @@ Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre t
 
 Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke.
 
-Kirkeristen-kortet bruker Operiqs eget nattfoto, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`, hele 4:3-ruten uten bildetekst. Under det ligger Operiqs eget bilde av switchen og fiberen, `public/img/kirkeristen-rack-{800,1200,1600}.webp`, hele 16:9-ruten, bare nedskalert. Hegdehaugsveien 36 er Jan-Tore Egges bilde fra Wikimedia Commons, beskåret til 4:3 og med justerte fargetoner, `public/img/hegdehaugsveien-36-{480,800,1200,1448}.webp`. Krediteringen står under bildet. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
+Kirkeristen-kortet bruker Operiqs eget nattfoto, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`, hele 4:3-ruten uten bildetekst. Fiberavsnittet står ved siden av Operiqs eget bilde av switchen og fiberen, `public/img/kirkeristen-rack-{480,800,1200,1600}.webp`, hele 16:9-ruten, bare nedskalert. Hegdehaugsveien 36 er Jan-Tore Egges bilde fra Wikimedia Commons, beskåret til 4:3 og med justerte fargetoner, `public/img/hegdehaugsveien-36-{480,800,1200,1448}.webp`. Krediteringen står under bildet. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
 
 | Fil | Fotograf | Kilde |
 | --- | --- | --- |

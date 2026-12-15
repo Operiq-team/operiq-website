@@ -507,8 +507,11 @@
 .pv-refs p + p { margin-top: 0.75rem; }
 .pv-ref-lead,
 .pv-ref-follow { display: flex; flex-direction: column; }
-.pv-ref-lead .pv-ref-text,
 .pv-ref-follow .pv-ref-text { display: contents; }
+/* One column until the text measure stays comfortable. The row wrappers disappear so the reading order can be set directly. */
+.pv-kirk-intro,
+.pv-kirk-infra,
+.pv-ref-lead .pv-ref-copy { display: contents; }
 .pv-ref-lead h3,
 .pv-ref-follow h3 { order: 1; margin-bottom: 8px; }
 .pv-ref-lead .pv-ref-kicker,
@@ -522,15 +525,16 @@
   font-size: 0.88em;
   line-height: 1.45;
 }
-.pv-ref-lead .pv-ref-photo,
+.pv-ref-lead .pv-ref-facade,
 .pv-ref-follow .pv-ref-photo { order: 4; margin: 0; min-width: 0; }
-/* Rack photo follows the last paragraph. The wrapper is not a box, so the two figures order separately. */
-.pv-ref-lead .pv-ref-photos { display: contents; }
-.pv-ref-lead .pv-ref-photo.pv-ref-rack { order: 6; margin: 16px 0 0; }
 .pv-ref-lead .pv-ref-body,
 .pv-ref-follow .pv-ref-body { order: 5; margin-top: 16px; }
+.pv-ref-lead .pv-ref-rack { order: 6; margin: 1.5rem 0 0; min-width: 0; }
+.pv-ref-lead .pv-ref-fiber { order: 7; margin: 0.75rem 0 0; }
 .pv-ref-lead .pv-ref-body,
 .pv-ref-lead .pv-ref-body p,
+.pv-ref-lead .pv-ref-fiber,
+.pv-ref-lead .pv-ref-fiber p,
 .pv-ref-follow .pv-ref-body,
 .pv-ref-follow .pv-ref-body p { max-width: 70ch; }
 .pv-ref-lead .pv-ref-body p + p,
@@ -565,46 +569,91 @@ figcaption.pv-ref-credit {
   white-space: nowrap;
 }
 @media (min-width: 821px) {
-  .pv-ref-lead:has(img),
   .pv-ref-follow:has(img) {
     display: grid;
     align-items: start;
-  }
-  .pv-ref-lead:has(img) {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    column-gap: clamp(1.6rem, 3vw, 3rem);
-  }
-  .pv-ref-follow:has(img) {
     grid-template-columns: minmax(0, 0.58fr) minmax(0, 1.42fr);
     column-gap: clamp(1.25rem, 2.4vw, 2.2rem);
   }
-  .pv-ref-lead:has(img) .pv-ref-text,
   .pv-ref-follow:has(img) .pv-ref-text { display: block; grid-column: 2; grid-row: 1; order: 0; }
-  .pv-ref-lead:has(img) .pv-ref-photo,
   .pv-ref-follow:has(img) .pv-ref-photo { grid-column: 1; grid-row: 1; order: 0; margin: 0; }
-  .pv-ref-lead:has(img) .pv-ref-photos {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-    margin: 0;
-  }
-  .pv-ref-lead:has(img) .pv-ref-photo.pv-ref-rack { order: 0; margin: 0; }
-  .pv-ref-lead:has(img) h3,
   .pv-ref-follow:has(img) h3 {
     margin: 0 0 6px;
     line-height: 1.05;
     text-box-trim: trim-start;
     text-box-edge: cap alphabetic;
   }
-  .pv-ref-lead:has(img) .pv-ref-kicker,
   .pv-ref-follow:has(img) .pv-ref-kicker { margin: 0 0 8px; }
-  .pv-ref-lead:has(img) .pv-ref-client,
-  .pv-ref-follow:has(img) .pv-ref-client { margin: 0 0 14px; }
-  .pv-ref-lead:has(img) .pv-ref-body,
   .pv-ref-follow:has(img) .pv-ref-body { margin-top: 0; }
+}
+/* 821–1023: same two rows, with the text on the wider side (about 45/55, then 55/45). */
+@media (min-width: 821px) and (max-width: 1023px) {
+  .pv-kirk-intro,
+  .pv-kirk-infra { display: grid; align-items: center; order: 0; min-width: 0; }
+  .pv-kirk-intro {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+  .pv-kirk-infra {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: 1.35rem;
+  }
+  .pv-ref-lead .pv-ref-copy { display: block; min-width: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber,
+  .pv-ref-lead .pv-ref-body,
+  .pv-ref-lead h3,
+  .pv-ref-lead .pv-ref-kicker,
+  .pv-ref-lead .pv-ref-client { order: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber { margin: 0; }
+  .pv-ref-lead h3 {
+    margin: 0 0 6px;
+    line-height: 1.05;
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
+  .pv-ref-lead .pv-ref-kicker { margin: 0 0 8px; }
+  .pv-ref-lead .pv-ref-client { margin: 0 0 14px; }
+  .pv-ref-lead .pv-ref-body { margin-top: 0; }
+}
+/* Two rows from 1024px. The façade keeps the wider column. */
+@media (min-width: 1024px) {
+  .pv-kirk-intro,
+  .pv-kirk-infra { display: grid; align-items: start; order: 0; min-width: 0; }
+  .pv-kirk-intro {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    column-gap: clamp(1.6rem, 3vw, 3rem);
+  }
+  .pv-kirk-infra {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.6rem, 3vw, 3rem);
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+  .pv-ref-lead .pv-ref-copy { display: block; min-width: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber,
+  .pv-ref-lead .pv-ref-body,
+  .pv-ref-lead h3,
+  .pv-ref-lead .pv-ref-kicker,
+  .pv-ref-lead .pv-ref-client { order: 0; }
+  .pv-ref-lead .pv-ref-facade,
+  .pv-ref-lead .pv-ref-rack,
+  .pv-ref-lead .pv-ref-fiber { margin: 0; }
+  .pv-ref-lead h3 {
+    margin: 0 0 6px;
+    line-height: 1.05;
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
+  .pv-ref-lead .pv-ref-kicker { margin: 0 0 8px; }
+  .pv-ref-lead .pv-ref-client { margin: 0 0 14px; }
+  .pv-ref-lead .pv-ref-body { margin-top: 0; }
 }
 .pv-sectors {
   width: min(var(--page), calc(100% - 2 * var(--gutter)));
