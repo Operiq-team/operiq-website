@@ -686,8 +686,8 @@ if (!englishSecure.includes('href="/en/contact/"')) {
 if (!englishSecure.includes('href="#projects"')) fail("English secure page project link does not go to the references");
 const englishKirk = [
   "<p>Operiq designed and installed the surveillance system and laid the fibre network at Kirkeristen. We remain responsible for the technical operation of the camera system and for developing the site’s digital infrastructure.</p>",
-  "<p>The long cable runs and the need for a scalable network made fibre the natural choice. The same infrastructure can support additional services, including access control and Wi-Fi, with separate VLANs for tenants and building systems. As the property develops, the owner can expand the network and introduce new services while building on the original investment.</p>",
   "<p>Kirkeristen is a listed property in central Oslo. The owners plan to restore it in stages over several years and develop it as a destination for food and dining, with restaurants, shops and space for other tenants.</p>",
+  "<p>The long cable runs and the need for a scalable network made fibre the natural choice. The same infrastructure can support additional services, including access control and Wi-Fi, with separate VLANs for tenants and building systems. As the property develops, the owner can expand the network and introduce new services while building on the original investment.</p>",
 ];
 let englishKirkAt = -1;
 for (const paragraph of englishKirk) {
@@ -763,8 +763,8 @@ if (!norwegianSecure.includes('href="/kontakt/"')) {
 }
 const norwegianKirk = [
   "<p>Operiq prosjekterte og installerte kamerasystemet og etablerte fibernettet på Kirkeristen. Vi har ansvar for den tekniske driften av kamerasystemet og for å videreutvikle eiendommens digitale infrastruktur.</p>",
-  "<p>De lange kabelstrekkene og gårdeierens behov for en skalerbar digital infrastruktur gjorde fiber til et naturlig valg. Fibernettet kan også benyttes til blant annet adgangskontroll og trådløst nett, med separate VLAN for leietakere og tekniske systemer. Gårdeieren kan dermed utvide infrastrukturen i takt med eiendommens utvikling og bygge videre på investeringen som allerede er gjort.</p>",
   "<p>Kirkeristen er et fredet anlegg i Oslo sentrum. Eiendommen skal rehabiliteres i etapper over flere år. Planen er å utvikle Kirkeristen som møtested for matopplevelser, med restauranter, utsalgssteder og plass til andre leietakere.</p>",
+  "<p>De lange kabelstrekkene og gårdeierens behov for en skalerbar digital infrastruktur gjorde fiber til et naturlig valg. Fibernettet kan også benyttes til blant annet adgangskontroll og trådløst nett, med separate VLAN for leietakere og tekniske systemer. Gårdeieren kan dermed utvide infrastrukturen i takt med eiendommens utvikling og bygge videre på investeringen som allerede er gjort.</p>",
 ];
 let norwegianKirkAt = -1;
 for (const paragraph of norwegianKirk) {
