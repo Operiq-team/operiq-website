@@ -312,6 +312,54 @@
   outline-offset: 3px;
 }
 
+.pv-home-project {
+  width: min(var(--page), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: clamp(2.75rem, 6vw, 4.5rem) 0 clamp(2.25rem, 4.5vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+}
+.pv-home-project h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.pv-home-project-photo { margin: 0; min-width: 0; }
+.pv-home-project-follow { margin-top: 1rem; min-width: 0; }
+.pv-home-project-body {
+  margin: 0;
+  max-width: 68ch;
+  color: #c5ccd2;
+}
+.pv-home-project-link { margin: 1rem 0 0; }
+@media (min-width: 821px) {
+  .pv-home-project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.6rem, 3vw, 3rem);
+    row-gap: 0.75rem;
+    align-items: start;
+  }
+  .pv-home-project h2 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    align-self: end;
+  }
+  .pv-home-project-photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .pv-home-project-follow {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    align-self: start;
+  }
+}
+
 .pv-foot {
   display: flex;
   flex-wrap: wrap;

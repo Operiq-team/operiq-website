@@ -48,6 +48,11 @@ export function preview(locale: Locale) {
     secureCta: en ? "Contact us" : "Kontakt oss",
     viewProjects: en ? "View selected projects" : "Se referanseprosjekter",
     homeProject: en ? "View the Kirkeristen project" : "Se prosjektet på Kirkeristen",
+    homeFeatureTitle: "Kirkeristen, Oslo",
+    homeFeatureBody: en
+      ? "Fauna Kirkeristen AS commissioned Operiq to design and install the surveillance system and build the fibre network. We continue to manage the camera system and are responsible for developing the property\u2019s digital infrastructure."
+      : "For Fauna Kirkeristen AS prosjekterte og installerte Operiq kamerasystemet og etablerte fibernettet. I dag drifter vi kamerasystemet og har ansvar for å videreutvikle eiendommens digitale infrastruktur.",
+    homeFeatureLink: en ? "Explore the Kirkeristen project" : "Se leveransen på Kirkeristen",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     tenderHref: en
       ? "mailto:post@operiq.no?subject=Invitation%20to%20tender"
@@ -99,12 +104,12 @@ export function preview(locale: Locale) {
       ? [
           "Operiq designed and installed the surveillance system and laid the fibre network at Kirkeristen. We remain responsible for the technical operation of the camera system and for developing the site\u2019s digital infrastructure.",
           "The long cable runs and the need for a scalable network made fibre the natural choice. The same infrastructure can support additional services, including access control and Wi-Fi, with separate VLANs for tenants and building systems. As the property develops, the owner can expand the network and introduce new services while building on the original investment.",
-          "Kirkeristen is a listed property in central Oslo. The owners plan to restore it in stages over several years and develop it as a destination for food and dining, with restaurants, shops and space for other tenants.",
+          "Kirkeristen is a listed property in central Oslo. The owners plan to restore it in stages, with space for restaurants, shops and other tenants.",
         ]
       : [
           "Operiq prosjekterte og installerte kamerasystemet og etablerte fibernettet på Kirkeristen. Vi har ansvar for den tekniske driften av kamerasystemet og for å videreutvikle eiendommens digitale infrastruktur.",
           "De lange kabelstrekkene og gårdeierens behov for en skalerbar digital infrastruktur gjorde fiber til et naturlig valg. Fibernettet kan også benyttes til blant annet adgangskontroll og trådløst nett, med separate VLAN for leietakere og tekniske systemer. Gårdeieren kan dermed utvide infrastrukturen i takt med eiendommens utvikling og bygge videre på investeringen som allerede er gjort.",
-          "Kirkeristen er et fredet anlegg i Oslo sentrum. Eiendommen skal rehabiliteres i etapper over flere år. Planen er å utvikle Kirkeristen som møtested for matopplevelser, med restauranter, utsalgssteder og plass til andre leietakere.",
+          "Kirkeristen er et fredet anlegg i Oslo sentrum. Gårdeierne planlegger en trinnvis rehabilitering med restauranter, utsalgssteder og lokaler for andre leietakere.",
         ],
     kirkAlt: en
       ? "The illuminated brick façade and arched entrance of Kirkeristen in Oslo."
@@ -116,11 +121,12 @@ export function preview(locale: Locale) {
     hegdeKicker: en ? "Surveillance system replacement and expansion" : "Utskifting og utvidelse av kamerasystemet",
     hegdeParas: en
       ? [
-          "Hegdehaugsveien 36 is a residential building in central Oslo with commercial premises at street level. Operiq removed the old system and installed a new one with video recording, storage and wider coverage. Cameras now cover the rear courtyards and other outdoor areas, as well as the car park, bin stores, basement and communal stairwells. We continue to maintain the system.",
+          "Hegdehaugsveien 36 is a residential building with commercial premises at street level in central Oslo. Operiq replaced the existing surveillance system, extended its coverage and continues to maintain it.",
+          "The new system covers the rear courtyards, other outdoor areas, the car park and indoor communal areas.",
         ]
       : [
-          "Hegdehaugsveien 36 er et boligsameie i Oslo sentrum med næringslokaler på gateplan. Operiq demonterte det gamle kamerasystemet og installerte et nytt med opptak, lagring og utvidet dekning.",
-          "Systemet dekker bakgårder og åpne utearealer på eiendommen, i tillegg til parkeringshuset, avfallsrom, kjeller og oppganger. Operiq har ansvar for løpende vedlikehold.",
+          "Hegdehaugsveien 36 er et boligsameie med næringslokaler på gateplan i Oslo sentrum. Operiq erstattet det gamle kamerasystemet, utvidet dekningen og har i dag ansvar for løpende vedlikehold.",
+          "Det nye systemet dekker bakgårder og andre utearealer, parkeringshuset og innvendige fellesarealer.",
         ],
     hegdeAlt: en
       ? "Evening photograph of Hegdehaugsveien 36, the yellow and grey building with lit shops on the ground floor."
@@ -232,11 +238,11 @@ export function preview(locale: Locale) {
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
       ? [
-          "Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design cameras, networks, storage and software as an integrated system, with a single project manager overseeing delivery from the initial requirements assessment through to handover.",
+          "Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design surveillance systems that bring cameras, networks, storage and software together. One project manager oversees delivery from the initial requirements review through to handover.",
           "Our experience in developing and managing properties informs how we design systems around each building\u2019s layout, existing infrastructure and future needs. We consider maintenance, documentation, user access and future expansion from the outset.",
         ]
       : [
-          "Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kameraer, nettverk, lagring og programvare som ett sammenhengende system, med én prosjektleder fra kravavklaring til overlevering.",
+          "Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kamerasystemer der kameraer, nettverk, lagring og programvare fungerer sammen. Én prosjektleder følger opp leveransen fra kravavklaring til overlevering.",
           "Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.",
         ],
     aboutProject: en
