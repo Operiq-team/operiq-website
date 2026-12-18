@@ -705,7 +705,20 @@ if (/installed (a |the )?(wi-fi|wifi|wireless)|wireless network/i.test(englishSe
   fail("English secure page states Wi-Fi as delivered");
 }
 if (englishSecure.includes("Digitally edited")) fail("English secure page still says the photograph was digitally edited");
-if (!englishSecure.includes("Cropped and colour tones adjusted.")) fail("English secure page is missing the photo change note");
+if (englishSecure.includes("Cropped and colour tones adjusted.")) fail("English secure page still says the Hegdehaugsveien photograph was cropped or colour-adjusted");
+if (/Jan-Tore|Wikimedia|commons\.wikimedia|CC BY-SA/i.test(englishSecure)) fail("English secure page still credits a third-party Hegdehaugsveien photograph");
+if (!englishSecure.includes("Evening photograph of Hegdehaugsveien 36, the yellow and grey building with lit shops on the ground floor.")) {
+  fail("English secure page is missing the Hegdehaugsveien photograph description");
+}
+{
+  const marks = (html) => (html.match(/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/g) || []).length;
+  const kirk = englishSecure.match(/<article[^>]*id="kirkeristen"[\s\S]*?<\/article>/)?.[0] ?? "";
+  const hegde = englishSecure.match(/<article[^>]*id="hegdehaugsveien"[\s\S]*?<\/article>/)?.[0] ?? "";
+  if (marks(kirk) !== 2) fail("English secure page should mark both Kirkeristen photographs");
+  if (marks(hegde) !== 1) fail("English secure page should mark the Hegdehaugsveien photograph once");
+  if (hegde.includes("<figcaption")) fail("English Hegdehaugsveien photograph still has a caption");
+}
+if (/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/.test(englishProperty)) fail("English property page stamps a photograph that is not Operiq's");
 if (!englishSecure.includes("Hegdehaugsveien 36 is a residential building in central Oslo with commercial premises at street level.")) {
   fail("English secure page is missing the Hegdehaugsveien opening");
 }
@@ -790,7 +803,21 @@ for (const [name, html] of [
   if (/\b\d[\d\s.,]*\s*(m|meter|metre|meters|metres)\b/i.test(text)) fail(`${name} states a fibre length at Kirkeristen`);
 }
 if (norwegianSecure.includes("Digitalt bearbeidet")) fail("Secure page still says the photograph was digitally edited");
-if (!norwegianSecure.includes("Beskåret og fargetoner justert.")) fail("Secure page is missing the photo change note");
+if (norwegianSecure.includes("Beskåret og fargetoner justert.")) fail("Secure page still says the Hegdehaugsveien photograph was cropped or colour-adjusted");
+if (/Jan-Tore|Wikimedia|commons\.wikimedia|CC BY-SA/i.test(norwegianSecure)) fail("Secure page still credits a third-party Hegdehaugsveien photograph");
+if (!norwegianSecure.includes("Kveldsfotografi av Hegdehaugsveien 36, det gule og grå bygget med opplyste butikker på gateplan.")) {
+  fail("Secure page is missing the Hegdehaugsveien photograph description");
+}
+{
+  const marks = (html) => (html.match(/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/g) || []).length;
+  const kirk = norwegianSecure.match(/<article[^>]*id="kirkeristen"[\s\S]*?<\/article>/)?.[0] ?? "";
+  const hegde = norwegianSecure.match(/<article[^>]*id="hegdehaugsveien"[\s\S]*?<\/article>/)?.[0] ?? "";
+  if (marks(kirk) !== 2) fail("Secure page should mark both Kirkeristen photographs");
+  if (marks(hegde) !== 1) fail("Secure page should mark the Hegdehaugsveien photograph once");
+  if (hegde.includes("<figcaption")) fail("Hegdehaugsveien photograph still has a caption");
+}
+if (/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/.test(norwegianProperty)) fail("Property page stamps a photograph that is not Operiq's");
+if (/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/.test(about)) fail("About page stamps the portrait");
 if (!norwegianSecure.includes("Hegdehaugsveien 36 er et boligsameie i Oslo sentrum med næringslokaler på gateplan.")) {
   fail("Secure page is missing the Hegdehaugsveien opening");
 }
@@ -970,6 +997,7 @@ if (/The company is led by|The customer owns the system|a personal certification
 }
 if (/gründer|Founder/i.test(englishAbout)) fail("English about page still says gründer or Founder");
 if ((englishAbout.match(/\/img\/sebastian\.jpg/g) || []).length !== 1) fail("English about page must show the small portrait once");
+if (/© Operiq AS|&#169; Operiq AS|&copy; Operiq AS/.test(englishAbout)) fail("English about page stamps the portrait");
 if (/\/img\/sebastian/.test(home) || /\/img\/sebastian/.test(englishHome) || /\/img\/sebastian/.test(norwegianSecure) || /\/img\/sebastian/.test(englishProperty)) {
   fail("The portrait appears outside Om oss");
 }

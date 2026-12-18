@@ -539,34 +539,29 @@
 .pv-ref-follow .pv-ref-body p { max-width: 70ch; }
 .pv-ref-lead .pv-ref-body p + p,
 .pv-ref-follow .pv-ref-body p + p { margin-top: 0.9rem; }
+.pv-ref-photo { position: relative; }
 .pv-ref-photo img {
   width: 100%;
   height: auto;
   display: block;
 }
-.pv-ref-photo figcaption {
-  margin: 8px 0 0;
-  color: var(--pv-muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-figcaption.pv-ref-credit {
-  margin: 8px 0 0;
-  color: #9aa3ab;
-  font-size: 12px;
+.pv-photo-credit {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.35rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.1rem 0.36rem 0.12rem;
+  border-radius: 2px;
+  background: rgba(11, 17, 23, 0.42);
+  color: rgba(236, 238, 240, 0.84);
+  font-family: Inter, sans-serif;
+  font-size: 10px;
   font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.pv-ref-credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-}
-.pv-ref-credit a[rel="license"] {
-  white-space: nowrap;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
 }
 @media (min-width: 821px) {
   .pv-ref-follow:has(img) {

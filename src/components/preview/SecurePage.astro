@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import { pathFor, type Locale, type PageId } from "../../i18n";
 import { preview } from "../../i18n/preview";
 import { secureHeroHeight, secureHeroSizes, secureHeroSrc, secureHeroSrcset, secureHeroWidth } from "../../lib/secure-hero.mjs";
+import PhotoCredit from "./PhotoCredit.astro";
 import SiteEnd from "./SiteEnd.astro";
 
 interface Props {
@@ -90,7 +91,7 @@ const kirkProperty = copy.kirkParas[2];
       <article class="pv-ref pv-ref-lead" id="kirkeristen">
         <div class="pv-kirk-intro">
           <figure class="pv-ref-photo pv-ref-facade">
-            <!-- Operiq's own night photograph of Kirkeristen, 1448×1086, already 4:3. Full frame, no crop, no grade, no caption. -->
+            <!-- Operiq's own night photograph of Kirkeristen, 1448×1086, already 4:3. Full frame, no crop, no grade. The mark is an overlay, not a caption. -->
             <img
               src="/img/kirkeristen-natt-1448.webp"
               srcset="/img/kirkeristen-natt-480.webp 480w, /img/kirkeristen-natt-800.webp 800w, /img/kirkeristen-natt-1200.webp 1200w, /img/kirkeristen-natt-1448.webp 1448w"
@@ -101,6 +102,7 @@ const kirkProperty = copy.kirkParas[2];
               loading="lazy"
               decoding="async"
             />
+            <PhotoCredit />
           </figure>
           <div class="pv-ref-copy">
             <h3>{copy.kirkTitle}</h3>
@@ -117,7 +119,7 @@ const kirkProperty = copy.kirkParas[2];
             <p>{kirkFiber}</p>
           </div>
           <figure class="pv-ref-photo pv-ref-rack">
-            <!-- Operiq's own photograph of the switch and fibre, 2817×1585, already 16:9. Width-only resize, no crop, no grade, no caption. -->
+            <!-- Operiq's own photograph of the switch and fibre, 2817×1585, already 16:9. Width-only resize, no crop, no grade. The mark is an overlay, not a caption. -->
             <img
               src="/img/kirkeristen-rack-1600.webp"
               srcset="/img/kirkeristen-rack-480.webp 480w, /img/kirkeristen-rack-800.webp 800w, /img/kirkeristen-rack-1200.webp 1200w, /img/kirkeristen-rack-1600.webp 1600w"
@@ -128,6 +130,7 @@ const kirkProperty = copy.kirkParas[2];
               loading="lazy"
               decoding="async"
             />
+            <PhotoCredit />
           </figure>
         </div>
       </article>
@@ -140,18 +143,18 @@ const kirkProperty = copy.kirkParas[2];
           </div>
         </div>
         <figure class="pv-ref-photo">
-          <!-- Operiq's edited photograph of Hegdehaugsveien 36, 1448×1086, already 4:3. Full frame, no crop. Credit sits under the image. -->
+          <!-- Sebastian Godtfredsen's evening photograph of Hegdehaugsveien 36, 4627×2942. Width-only resize to 1448×921, no crop, no grade. EXIF stripped. -->
           <img
             src="/img/hegdehaugsveien-36-1448.webp"
             srcset="/img/hegdehaugsveien-36-480.webp 480w, /img/hegdehaugsveien-36-800.webp 800w, /img/hegdehaugsveien-36-1200.webp 1200w, /img/hegdehaugsveien-36-1448.webp 1448w"
             sizes="(min-width: 821px) min(380px, 28vw), calc(100vw - 2.5rem)"
             width="1448"
-            height="1086"
+            height="921"
             alt={copy.hegdeAlt}
             loading="lazy"
             decoding="async"
           />
-          <figcaption class="pv-ref-credit">{locale === "en" ? <>Original photo by <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Cropped and colour tones adjusted. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></> : <>Originalfoto av <a href="https://commons.wikimedia.org/wiki/File:Hegdehaugsveien_36.jpg">Jan-Tore Egge</a>. Beskåret og fargetoner justert. <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></>}</figcaption>
+          <PhotoCredit />
         </figure>
       </article>
     </section>
