@@ -123,8 +123,8 @@ export function preview(locale: Locale) {
           "Systemet dekker bakgårder og åpne utearealer på eiendommen, i tillegg til parkeringshuset, avfallsrom, kjeller og oppganger. Operiq har ansvar for løpende vedlikehold.",
         ],
     hegdeAlt: en
-      ? "Hegdehaugsveien 36 with flats above illuminated commercial premises at street level."
-      : "Hegdehaugsveien 36 med boliger over opplyste næringslokaler på gateplan.",
+      ? "Evening photograph of Hegdehaugsveien 36, the yellow and grey building with lit shops on the ground floor."
+      : "Kveldsfotografi av Hegdehaugsveien 36, det gule og grå bygget med opplyste butikker på gateplan.",
     partnerH: en ? "Partnerships" : "Partnerskap",
     partnerId: en ? "partnerships" : "partnerskap",
     partnerSentence: en

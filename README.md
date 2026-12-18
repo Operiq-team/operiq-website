@@ -8,7 +8,7 @@ Merket er Plate 1.1. Topp og mørk bunntekst bruker `logo-white.svg` (symbol + n
 
 ## Referanse
 
-Hegdehaugsveien 36 står på `/secure`. Bildet er illustrasjonsfoto, ikke fra stedet.
+Hegdehaugsveien 36 står på `/secure`. Bildet er Operiqs eget kveldsfoto av bygget.
 
 Kirkeristen står for seg som prosjekterfaring. Kompleks næringseiendom i Oslo sentrum. 26 kameraer, ny fiberinfrastruktur og eget nettverk. Under installasjon, ferdig desember 2026.
 
@@ -18,14 +18,14 @@ Ikke legg til gateadresse, eierselskap, sitater, bilder fra stedet eller andre t
 
 Bildene er fra Pexels (gratis, også kommersielt, kreditering ikke påkrevd). De kan beskjæres. De skal ikke brukes som om personer eller merker på bildet anbefaler Operiq. Disse er ikke brukt, fordi produsent- eller utstyrsmerker var synlige: `dome-innendors-tak`, `nettverk-switch`, `kameraer-konstruksjon` (Avigilon) og `dome-betongvegg-mork` (Dahua). Forsidens kveldsbilder er nattgraderte utsnitt av de samme motivene, uten lesbart kameramerke.
 
-Kirkeristen-kortet bruker Operiqs eget nattfoto, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`, hele 4:3-ruten uten bildetekst. Fiberavsnittet står ved siden av Operiqs eget bilde av switchen og fiberen, `public/img/kirkeristen-rack-{480,800,1200,1600}.webp`, hele 16:9-ruten, bare nedskalert. Hegdehaugsveien 36 er Jan-Tore Egges bilde fra Wikimedia Commons, beskåret til 4:3 og med justerte fargetoner, `public/img/hegdehaugsveien-36-{480,800,1200,1448}.webp`. Krediteringen står under bildet. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
+Kirkeristen-kortet bruker Operiqs eget nattfoto, `public/img/kirkeristen-natt-{480,800,1200,1448}.webp`, hele 4:3-ruten. Fiberavsnittet står ved siden av Operiqs eget bilde av switchen og fiberen, `public/img/kirkeristen-rack-{480,800,1200,1600}.webp`, hele 16:9-ruten, bare nedskalert. Hegdehaugsveien 36 er Sebastian Godtfredsens kveldsfoto, `public/img/hegdehaugsveien-36-{480,800,1200,1448}.webp`, hele ruten bare nedskalert, uten beskjæring eller fargejustering. Disse tre fotografiene har et diskret «© Operiq AS» i nedre høyre hjørne, uten bildetekst under bildet. Eldre filer `public/img/kirkeristen-buegang-*.webp` ligger fortsatt i repoet, men brukes ikke.
 
 | Fil | Fotograf | Kilde |
 | --- | --- | --- |
 | hero-kamera-fasade | Giant Asparagus | https://www.pexels.com/photo/outdoor-surveillance-camera-on-building-wall-37591149/ |
-| kirkeristen-natt | Operiq | Eget bearbeidet nattfoto av Kirkeristen. Ingen kreditering. |
-| kirkeristen-rack | Operiq | Eget bilde av switch og fiber. Hele 16:9-ruten, bare nedskalert. Ingen kreditering. |
-| hegdehaugsveien-36 | Jan-Tore Egge, Wikimedia Commons | Beskåret til 4:3 og fargetoner justert. CC BY-SA 4.0. |
+| kirkeristen-natt | Operiq | Eget nattfoto. Hele 4:3-ruten, bare nedskalert. Diskret © Operiq AS. |
+| kirkeristen-rack | Operiq | Eget bilde av switch og fiber. Hele 16:9-ruten, bare nedskalert. Diskret © Operiq AS. |
+| hegdehaugsveien-36 | Sebastian Godtfredsen, Operiq | Eget kveldsfoto. Hele ruten, bare nedskalert. Ingen EXIF. Diskret © Operiq AS. |
 | kamera-bygningshjorne | Giant Asparagus | https://www.pexels.com/photo/modern-security-cameras-on-urban-building-corner-37591159/ |
 | naeringsbygg-fasade | Atlantic Ambience | https://www.pexels.com/photo/exterior-design-of-a-commercial-building-12955940/ |
 | bygg-hjorne-lys | Adrien Olichon | https://www.pexels.com/photo/low-angle-shot-of-a-building-perspective-with-white-and-black-exterior-3137040/ |
