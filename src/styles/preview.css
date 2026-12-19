@@ -859,7 +859,8 @@
 }
 .pv-ai-cases,
 .pv-ai-method,
-.pv-ai-dev { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+.pv-ai-dev,
+.pv-ai + .pv-contact { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
 .pv-ai h2 {
   font-size: clamp(1.4rem, 2vw, 1.7rem);
   margin-bottom: 1rem;
