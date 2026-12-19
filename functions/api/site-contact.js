@@ -149,6 +149,7 @@ export async function onRequestPost(context) {
     `${en ? "Name" : "Navn"}: ${parsed.value.name}`,
     `${en ? "Company" : "Firma"}: ${parsed.value.company}`,
     `${en ? "Email" : "E-post"}: ${parsed.value.email}`,
+    ...(parsed.value.source ? [`${en ? "Source" : "Kilde"}: ${parsed.value.source}`] : []),
     "",
     parsed.value.message,
   ].join("\n");

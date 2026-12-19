@@ -4,6 +4,7 @@ export type Locale = (typeof locales)[number];
 export const pageIds = [
   "home",
   "secureHome",
+  "ai",
   "property",
   "commercial",
   "warehouse",
@@ -28,6 +29,7 @@ export const paths: Record<PageId, Record<Locale, string>> = {
   home: { nb: "/", en: "/en/" },
   /** Preview pages. English property operations live at /en/property/, not /en/drift/. */
   secureHome: { nb: "/secure/", en: "/en/secure/" },
+  ai: { nb: "/ai/", en: "/en/ai/" },
   property: { nb: "/drift/", en: "/en/property/" },
   commercial: { nb: "/naeringsbygg/", en: "/en/commercial-buildings/" },
   warehouse: { nb: "/lager-og-logistikk/", en: "/en/warehouse-logistics/" },

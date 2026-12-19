@@ -9,9 +9,11 @@ interface Props {
   locale?: Locale;
   /** Mailto under the form when the text above it does not already include the email. The street address stays in the footer. */
   details?: boolean;
+  /** Optional origin label included in the enquiry email. Not a visible field. */
+  source?: string;
 }
 
-const { locale = "nb", details = true } = Astro.props;
+const { locale = "nb", details = true, source } = Astro.props;
 const copy = preview(locale);
 const turnstileSiteKey = resolveTurnstileSiteKey();
 ---
@@ -27,6 +29,7 @@ const turnstileSiteKey = resolveTurnstileSiteKey();
 >
   <input type="hidden" name="locale" value={locale} />
   <input type="hidden" name="next" value={Astro.url.pathname} />
+  {source ? <input type="hidden" name="source" value={source} /> : null}
   <p class="pv-hp" aria-hidden="true">
     <label>
       {copy.formHoney}

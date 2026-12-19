@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pathFor, type Locale } from "../../i18n";
+import { preview } from "../../i18n/preview";
+import SiteEnd from "./SiteEnd.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "nb" } = Astro.props;
+const copy = preview(locale);
+const examplesHref = `#${copy.aiExamplesId}`;
+---
+
+<Base
+  title={copy.aiTitle}
+  description={copy.aiDescription}
+  path={pathFor(locale, "ai")}
+  locale={locale}
+  bare
+  service={{
+    name: copy.aiH,
+    description: copy.aiLead,
+    serviceType: locale === "en" ? "AI and workflow automation" : "AI og automatisering",
+  }}
+>
+  <div class="pv">
+    <article class="pv-ai">
+      <header class="pv-ai-hero">
+        <p class="pv-ai-label">{copy.aiLabel}</p>
+        <h1>{copy.aiH}</h1>
+        <p class="pv-lead">{copy.aiLead}</p>
+        <div class="pv-acts">
+          <a class="pv-btn" href="#kontakt">{copy.aiCta}</a>
+          <a class="pv-textlink" href={examplesHref}>{copy.aiExamplesLink}</a>
+        </div>
+      </header>
+
+      <section class="pv-ai-cases" aria-labelledby={copy.aiExamplesId}>
+        <h2 id={copy.aiExamplesId}>{copy.aiCasesH}</h2>
+        <div class="pv-ai-cases-grid">
+          {copy.aiCases.map(([title, text]) => (
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="pv-ai-method">
+        <h2>{copy.aiMethodH}</h2>
+        <div class="pv-ai-method-list">
+          {copy.aiMethod.map(([title, text]) => (
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="pv-ai-dev">
+        <h2>{copy.aiDevH}</h2>
+        <p>{copy.aiDevText}</p>
+      </section>
+    </article>
+    <SiteEnd locale={locale} heading={copy.aiContactH} lead={copy.aiContactLead} source={copy.aiSource} />
+  </div>
+</Base>

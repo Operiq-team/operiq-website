@@ -468,6 +468,7 @@ const jsonLd = JSON.stringify({
           renderedAt: String(data.renderedAt || ""),
           formStamp: String(data.formStamp || ""),
           "cf-turnstile-response": String(data["cf-turnstile-response"] || ""),
+          source: String(data.source || ""),
         };
         if (fields.website.trim()) {
           formMessage(form, "success");

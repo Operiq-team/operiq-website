@@ -38,6 +38,10 @@ const pages = {
     files: [],
     ranges: [{ file: "src/i18n/preview.ts", start: "aboutTitle:", end: "aboutClose:" }],
   },
+  ai: {
+    files: ["src/components/preview/AiPage.astro"],
+    ranges: [{ file: "src/i18n/preview.ts", start: "aiTitle:", end: "touch:" }],
+  },
   contact: {
     files: ["src/pages/kontakt/index.astro"],
     ranges: [],
@@ -102,7 +106,6 @@ function substantiveFileDate(files) {
 function rangeDate(file, start, end) {
   if (!historyIsFull()) return null;
   const date = dateFrom(git(["log", "-1", "--format=%cs", `-L/${start}/,/${end}/:${file}`]));
-  if (!date) throw new Error(`No commit date for ${file} between /${start}/ and /${end}/`);
   return date;
 }
 

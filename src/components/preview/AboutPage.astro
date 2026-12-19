@@ -19,7 +19,9 @@ const copy = preview(locale);
       <div class="pv-about-grid">
         <div class="pv-about-copy">
           {copy.aboutIntro.map((paragraph) => <p class="pv-about-intro">{paragraph}</p>)}
+          <p><a class="pv-textlink" href={pathFor(locale, "ai")}>{copy.aboutAiLink}</a></p>
           <p><a class="pv-textlink" href={copy.aboutProject.href}>{copy.aboutProject.label}</a></p>
+          <h2 class="pv-about-partner-h">{copy.aboutPartnerH}</h2>
           <p>{copy.aboutClose}</p>
           <p><a class="pv-textlink" href={pathFor(locale, "property")}>{copy.aboutDriftLink}</a></p>
         </div>

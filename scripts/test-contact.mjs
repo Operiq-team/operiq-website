@@ -675,6 +675,36 @@ test("the page form sends to the configured recipient", async () => {
   assert.match(buildEnquiryMailto(pageEnquiry), /^mailto:post@operiq\.no\?/);
 });
 
+test("an Operiq AI enquiry names its source and ignores any other source label", async () => {
+  const parsed = readEnquiry({ ...pageEnquiry, source: "Operiq AI" });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.value.source, "Operiq AI");
+  assert.match(decodeURIComponent(buildEnquiryMailto(parsed.value)), /Kilde: Operiq AI/);
+  const ignored = readEnquiry({ ...pageEnquiry, source: "Kameraovervåking" });
+  assert.equal(Object.hasOwn(ignored.value, "source"), false);
+  let sent;
+  const response = await siteContactPost({
+    request: new Request("https://operiq.no/api/site-contact", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...pageEnquiry, source: "Operiq AI", "cf-turnstile-response": "widget-token" }),
+    }),
+    env: {
+      RESEND_API_KEY: "k",
+      CONTACT_FROM: "Operiq <skjema@send.operiq.no>",
+      CONTACT_TO: "sebastian@operiq.no",
+      TURNSTILE_SECRET_KEY: STAMP_SECRET,
+    },
+    turnstileFetch: pageTurnstile(),
+    fetchImpl: async (_url, init) => {
+      sent = JSON.parse(init.body);
+      return new Response("{}", { status: 200 });
+    },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(sent.text, "Navn: Ada Nord\nFirma: Nord Drift\nE-post: ada@example.com\nKilde: Operiq AI\n\nVi trenger hjelp med bygget.");
+});
+
 test("a preview token cannot be reused on the production host", async () => {
   let calls = 0;
   const response = await siteContactPost({
