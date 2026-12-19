@@ -327,6 +327,8 @@ if (!home.includes("post@operiq.no")) fail("Home is missing the enquiry address"
 if (home.includes('name="direction"') || home.includes('class="pv-form"')) fail("Home should not include the contact form");
 if (!home.includes('class="menu-links"')) fail("Home is missing the page menu");
 if (home.includes('class="menu-logo"')) fail("Home shows a second logo beside the centre mark");
+if (!home.includes('<header class="site-header site-header-home">')) fail("Home is missing the sticky homepage header");
+if (home.includes("site-header-sub")) fail("Home uses the inner-page header variant");
 if (!home.includes("Operiq AS · org.nr 927 212 056")) fail("Home is missing the org line under the choices");
 if (home.includes(">operiq.no<")) fail("Home still shows the operiq.no text link");
 const homeHero = home.match(/<section class="pv-land">[\s\S]*?<\/section>/)?.[0] ?? "";
@@ -692,6 +694,8 @@ if (!englishHome.includes("Operiq AS · Org. no. 927 212 056")) fail("English ho
 if (!englishHome.includes(">Privacy<")) fail("English home is missing the privacy line");
 if (!englishHome.includes('class="menu-links"')) fail("English home is missing the page menu");
 if (englishHome.includes('class="menu-logo"')) fail("English home shows a second logo beside the centre mark");
+if (!englishHome.includes('<header class="site-header site-header-home">')) fail("English home is missing the sticky homepage header");
+if (englishHome.includes("site-header-sub")) fail("English home uses the inner-page header variant");
 if (!englishHome.includes('class="lang-switch"')) fail("English home is missing the language switch");
 for (const [name, html] of [
   ["Drift", norwegianProperty],
@@ -1609,6 +1613,42 @@ const singleH1 = [
 for (const [rel, html] of singleH1) {
   const count = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (count !== 1) fail(`${rel} has ${count} H1 elements`);
+}
+
+{
+  const astroDir = path.join(dist, "_astro");
+  const assets = await readdir(astroDir);
+  const cssName = assets.find((name) => name.endsWith(".css"));
+  const menuJs = assets.find((name) => name.startsWith("SiteMenu.astro") && name.endsWith(".js"));
+  if (!cssName) fail("Built CSS is missing");
+  if (!menuJs) fail("Built menu script is missing");
+  const css = cssName ? await readFile(path.join(astroDir, cssName), "utf8") : "";
+  const menuScript = menuJs ? await readFile(path.join(astroDir, menuJs), "utf8") : "";
+  if (!css.includes(".site-header-home{position:fixed}")) fail("Homepage header is not fixed");
+  if (!css.includes(".site-header-sub{position:fixed;padding-bottom:.45rem}")) fail("Inner-page header lost its fixed padding");
+  if (!css.includes(".site-header-home.is-scrolled") || !css.includes(".site-header-sub.is-scrolled")) {
+    fail("Scrolled header background is not shared by homepage and inner pages");
+  }
+  if (!css.includes("max-width:959px")) fail("Compact menu breakpoint is no longer 960px");
+  if (!menuScript.includes('querySelector(".site-header")') || !menuScript.includes("is-scrolled") || !menuScript.includes("scrollY>12")) {
+    fail("Menu script does not keep the homepage header in the scrolled state");
+  }
+  if (menuScript.includes('querySelector(".site-header-sub")')) {
+    fail("Menu script still limits the scrolled header state to inner pages");
+  }
+}
+
+for (const [rel, html] of [
+  ["secure/index.html", norwegianSecure],
+  ["ai/index.html", norwegianAi],
+  ["om-oss/index.html", about],
+  ["en/secure/index.html", englishSecure],
+  ["en/ai/index.html", englishAi],
+  ["en/about/index.html", englishAbout],
+]) {
+  if (!html.includes('<header class="site-header site-header-sub">')) fail(`${rel} lost the inner-page header`);
+  if (html.includes("site-header-home")) fail(`${rel} uses the homepage header variant`);
+  if (!html.includes('class="menu-logo"')) fail(`${rel} is missing the inner-page logo`);
 }
 
 if (failures) {

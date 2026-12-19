@@ -124,7 +124,11 @@ p { max-width: 65ch; }
   position: fixed;
   padding-bottom: 0.45rem;
 }
-.site-header-sub.is-scrolled {
+.site-header-home {
+  position: fixed;
+}
+.site-header-sub.is-scrolled,
+.site-header-home.is-scrolled {
   background: rgba(11, 17, 23, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
