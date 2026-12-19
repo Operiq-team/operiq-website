@@ -283,6 +283,7 @@ for (const snippet of requiredInSite) {
 if (home.includes('href="/drift/"')) fail("Home still links to Drift");
 if (!home.includes('href="/secure/"')) fail("Home is missing the camera choice");
 if (!home.includes('href="/secure/#referanser"')) fail("Home menu is missing the references section");
+if (!home.includes('href="/ai/"')) fail("Home menu is missing the AI page");
 if (!home.includes('href="/secure/#kirkeristen"') || !home.includes(">Se prosjektet på Kirkeristen<")) {
   fail("Home is missing the Kirkeristen button");
 }
@@ -302,8 +303,20 @@ if (!home.includes('property="og:title" content="Operiq – Kameraovervåking fo
 if (!home.includes('name="twitter:title" content="Operiq – Kameraovervåking for virksomheter"')) {
   fail("Home Twitter title is wrong");
 }
-if (!home.includes(">Kameraovervåking<") || !home.includes(">Referanser<") || !home.includes(">Se prosjektet på Kirkeristen<")) {
+if (!home.includes(">Kameraovervåking<") || !home.includes(">AI og automatisering<") || !home.includes(">Referanser<") || !home.includes(">Se prosjektet på Kirkeristen<")) {
   fail("Home is missing the menu or the Kirkeristen button");
+}
+if (!home.includes('href="/ai/"') || !home.includes(">Se hvordan Operiq arbeider med AI<")) {
+  fail("Home is missing the AI section link");
+}
+if (!home.includes("<h2 id=\"pv-home-ai-title\">AI og automatisering</h2>") || !home.includes("Når ansatte må hente opplysninger fra flere systemer for å løse én oppgave, går mye tid til leting og dobbeltarbeid. Operiq hjelper dere å finne hvilke steg som kan automatiseres, og hvor en fagperson bør ta beslutningen.")) {
+  fail("Home is missing the AI section copy");
+}
+{
+  const kirk = home.indexOf("pv-home-project");
+  const ai = home.indexOf("pv-home-ai");
+  const foot = home.indexOf('class="pv-land-meta"');
+  if (kirk < 0 || ai < kirk || foot < ai) fail("Home AI section is not between Kirkeristen and the footer");
 }
 const homeProjects = home.indexOf(">Se prosjektet på Kirkeristen<");
 const homeContact = home.indexOf(">Kontakt oss<");
@@ -510,7 +523,7 @@ if (/X-Robots-Tag:\s*noindex/i.test(catchAll)) {
 }
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
-for (const route of ["https://operiq.no/", "https://operiq.no/secure/", "https://operiq.no/en/secure/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/camera-notice/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
+for (const route of ["https://operiq.no/", "https://operiq.no/secure/", "https://operiq.no/ai/", "https://operiq.no/en/ai/", "https://operiq.no/en/secure/", "https://operiq.no/naeringsbygg/", "https://operiq.no/lager-og-logistikk/", "https://operiq.no/eiendomsportefoljer/", "https://operiq.no/eksisterende-kameraanlegg/", "https://operiq.no/butikk/", "https://operiq.no/om-oss/", "https://operiq.no/kontakt/", "https://operiq.no/personvern/", "https://operiq.no/kamera-info/", "https://operiq.no/en/", "https://operiq.no/en/camera-notice/", "https://operiq.no/en/contact/", "https://operiq.no/en/privacy/"]) {
   if (!sitemap.includes(route)) fail(`Sitemap is missing ${route}`);
 }
 if (sitemap.includes("kameraovervaking") || sitemap.includes("camera-surveillance")) {
@@ -519,6 +532,10 @@ if (sitemap.includes("kameraovervaking") || sitemap.includes("camera-surveillanc
 const secureUrl = sitemap.split("<url>").find((part) => part.includes("<loc>https://operiq.no/secure/</loc>"));
 if (!secureUrl || !secureUrl.includes('hreflang="en" href="https://operiq.no/en/secure/"') || !secureUrl.includes('hreflang="nb-NO" href="https://operiq.no/secure/"')) {
   fail("Sitemap does not pair /secure/ with /en/secure/");
+}
+const aiUrl = sitemap.split("<url>").find((part) => part.includes("<loc>https://operiq.no/ai/</loc>"));
+if (!aiUrl || !aiUrl.includes('hreflang="en" href="https://operiq.no/en/ai/"') || !aiUrl.includes('hreflang="nb-NO" href="https://operiq.no/ai/"')) {
+  fail("Sitemap does not pair /ai/ with /en/ai/");
 }
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((match) => match[1]);
 if (lastmods.length < 20) fail(`Sitemap has ${lastmods.length} lastmod values`);
@@ -534,6 +551,8 @@ const sitemapUrls = [
   ["https://operiq.no/en/", "home", "en"],
   ["https://operiq.no/secure/", "secureHome", "nb"],
   ["https://operiq.no/en/secure/", "secureHome", "en"],
+  ["https://operiq.no/ai/", "ai", "nb"],
+  ["https://operiq.no/en/ai/", "ai", "en"],
   ["https://operiq.no/drift/", "property", "nb"],
   ["https://operiq.no/en/property/", "property", "en"],
   ["https://operiq.no/naeringsbygg/", "commercial", "nb"],
@@ -609,6 +628,7 @@ const norwegianProperty = await readFile(path.join(dist, "drift", "index.html"),
 if (englishHome.includes('href="/en/property/"')) fail("English home still links to Property");
 if (!englishHome.includes('href="/en/secure/"')) fail("English home is missing the camera choice");
 if (!englishHome.includes('href="/en/secure/#projects"')) fail("English home menu is missing the projects section");
+if (!englishHome.includes('href="/en/ai/"')) fail("English home menu is missing the AI page");
 if (!englishHome.includes('href="/en/secure/#kirkeristen"') || !englishHome.includes(">View the Kirkeristen project<")) {
   fail("English home is missing the Kirkeristen button");
 }
@@ -634,8 +654,20 @@ if (!englishHero.includes(">Contact us<") || englishHero.includes("pv-land-meta"
   fail("English home hero should keep the buttons and leave the company lines to the footer");
 }
 if (!englishHome.includes('<footer class="pv-land-meta" id="kontakt">')) fail("English home company lines are not in the footer");
-if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
+if (!englishHome.includes(">Surveillance systems<") || !englishHome.includes(">AI and automation<") || !englishHome.includes(">Projects<") || !englishHome.includes(">View the Kirkeristen project<")) {
   fail("English home is missing the menu or the Kirkeristen button");
+}
+if (!englishHome.includes('href="/en/ai/"') || !englishHome.includes(">Explore our AI services<")) {
+  fail("English home is missing the AI section link");
+}
+if (!englishHome.includes("<h2 id=\"pv-home-ai-title\">AI and workflow automation</h2>") || !englishHome.includes("When a task spans several systems, people spend time finding information and entering it again. Operiq helps you identify which steps to automate and which decisions should stay with your team.")) {
+  fail("English home is missing the AI section copy");
+}
+{
+  const kirk = englishHome.indexOf("pv-home-project");
+  const ai = englishHome.indexOf("pv-home-ai");
+  const foot = englishHome.indexOf('class="pv-land-meta"');
+  if (kirk < 0 || ai < kirk || foot < ai) fail("English home AI section is not between Kirkeristen and the footer");
 }
 const englishProjects = englishHome.indexOf(">View the Kirkeristen project<");
 const englishContactCta = englishHome.indexOf(">Contact us<");
@@ -884,7 +916,7 @@ if (!propertyH1.includes("Building operations") || !propertyH1.includes("and pro
 if (englishProperty.includes("Reference – text follows approval") || englishProperty.includes('class="pv-refs"')) {
   fail("English property page still shows the empty reference section");
 }
-function menuOrder(html, items) {
+function menuOrder(html, items, contactHref = "#kontakt") {
   const menu = html.match(/<nav class="menu-links"[\s\S]*?<\/nav>/)?.[0] ?? "";
   let at = -1;
   for (const item of items) {
@@ -892,12 +924,14 @@ function menuOrder(html, items) {
     if (next < 0 || next < at) return false;
     at = next;
   }
-  return menu.includes('href="#kontakt"') || menu.includes(">#kontakt<");
+  return menu.includes(`href="${contactHref}"`);
 }
-if (!menuOrder(norwegianSecure, ["Kameraovervåking", "Referanser", "Om oss", "Kontakt"])) fail("Secure menu order is wrong");
-if (!menuOrder(norwegianProperty, ["Kameraovervåking", "Referanser", "Om oss", "Kontakt"])) fail("Drift menu order is wrong");
-if (!menuOrder(englishSecure, ["Surveillance systems", "Projects", "About", "Contact"])) fail("English secure menu order is wrong");
-if (!menuOrder(englishProperty, ["Surveillance systems", "Projects", "About", "Contact"])) fail("English property menu order is wrong");
+if (!menuOrder(norwegianSecure, ["Kameraovervåking", "AI og automatisering", "Referanser", "Om oss", "Kontakt"])) fail("Secure menu order is wrong");
+if (!menuOrder(norwegianProperty, ["Kameraovervåking", "AI og automatisering", "Referanser", "Om oss", "Kontakt"])) fail("Drift menu order is wrong");
+if (!menuOrder(englishSecure, ["Surveillance systems", "AI and automation", "Projects", "About", "Contact"])) fail("English secure menu order is wrong");
+if (!menuOrder(englishProperty, ["Surveillance systems", "AI and automation", "Projects", "About", "Contact"])) fail("English property menu order is wrong");
+if (!menuOrder(home, ["Kameraovervåking", "AI og automatisering", "Referanser", "Om oss", "Kontakt"], "/kontakt/")) fail("Home menu order is wrong");
+if (!menuOrder(englishHome, ["Surveillance systems", "AI and automation", "Projects", "About", "Contact"], "/en/contact/")) fail("English home menu order is wrong");
 if (!norwegianSecure.includes('href="/secure/#referanser"') || !norwegianSecure.includes('id="referanser"') || !norwegianSecure.includes('id="projects"')) {
   fail("Secure page is missing the reference anchors");
 }
@@ -940,9 +974,16 @@ for (const [name, html] of [
 }
 const englishAbout = await readFile(path.join(dist, "en", "about", "index.html"), "utf8");
 if (!about.includes("Om Operiq")) fail("About page is missing the heading");
-if (!about.includes("Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kamerasystemer der kameraer, nettverk, lagring og programvare fungerer sammen. Én prosjektleder følger opp leveransen fra kravavklaring til overlevering.")) {
+if (!about.includes("Operiq er en norsk, uavhengig systemintegrator. Vi prosjekterer kamerasystemer og digital infrastruktur og utvikler AI-løsninger for administrative og operative arbeidsprosesser. Felles for oppdragene er at vi tar utgangspunkt i hvordan løsningen skal brukes, hvem som skal ha ansvar for den, og hva den vil koste å drifte.")) {
   fail("About page is missing the opening paragraph");
 }
+if (!about.includes("Erfaring fra bygg, eiendom og teknisk drift preger måten vi arbeider på. I et kameraprosjekt planlegger vi nettverk, lagring og tilgang som deler av samme system. Når vi automatiserer en arbeidsprosess, avklarer vi hvor opplysningene kommer fra, hvem som kan bruke dem, og hvilke beslutninger en medarbeider skal ta.")) {
+  fail("About page is missing the second paragraph");
+}
+if (!about.includes('href="/ai/"') || !about.includes(">AI og automatisering av arbeidsprosesser<")) {
+  fail("About page is missing the AI link");
+}
+if (!about.includes(">Partnerskap innen kameraovervåking<")) fail("About page is missing the partnership heading");
 const aboutForm = about.match(/<form class="pv-form"[\s\S]*?<\/form>/)?.[0] ?? "";
 if (aboutForm.includes("Dette gjelder") || aboutForm.includes('name="direction"')) fail("About form still asks which service the enquiry concerns");
 if (!aboutForm.includes('name="name"') || !aboutForm.includes('name="company"') || !aboutForm.includes('name="email"') || !aboutForm.includes('name="message"')) {
@@ -971,12 +1012,16 @@ if (/partner for Milestone|Milestone XProtect partner/i.test(about)) fail("About
 if (/drifts - og/.test(about)) fail("About page has a spaced hyphen in drifts- og");
 if (about.includes("Bestill befaring")) fail("About page still has a survey button");
 if (!englishAbout.includes("About Operiq")) fail("English about page is missing the heading");
-if (!englishAbout.includes("Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design surveillance systems that bring cameras, networks, storage and software together. One project manager oversees delivery from the initial requirements review through to handover.")) {
+if (!englishAbout.includes("Operiq is an independent Norwegian systems integrator. We design surveillance systems and digital infrastructure, and develop AI solutions for administrative and operational work. On every project, we look at how people will use the system, who will be responsible for it and what it will cost to run.")) {
   fail("English about page is missing the opening paragraph");
 }
-if (!englishAbout.includes("Our experience in developing and managing properties informs how we design systems around each building\u2019s layout, existing infrastructure and future needs. We consider maintenance, documentation, user access and future expansion from the outset.")) {
+if (!englishAbout.includes("Our approach draws on practical experience in construction, property and facilities management. On a surveillance project, we design the network, storage and access arrangements together. When automating a workflow, we establish where the information comes from, who may use it and which decisions belong with a member of staff.")) {
   fail("English about page is missing the second paragraph");
 }
+if (!englishAbout.includes('href="/en/ai/"') || !englishAbout.includes(">AI and workflow automation<")) {
+  fail("English about page is missing the AI link");
+}
+if (!englishAbout.includes(">Surveillance technology partnerships<")) fail("English about page is missing the partnership heading");
 if (!englishAbout.includes(">Operiq Property: building operations and project coordination<")) {
   fail("English about page property link text changed");
 }
@@ -1167,6 +1212,112 @@ for (const [html, name] of [
   const node = serviceNode(html);
   if (node?.name !== name) fail(`Service name is "${node?.name ?? ""}", expected "${name}"`);
 }
+
+const norwegianAi = await readFile(path.join(dist, "ai", "index.html"), "utf8");
+const englishAi = await readFile(path.join(dist, "en", "ai", "index.html"), "utf8");
+if (!norwegianAi.includes("<title>AI og automatisering av arbeidsprosesser | Operiq</title>")) fail("AI page title is wrong");
+if (!norwegianAi.includes('content="Operiq kartlegger arbeidsprosesser, utvikler AI-agenter og kobler løsningen til systemene dere bruker. Vi bistår med testing, opplæring og videre drift."')) {
+  fail("AI page meta description is wrong");
+}
+if (!norwegianAi.includes(">Operiq AI<") || !norwegianAi.includes("<h1>AI og automatisering av arbeidsprosesser</h1>")) {
+  fail("AI page is missing the service label or heading");
+}
+if (!norwegianAi.includes("Operiq hjelper virksomheter med å automatisere arbeidet mellom e-post, dokumenter og fagsystemer. Vi tar utgangspunkt i én konkret oppgave, vurderer hva dere kan spare av tid og arbeid, og avklarer hva ansatte fortsatt skal kontrollere.")) {
+  fail("AI page is missing the introduction");
+}
+if (!norwegianAi.includes('href="#kontakt"') || !norwegianAi.includes(">Snakk med oss om en arbeidsprosess<")) fail("AI page is missing the contact button");
+if (!norwegianAi.includes('href="#eksempler"') || !norwegianAi.includes(">Se eksempler<") || !norwegianAi.includes('id="eksempler"')) {
+  fail("AI page is missing the examples link");
+}
+for (const snippet of [
+  "Hvilken oppgave tar mer tid enn den burde?",
+  "Kontrollere fakturaer mot avtaler",
+  "En løsning kan hente frem riktig avtale, sammenligne pris og vilkår med fakturaen og markere avvik. Den som godkjenner fakturaen, får se både avviket og grunnlaget for vurderingen.",
+  "Følge opp henvendelser og frister",
+  "En AI-agent kan sortere innkommende e-post, hente opplysninger fra en sak og klargjøre et svar. Dere bestemmer hva som må godkjennes før noe sendes, og hvem som følger opp fristen.",
+  "Finne svar i egen dokumentasjon",
+  "En intern kunnskapsassistent kan finne frem til riktig rutine, avtale eller teknisk dokument og vise hvilken kilde svaret bygger på. Tilgangen avgrenses til det den enkelte ansatte har rett til å se.",
+  "Sette sammen prosjekt- og driftsrapporter",
+  "Når status ligger i møtereferater, oppgavelister og regneark, kan en løsning samle åpne saker, frister og avvik i et rapportutkast. Prosjektlederen vurderer hva som krever en beslutning.",
+  "Fra én arbeidsprosess til en løsning i drift",
+  "Kartlegging og kost/nytte",
+  "Utvikling og utprøving",
+  "Innføring og videre drift",
+  "Under utvikling: åtte AI-agenter for eiendomsdrift",
+  "Operiq utvikler en løsning med åtte spesialiserte AI-agenter for drift og administrasjon av en næringseiendom. Utviklingsarbeidet tar utgangspunkt i praktiske oppgaver i eiendomsdriften. Vi undersøker hvordan oppgavene kan fordeles mellom agentene, og hvor de ansvarlige medarbeiderne må kontrollere grunnlaget eller godkjenne neste steg.",
+  "Hvilken arbeidsprosess vil dere forbedre?",
+  "Beskriv gjerne én oppgave, hvilke systemer dere bruker, og hvor arbeidet stopper opp. Det gir oss et konkret utgangspunkt for en første samtale.",
+  ">Send forespørsel<",
+]) {
+  if (!norwegianAi.includes(snippet)) fail(`AI page is missing: ${snippet}`);
+}
+if (!norwegianAi.includes('name="source"') || !norwegianAi.includes('value="Operiq AI"')) fail("AI form is missing the Operiq AI source");
+if (!norwegianAi.includes('href="/en/ai/"')) fail("AI page language switch does not reach /en/ai/");
+if (!norwegianAi.includes('hreflang="en" href="https://operiq.no/en/ai/"') || !norwegianAi.includes('hreflang="nb-NO" href="https://operiq.no/ai/"')) {
+  fail("AI page hreflang pair is wrong");
+}
+if (!norwegianAi.includes('rel="canonical" href="https://operiq.no/ai/"') && !/<meta\b[^>]*\bname="robots"[^>]*\bnoindex\b/i.test(norwegianAi)) {
+  fail("AI page is missing a production canonical");
+}
+if (/kirkeristen|hegdehaug|fauna|oslo sentrum/i.test(norwegianAi)) fail("AI page names a camera reference or location");
+if (norwegianAi.includes("/brand/partners/")) fail("AI page shows partner badges");
+if (!menuOrder(norwegianAi, ["Kameraovervåking", "AI og automatisering", "Referanser", "Om oss", "Kontakt"])) fail("AI menu order is wrong");
+if ((norwegianAi.match(/class="pv-form"/g) || []).length !== 1) fail("AI page must show the shared form once");
+
+if (!englishAi.includes("<title>AI implementation and workflow automation | Operiq</title>")) fail("English AI page title is wrong");
+if (!englishAi.includes('content="Operiq helps organisations assess workflows, build AI agents and integrate them with existing systems, from initial testing and staff training to ongoing support."')) {
+  fail("English AI page meta description is wrong");
+}
+if (!englishAi.includes(">Operiq AI<") || !englishAi.includes("<h1>AI and workflow automation</h1>")) {
+  fail("English AI page is missing the service label or heading");
+}
+if (!englishAi.includes("Operiq helps organisations automate work that spans email, documents and business systems. We start with a task your team handles today, assess where automation could save time and agree which decisions need human judgement.")) {
+  fail("English AI page is missing the introduction");
+}
+if (!englishAi.includes('href="#kontakt"') || !englishAi.includes(">Discuss a workflow<")) fail("English AI page is missing the contact button");
+if (!englishAi.includes('href="#examples"') || !englishAi.includes(">Explore examples<") || !englishAi.includes('id="examples"')) {
+  fail("English AI page is missing the examples link");
+}
+for (const snippet of [
+  "Where does routine work take up too much time?",
+  "Checking invoices against contracts",
+  "Handling enquiries and tracking deadlines",
+  "Finding answers in internal documents",
+  "Preparing project and operations reports",
+  "From an initial review to day-to-day use",
+  "Review the workflow",
+  "Build and test a first version",
+  "Put the solution into operation",
+  "In development: eight AI agents for property operations",
+  "Operiq is developing a system of eight specialist AI agents for the operation and administration of a commercial property. The work starts with tasks that arise in day-to-day property operations. We are examining how to divide those tasks between agents and where staff need to check the evidence or approve the next step.",
+  "Which workflow would you like to improve?",
+  "Tell us about one task, the systems involved and where the work slows down. That gives us a useful starting point for a conversation.",
+  ">Send enquiry<",
+]) {
+  if (!englishAi.includes(snippet)) fail(`English AI page is missing: ${snippet}`);
+}
+if (!englishAi.includes('name="source"') || !englishAi.includes('value="Operiq AI"')) fail("English AI form is missing the Operiq AI source");
+if (!englishAi.includes('href="/ai/"')) fail("English AI page language switch does not reach /ai/");
+if (/kirkeristen|hegdehaug|fauna|central oslo/i.test(englishAi)) fail("English AI page names a camera reference or location");
+if (englishAi.includes("/brand/partners/")) fail("English AI page shows partner badges");
+if (!menuOrder(englishAi, ["Surveillance systems", "AI and automation", "Projects", "About", "Contact"])) fail("English AI menu order is wrong");
+if ((englishAi.match(/class="pv-form"/g) || []).length !== 1) fail("English AI page must show the shared form once");
+if (serviceNode(norwegianAi)?.name !== "AI og automatisering av arbeidsprosesser") fail("AI Service name does not match the heading");
+if (serviceNode(englishAi)?.name !== "AI and workflow automation") fail("English AI Service name does not match the heading");
+if (serviceNode(norwegianAi)?.description !== "Operiq hjelper virksomheter med å automatisere arbeidet mellom e-post, dokumenter og fagsystemer. Vi tar utgangspunkt i én konkret oppgave, vurderer hva dere kan spare av tid og arbeid, og avklarer hva ansatte fortsatt skal kontrollere.") {
+  fail("AI Service description does not match the introduction");
+}
+
+for (const file of files) {
+  const html = await readFile(file, "utf8");
+  const rel = path.relative(dist, file);
+  if (rel.startsWith(`brand${path.sep}`)) continue;
+  const aiPage = rel === path.join("ai", "index.html") || rel === path.join("en", "ai", "index.html");
+  if (!aiPage && (/åtte AI-agenter|åtte spesialiserte AI-agenter|eight AI agents|eight specialist AI agents/i.test(html))) {
+    fail(`${rel} mentions the AI development project outside the AI pages`);
+  }
+}
+
 if (serviceNode(norwegianProperty)?.serviceType !== "Teknisk drift") fail("Drift Service is still typed as camera surveillance");
 if (serviceNode(englishProperty)?.serviceType !== "Technical operations") fail("Property Service is still typed as surveillance");
 if (!serviceNode(norwegianSecure)?.description?.startsWith("Operiq prosjekterer, installerer og oppgraderer kamerasystemer")) {
@@ -1240,7 +1391,7 @@ if (!englishContact.includes('class="cf-turnstile"') || !englishContact.includes
 }
 if (!englishSign.includes('href="/en/contact/"')) fail("English camera notice menu does not link to the contact page");
 if ((englishSign.match(/class="pv-form"/g) || []).length !== 0) fail("English camera notice still has the sales form");
-for (const route of ["secure", "commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "about", "contact", "privacy", "camera-notice"]) {
+for (const route of ["secure", "ai", "commercial-buildings", "warehouse-logistics", "portfolios", "existing-systems", "retail-chains", "about", "contact", "privacy", "camera-notice"]) {
   try {
     await readFile(path.join(dist, "en", route, "index.html"), "utf8");
   } catch {
@@ -1371,25 +1522,28 @@ if (englishPrivacy.includes("Camera surveillance at customers")) fail("English p
 if (!englishPrivacy.includes(">Camera surveillance at Kirkeristen</a>")) fail("English privacy page camera link text is wrong");
 if (englishPrivacy.includes("Operiq AS · Org. no. 927 212 056.")) fail("English privacy page still repeats the organisation line");
 if (!englishPrivacy.includes("Operiq AS · Org. no. 927 212 056")) fail("English privacy footer is missing the organisation line");
-if (!about.includes("<p class=\"pv-about-intro\">Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.</p>")) {
-  fail("About page is missing the revised paragraph");
-}
-const aboutExperience = about.indexOf("Vår erfaring med utvikling og drift av eiendom");
-const aboutKirk = about.indexOf('href="/secure/#kirkeristen"');
-const aboutKirkLabel = about.indexOf("Se hva vi leverte på Kirkeristen");
-const aboutPartner = about.indexOf("Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.");
-if (aboutExperience < 0 || aboutKirk < aboutExperience || aboutKirkLabel < aboutExperience || aboutPartner < aboutKirkLabel) {
-  fail("About page Kirkeristen link is not between the experience paragraph and the partner sentence");
+const aboutCopy = about.match(/<div class="pv-about-copy">[\s\S]*?<\/div>/)?.[0] ?? "";
+const aboutExperience = aboutCopy.indexOf("Erfaring fra bygg, eiendom og teknisk drift preger måten vi arbeider på.");
+const aboutAi = aboutCopy.indexOf('href="/ai/"');
+const aboutKirk = aboutCopy.indexOf('href="/secure/#kirkeristen"');
+const aboutKirkLabel = aboutCopy.indexOf("Se hva vi leverte på Kirkeristen");
+const aboutPartnerH = aboutCopy.indexOf("Partnerskap innen kameraovervåking");
+const aboutPartner = aboutCopy.indexOf("Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.");
+if (aboutExperience < 0 || aboutAi < aboutExperience || aboutKirk < aboutAi || aboutKirkLabel < aboutAi || aboutPartnerH < aboutKirkLabel || aboutPartner < aboutPartnerH) {
+  fail("About page AI link, Kirkeristen link and partnership heading are out of order");
 }
 if (!englishAbout.includes('href="/en/secure/#kirkeristen"') || !englishAbout.includes("See our work at Kirkeristen")) {
   fail("English about page is missing the Kirkeristen link");
 }
-const englishExperience = englishAbout.indexOf("Our experience in developing and managing properties");
-const englishKirkLink = englishAbout.indexOf('href="/en/secure/#kirkeristen"');
-const englishKirkLabel = englishAbout.indexOf("See our work at Kirkeristen");
-const englishPartner = englishAbout.indexOf("Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.");
-if (englishExperience < 0 || englishKirkLink < englishExperience || englishKirkLabel < englishExperience || englishPartner < englishKirkLabel) {
-  fail("English about page Kirkeristen link is not between the experience paragraph and the partner sentence");
+const englishAboutCopy = englishAbout.match(/<div class="pv-about-copy">[\s\S]*?<\/div>/)?.[0] ?? "";
+const englishExperience = englishAboutCopy.indexOf("Our approach draws on practical experience in construction, property and facilities management.");
+const englishAiLink = englishAboutCopy.indexOf('href="/en/ai/"');
+const englishKirkLink = englishAboutCopy.indexOf('href="/en/secure/#kirkeristen"');
+const englishKirkLabel = englishAboutCopy.indexOf("See our work at Kirkeristen");
+const englishPartnerH = englishAboutCopy.indexOf("Surveillance technology partnerships");
+const englishPartner = englishAboutCopy.indexOf("Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner.");
+if (englishExperience < 0 || englishAiLink < englishExperience || englishKirkLink < englishAiLink || englishKirkLabel < englishAiLink || englishPartnerH < englishKirkLabel || englishPartner < englishPartnerH) {
+  fail("English about page AI link, Kirkeristen link and partnership heading are out of order");
 }
 if (/hegdehaug/i.test(englishAbout)) fail("English about page names Hegdehaugsveien");
 if (!norwegianProperty.includes("Når dere overtar en næringseiendom eller skal håndtere et vedlikeholdsetterslep, hjelper Operiq dere med å prioritere tiltak, koordinere leverandører og følge opp gjennomføringen.")) {
@@ -1449,6 +1603,8 @@ const singleH1 = [
   ["en/contact/index.html", englishContact],
   ["en/privacy/index.html", englishPrivacy],
   ["en/camera-notice/index.html", englishSign],
+  ["ai/index.html", norwegianAi],
+  ["en/ai/index.html", englishAi],
 ];
 for (const [rel, html] of singleH1) {
   const count = html.match(/<h1[\s>]/g)?.length ?? 0;

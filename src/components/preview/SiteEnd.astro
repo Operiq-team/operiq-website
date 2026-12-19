@@ -10,9 +10,10 @@ interface Props {
   heading?: string;
   lead?: string;
   mail?: boolean;
+  source?: string;
 }
 
-const { locale = "nb", heading, lead, mail = false } = Astro.props;
+const { locale = "nb", heading, lead, mail = false, source } = Astro.props;
 const copy = preview(locale);
 ---
 
@@ -31,6 +32,6 @@ const copy = preview(locale);
       </p>
     )
   }
-  <SiteContact locale={locale} details={!mail} />
+  <SiteContact locale={locale} details={!mail} source={source} />
 </section>
 <Foot locale={locale} />

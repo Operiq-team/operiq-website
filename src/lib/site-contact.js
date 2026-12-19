@@ -20,6 +20,7 @@ export function buildEnquiryMailto(fields, recipient = ENQUIRY_EMAIL) {
     `${en ? "Name" : "Navn"}: ${fields.name || ""}`,
     `${en ? "Company" : "Firma"}: ${fields.company || ""}`,
     `${en ? "Email" : "E-post"}: ${fields.email || ""}`,
+    ...(fields.source ? [`${en ? "Source" : "Kilde"}: ${fields.source}`] : []),
     "",
     fields.message || "",
   ].join("\n");
@@ -29,6 +30,7 @@ export function buildEnquiryMailto(fields, recipient = ENQUIRY_EMAIL) {
 export function readEnquiry(payload) {
   const text = (key) => (typeof payload?.[key] === "string" ? payload[key].trim() : "");
   const locale = payload?.locale === "en" ? "en" : "nb";
+  const source = text("source") === "Operiq AI" ? "Operiq AI" : "";
   const value = {
     locale,
     name: text("name"),
@@ -36,6 +38,7 @@ export function readEnquiry(payload) {
     email: text("email"),
     message: text("message"),
     website: text("website"),
+    ...(source ? { source } : {}),
   };
   if (value.website) return { ok: true, spam: true, value };
   if (!value.name || !value.company || !value.email || !value.message) {

@@ -16,6 +16,7 @@ const copy = preview(locale);
 const home = pathFor(locale, "home");
 const secureHref = pathFor(locale, "secureHome");
 const kirkHref = `${secureHref}#kirkeristen`;
+const aiHref = pathFor(locale, "ai");
 const contactHref = pathFor(locale, "contact");
 ---
 
@@ -56,6 +57,11 @@ const contactHref = pathFor(locale, "contact");
         <p class="pv-home-project-body">{copy.homeFeatureBody}</p>
         <p class="pv-home-project-link"><a class="pv-textlink" href={kirkHref}>{copy.homeFeatureLink}</a></p>
       </div>
+    </section>
+    <section class="pv-home-ai" aria-labelledby="pv-home-ai-title">
+      <h2 id="pv-home-ai-title">{copy.homeAiH}</h2>
+      <p>{copy.homeAiText}</p>
+      <p class="pv-home-ai-link"><a class="pv-textlink" href={aiHref}>{copy.homeAiLink}</a></p>
     </section>
     <footer class="pv-land-meta" id="kontakt">
       <span translate="no">{legalLineFor(locale)}</span>

@@ -27,6 +27,7 @@ export function preview(locale: Locale) {
       : "Se hvordan vi har løst konkrete oppdrag i Oslo.",
     tenderLink: en ? "Contact us" : "Kontakt oss",
     menuSecure: en ? "Surveillance systems" : "Kameraovervåking",
+    menuAi: en ? "AI and automation" : "AI og automatisering",
     menuProjects: en ? "Projects" : "Referanser",
     contactWord: en ? "Contact" : "Kontakt",
     menuToggle: en ? "Menu" : "Meny",
@@ -53,6 +54,11 @@ export function preview(locale: Locale) {
       ? "Fauna Kirkeristen AS commissioned Operiq to design and install the surveillance system and build the fibre network. We continue to manage the camera system and are responsible for developing the property\u2019s digital infrastructure."
       : "For Fauna Kirkeristen AS prosjekterte og installerte Operiq kamerasystemet og etablerte fibernettet. I dag drifter vi kamerasystemet og har ansvar for å videreutvikle eiendommens digitale infrastruktur.",
     homeFeatureLink: en ? "Explore the Kirkeristen project" : "Se leveransen på Kirkeristen",
+    homeAiH: en ? "AI and workflow automation" : "AI og automatisering",
+    homeAiText: en
+      ? "When a task spans several systems, people spend time finding information and entering it again. Operiq helps you identify which steps to automate and which decisions should stay with your team."
+      : "Når ansatte må hente opplysninger fra flere systemer for å løse én oppgave, går mye tid til leting og dobbeltarbeid. Operiq hjelper dere å finne hvilke steg som kan automatiseres, og hvor en fagperson bør ta beslutningen.",
+    homeAiLink: en ? "Explore our AI services" : "Se hvordan Operiq arbeider med AI",
     tender: en ? "Invite us to tender" : "Inviter oss til å gi tilbud",
     tenderHref: en
       ? "mailto:post@operiq.no?subject=Invitation%20to%20tender"
@@ -238,13 +244,15 @@ export function preview(locale: Locale) {
     aboutH: en ? "About Operiq" : "Om Operiq",
     aboutIntro: en
       ? [
-          "Operiq combines expertise in video surveillance, IT infrastructure and project management with practical experience in construction, property development and facilities management. We design surveillance systems that bring cameras, networks, storage and software together. One project manager oversees delivery from the initial requirements review through to handover.",
-          "Our experience in developing and managing properties informs how we design systems around each building\u2019s layout, existing infrastructure and future needs. We consider maintenance, documentation, user access and future expansion from the outset.",
+          "Operiq is an independent Norwegian systems integrator. We design surveillance systems and digital infrastructure, and develop AI solutions for administrative and operational work. On every project, we look at how people will use the system, who will be responsible for it and what it will cost to run.",
+          "Our approach draws on practical experience in construction, property and facilities management. On a surveillance project, we design the network, storage and access arrangements together. When automating a workflow, we establish where the information comes from, who may use it and which decisions belong with a member of staff.",
         ]
       : [
-          "Operiq kombinerer kompetanse innen kameraovervåking, IT-infrastruktur og prosjektledelse med erfaring fra bygg, eiendom og teknisk drift. Vi prosjekterer kamerasystemer der kameraer, nettverk, lagring og programvare fungerer sammen. Én prosjektleder følger opp leveransen fra kravavklaring til overlevering.",
-          "Vår erfaring med utvikling og drift av eiendom gjør at vi ser tekniske løsninger i sammenheng med byggets utforming, eksisterende infrastruktur og fremtidige behov. Allerede i prosjekteringen tar vi hensyn til vedlikehold, dokumentasjon, tilgangsstyring og muligheten for senere utvidelser.",
+          "Operiq er en norsk, uavhengig systemintegrator. Vi prosjekterer kamerasystemer og digital infrastruktur og utvikler AI-løsninger for administrative og operative arbeidsprosesser. Felles for oppdragene er at vi tar utgangspunkt i hvordan løsningen skal brukes, hvem som skal ha ansvar for den, og hva den vil koste å drifte.",
+          "Erfaring fra bygg, eiendom og teknisk drift preger måten vi arbeider på. I et kameraprosjekt planlegger vi nettverk, lagring og tilgang som deler av samme system. Når vi automatiserer en arbeidsprosess, avklarer vi hvor opplysningene kommer fra, hvem som kan bruke dem, og hvilke beslutninger en medarbeider skal ta.",
         ],
+    aboutAiLink: en ? "AI and workflow automation" : "AI og automatisering av arbeidsprosesser",
+    aboutPartnerH: en ? "Surveillance technology partnerships" : "Partnerskap innen kameraovervåking",
     aboutProject: en
       ? { href: "/en/secure/#kirkeristen", label: "See our work at Kirkeristen" }
       : { href: "/secure/#kirkeristen", label: "Se hva vi leverte på Kirkeristen" },
@@ -255,6 +263,97 @@ export function preview(locale: Locale) {
     aboutClose: en
       ? "Operiq AS is a partner of Milestone Systems and Axis Communications, and a Hanwha Vision STEP partner."
       : "Operiq AS er partner med Milestone Systems og Axis Communications, og er Hanwha Vision STEP-partner.",
+    aiTitle: en ? "AI implementation and workflow automation | Operiq" : "AI og automatisering av arbeidsprosesser | Operiq",
+    aiDescription: en
+      ? "Operiq helps organisations assess workflows, build AI agents and integrate them with existing systems, from initial testing and staff training to ongoing support."
+      : "Operiq kartlegger arbeidsprosesser, utvikler AI-agenter og kobler løsningen til systemene dere bruker. Vi bistår med testing, opplæring og videre drift.",
+    aiLabel: "Operiq AI",
+    aiH: en ? "AI and workflow automation" : "AI og automatisering av arbeidsprosesser",
+    aiLead: en
+      ? "Operiq helps organisations automate work that spans email, documents and business systems. We start with a task your team handles today, assess where automation could save time and agree which decisions need human judgement."
+      : "Operiq hjelper virksomheter med å automatisere arbeidet mellom e-post, dokumenter og fagsystemer. Vi tar utgangspunkt i én konkret oppgave, vurderer hva dere kan spare av tid og arbeid, og avklarer hva ansatte fortsatt skal kontrollere.",
+    aiCta: en ? "Discuss a workflow" : "Snakk med oss om en arbeidsprosess",
+    aiExamplesLink: en ? "Explore examples" : "Se eksempler",
+    aiExamplesId: en ? "examples" : "eksempler",
+    aiCasesH: en ? "Where does routine work take up too much time?" : "Hvilken oppgave tar mer tid enn den burde?",
+    aiCases: en
+      ? [
+          [
+            "Checking invoices against contracts",
+            "A workflow can retrieve the relevant contract, check an invoice against agreed rates and terms, and flag discrepancies. The person approving payment can see what differs and check it against the source.",
+          ],
+          [
+            "Handling enquiries and tracking deadlines",
+            "An AI agent can sort incoming emails, retrieve the relevant case details and draft a reply. Your team decides what needs approval before a message goes out and who is responsible for following up.",
+          ],
+          [
+            "Finding answers in internal documents",
+            "An internal assistant can find a procedure, contract or technical document and point staff to the source of an answer. Each person can consult only the material they are authorised to see.",
+          ],
+          [
+            "Preparing project and operations reports",
+            "When updates are spread across meeting notes, task lists and spreadsheets, a workflow can bring open issues, deadlines and exceptions into a draft report. The project lead decides what needs action.",
+          ],
+        ]
+      : [
+          [
+            "Kontrollere fakturaer mot avtaler",
+            "En løsning kan hente frem riktig avtale, sammenligne pris og vilkår med fakturaen og markere avvik. Den som godkjenner fakturaen, får se både avviket og grunnlaget for vurderingen.",
+          ],
+          [
+            "Følge opp henvendelser og frister",
+            "En AI-agent kan sortere innkommende e-post, hente opplysninger fra en sak og klargjøre et svar. Dere bestemmer hva som må godkjennes før noe sendes, og hvem som følger opp fristen.",
+          ],
+          [
+            "Finne svar i egen dokumentasjon",
+            "En intern kunnskapsassistent kan finne frem til riktig rutine, avtale eller teknisk dokument og vise hvilken kilde svaret bygger på. Tilgangen avgrenses til det den enkelte ansatte har rett til å se.",
+          ],
+          [
+            "Sette sammen prosjekt- og driftsrapporter",
+            "Når status ligger i møtereferater, oppgavelister og regneark, kan en løsning samle åpne saker, frister og avvik i et rapportutkast. Prosjektlederen vurderer hva som krever en beslutning.",
+          ],
+        ],
+    aiMethodH: en ? "From an initial review to day-to-day use" : "Fra én arbeidsprosess til en løsning i drift",
+    aiMethod: en
+      ? [
+          [
+            "Review the workflow",
+            "We work through a real task with the people who do it. We look at where information comes from, what needs checking and where work is delayed or repeated. You can then judge whether the best next step is AI, straightforward automation or a change in procedure.",
+          ],
+          [
+            "Build and test a first version",
+            "We agree the scope, identify the information and permissions the solution needs, and test it against representative examples. Together we review the quality of the output, how errors are handled and where staff need to intervene before you decide whether to roll it out.",
+          ],
+          [
+            "Put the solution into operation",
+            "We can integrate the solution with the systems in scope, train staff and document how to use it. Before rollout, we agree who is responsible for what and clarify licence fees and usage costs. Ongoing support, maintenance and further development can be agreed separately.",
+          ],
+        ]
+      : [
+          [
+            "Kartlegging og kost/nytte",
+            "Vi går gjennom en faktisk oppgave sammen med dem som utfører den. Hvor kommer informasjonen fra? Hva må kontrolleres? Hvor oppstår ventetid eller dobbeltarbeid? Dere får et grunnlag for å avgjøre om oppgaven egner seg for AI, enklere automatisering eller en endring i rutinen.",
+          ],
+          [
+            "Utvikling og utprøving",
+            "Vi avgrenser en første versjon, avklarer hvilke datakilder og tilganger den trenger, og prøver den på representative eksempler. Sammen vurderer vi kvalitet, feil og behov for manuell kontroll før dere tar stilling til videre innføring.",
+          ],
+          [
+            "Innføring og videre drift",
+            "Vi kan koble løsningen til avtalte systemer, lære opp brukerne og dokumentere hvordan den skal brukes. Før innføring avklarer vi lisenskostnader, forbruk og ansvar. Teknisk oppfølging, vedlikehold og videreutvikling kan avtales etter behov.",
+          ],
+        ],
+    aiDevH: en
+      ? "In development: eight AI agents for property operations"
+      : "Under utvikling: åtte AI-agenter for eiendomsdrift",
+    aiDevText: en
+      ? "Operiq is developing a system of eight specialist AI agents for the operation and administration of a commercial property. The work starts with tasks that arise in day-to-day property operations. We are examining how to divide those tasks between agents and where staff need to check the evidence or approve the next step."
+      : "Operiq utvikler en løsning med åtte spesialiserte AI-agenter for drift og administrasjon av en næringseiendom. Utviklingsarbeidet tar utgangspunkt i praktiske oppgaver i eiendomsdriften. Vi undersøker hvordan oppgavene kan fordeles mellom agentene, og hvor de ansvarlige medarbeiderne må kontrollere grunnlaget eller godkjenne neste steg.",
+    aiContactH: en ? "Which workflow would you like to improve?" : "Hvilken arbeidsprosess vil dere forbedre?",
+    aiContactLead: en
+      ? "Tell us about one task, the systems involved and where the work slows down. That gives us a useful starting point for a conversation."
+      : "Beskriv gjerne én oppgave, hvilke systemer dere bruker, og hvor arbeidet stopper opp. Det gir oss et konkret utgangspunkt for en første samtale.",
+    aiSource: "Operiq AI",
     touch: en ? "Contact us" : "Ta kontakt",
     backToSecure: en ? "Surveillance system design and installation" : "Systemer for kameraovervåking",
     topics: {
