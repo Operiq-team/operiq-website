@@ -123,7 +123,15 @@ const jsonLd = JSON.stringify({
   <body>
     <a class="skip" href="#innhold">{t.skip}</a>
     <div class="hero-scan" transition:persist="hero-scan" aria-hidden="true"></div>
-    <header class:list={["site-header", { "site-header-sub": pageIdFromPath(path) !== "home" }]}>
+    <header
+      class:list={[
+        "site-header",
+        {
+          "site-header-home": pageIdFromPath(path) === "home",
+          "site-header-sub": pageIdFromPath(path) !== "home",
+        },
+      ]}
+    >
       <Header locale={locale} />
     </header>
     <main id="innhold" tabindex="-1">

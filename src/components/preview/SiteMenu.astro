@@ -225,7 +225,7 @@ function current(href: string) {
   }
 
   function syncBar() {
-    const header = document.querySelector(".site-header-sub");
+    const header = document.querySelector(".site-header");
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 12);
   }
